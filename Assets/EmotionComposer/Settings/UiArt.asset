@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1523cc687cd3f646bacd46135d7f354, type: 3}
+  m_Name: UiArt
+  m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.UiArtConfig
+  backgroundCommon: {fileID: 0}
+  backgroundTitle: {fileID: 21300000, guid: 92cda7fba6edc3342933c445246c0348, type: 3}
+  backgroundIntro: {fileID: 0}
+  backgroundQuestion: {fileID: 21300000, guid: ecd7f817e4846da4ea5d61873461c868, type: 3}
+  backgroundComposing: {fileID: 0}
+  backgroundResult: {fileID: 0}
+  backgroundFade: 0.5
+  startButton:
+    normal: {fileID: 21300000, guid: b7e08e8340dff554ca66937d0f372ef7, type: 3}
+    hover: {fileID: 21300000, guid: cc611987cf2d37c4ab846fb0360a9775, type: 3}
+    pressed: {fileID: 0}
+    hideLabel: 0
+  confirmButton:
+    normal: {fileID: 21300000, guid: 678142ece01e12d43a3864fa50585f78, type: 3}
+    hover: {fileID: 0}
+    pressed: {fileID: 0}
+    hideLabel: 0
+  playButton:
+    normal: {fileID: 21300000, guid: e640eb07ef01844479b4b1a24cd9963c, type: 3}
+    hover: {fileID: 0}
+    pressed: {fileID: 0}
+    hideLabel: 0
+  stopButton:
+    normal: {fileID: 0}
+    hover: {fileID: 0}
+    pressed: {fileID: 0}
+    hideLabel: 0
+  restartButton:
+    normal: {fileID: 0}
+    hover: {fileID: 0}
+    pressed: {fileID: 0}
+    hideLabel: 0
+  skipButton:
+    normal: {fileID: 0}
+    hover: {fileID: 0}
+    pressed: {fileID: 0}
+    hideLabel: 0
+  starOn: {fileID: 21300000, guid: 50dba263d05fcc54eaadbbb600839918, type: 3}
+  starOff: {fileID: 21300000, guid: 5040d283a70a8004d8acee482d0306f9, type: 3}
+  starSize: 100
+  tintStars: 0

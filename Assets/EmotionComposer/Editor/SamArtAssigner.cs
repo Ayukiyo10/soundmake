@@ -132,10 +132,18 @@ namespace EmotionComposer.EditorTools
 
         private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)
         {
-            if (Touches(imported, SamArtAssigner.SamDir) || Touches(moved, SamArtAssigner.SamDir))
-                EditorApplication.delayCall += () => SamArtAssigner.Assign(true);
-            if (Touches(imported, NaviArtAssigner.NaviDir) || Touches(moved, NaviArtAssigner.NaviDir))
-                EditorApplication.delayCall += () => NaviArtAssigner.Assign(true);
+            // 取り込みが終わった直後にその場で割り当てる(念のため、少し後にもう一度割り当てる)
+            Run(imported, moved, SamArtAssigner.SamDir, () => SamArtAssigner.Assign(true));
+            Run(imported, moved, NaviArtAssigner.NaviDir, () => NaviArtAssigner.Assign(true));
+            Run(imported, moved, UiArtAssigner.UiDir, () => UiArtAssigner.Assign(true));
+        }
+
+        private static void Run(string[] imported, string[] moved, string dir, System.Func<int> assign)
+        {
+            if (!Touches(imported, dir) && !Touches(moved, dir)) return;
+            try { assign(); }
+            catch (System.Exception e) { Debug.LogWarning("[絵の割り当て] 取り込み中の割り当てに失敗しました。少し後にやり直します: " + e.Message); }
+            EditorApplication.delayCall += () => assign();
         }
 
         private static bool Touches(string[] paths, string dir)

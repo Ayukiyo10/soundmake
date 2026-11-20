@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbba1b7b6400a0b49befe5b754cb1887, type: 3}
   m_Name: DialogueConfig
   m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.DialogueConfig
-  speakerName: "\u30CA\u30D3"
+  speakerName: "\u30E2\u30FC\u30F3"
   expressions:
   - name: "\u901A\u5E38"
     sprite: {fileID: 21300000, guid: c75744aaac278ff45b042f85ef631382, type: 3}

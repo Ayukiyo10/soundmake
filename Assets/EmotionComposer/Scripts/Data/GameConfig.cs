@@ -46,6 +46,8 @@ namespace EmotionComposer.Data
         [Header("SAM入力")]
         [Tooltip("質問画面の人形と点の絵(Settings/SamArt.asset)。空欄ならプログラムで描いた人形を使う")]
         public SamArtConfig samArt;
+        [Tooltip("画面の部品の絵(評価の星など。Settings/UiArt.asset)。空ならプログラムで描いた形を使う")]
+        public UiArtConfig uiArt;
         [Tooltip("選択中のピクトグラムの拡大率")]
         public float selectedScale = 1.18f;
         [Tooltip("マウスを乗せたときの拡大率")]

@@ -189,6 +189,11 @@ namespace EmotionComposer.DevTools
                 case "prog_check":
                     ProgCheck();
                     break;
+                case "art_assign":
+                    Write($"art_assign: SAM {EmotionComposer.EditorTools.SamArtAssigner.Assign(true)} / " +
+                          $"ナビ {EmotionComposer.EditorTools.NaviArtAssigner.Assign(true)} / " +
+                          $"画面 {EmotionComposer.EditorTools.UiArtAssigner.Assign(true)} 枚を割り当て");
+                    break;
                 case "sam_assign":
                     Write($"sam_assign: {EmotionComposer.EditorTools.SamArtAssigner.Assign(true)} 枚を割り当て");
                     break;

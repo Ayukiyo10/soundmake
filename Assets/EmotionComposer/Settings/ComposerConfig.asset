@@ -3577,13 +3577,7 @@ MonoBehaviour:
       - bar: 0
         step: 10
         degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 7
-      - bar: 0
-        step: 11
-        degree: 0
-        length: 1
+        length: 2
         velocity: 0.8031496
         semitone: 7
       - bar: 0
@@ -3592,12 +3586,6 @@ MonoBehaviour:
         length: 2
         velocity: 0.8031496
         semitone: 0
-      - bar: 0
-        step: 12
-        degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 6
       - bar: 0
         step: 14
         degree: 0
@@ -3631,13 +3619,7 @@ MonoBehaviour:
       - bar: 1
         step: 6
         degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 7
-      - bar: 1
-        step: 7
-        degree: 0
-        length: 1
+        length: 2
         velocity: 0.8031496
         semitone: 7
       - bar: 1
@@ -3646,12 +3628,6 @@ MonoBehaviour:
         length: 2
         velocity: 0.8031496
         semitone: 0
-      - bar: 1
-        step: 8
-        degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 6
       - bar: 1
         step: 10
         degree: 0
@@ -3685,13 +3661,7 @@ MonoBehaviour:
       - bar: 2
         step: 2
         degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 7
-      - bar: 2
-        step: 3
-        degree: 0
-        length: 1
+        length: 2
         velocity: 0.8031496
         semitone: 7
       - bar: 2
@@ -3700,12 +3670,6 @@ MonoBehaviour:
         length: 2
         velocity: 0.8031496
         semitone: 0
-      - bar: 2
-        step: 4
-        degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 6
       - bar: 2
         step: 6
         degree: 0
@@ -3739,21 +3703,9 @@ MonoBehaviour:
       - bar: 2
         step: 14
         degree: 0
-        length: 1
+        length: 2
         velocity: 0.8031496
         semitone: 7
-      - bar: 2
-        step: 15
-        degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 7
-      - bar: 3
-        step: 0
-        degree: 0
-        length: 1
-        velocity: 0.8031496
-        semitone: 6
       - bar: 3
         step: 0
         degree: 0

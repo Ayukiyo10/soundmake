@@ -76,6 +76,8 @@ namespace EmotionComposer.EditorTools
             SamArtAssigner.GetOrCreate();
             EnsureFolder(SamArtAssigner.SamDir);
             EnsureFolder(NaviArtAssigner.NaviDir);
+            UiArtAssigner.GetOrCreate();
+            EnsureFolder(UiArtAssigner.UiDir);
             EnsureParticleMaterial();
             LoadOrCreate<QuestionDatabase>(QuestionDbPath,
                 d => d.EditorSetContents(DefaultContent.Questions(), DefaultContent.Axes()));
@@ -304,6 +306,42 @@ namespace EmotionComposer.EditorTools
             var view = rt.gameObject.AddComponent<BackgroundView>();
             UiFactory.Set(view, "gradient", g);
             UiFactory.Set(view, "effectConfig", effectConfig);
+            UiFactory.Set(view, "imageA", MakeBackgroundImage("ImageA", rt));
+            UiFactory.Set(view, "imageB", MakeBackgroundImage("ImageB", rt));
+        }
+
+        /// <summary>背景の絵。画面の縦横比が違っても隙間ができないよう、はみ出す側を切って画面を覆う。</summary>
+        private static Image MakeBackgroundImage(string name, RectTransform parent)
+        {
+            var r = UiFactory.NewRect(name, parent);
+            r.anchorMin = r.anchorMax = new Vector2(0.5f, 0.5f);
+            r.pivot = new Vector2(0.5f, 0.5f);
+            r.sizeDelta = new Vector2(W, H);
+            r.anchoredPosition = Vector2.zero;
+            var img = r.gameObject.AddComponent<Image>();
+            img.raycastTarget = false;
+            img.color = new Color(1f, 1f, 1f, 0f);
+            img.enabled = false;
+            var fitter = r.gameObject.AddComponent<AspectRatioFitter>();
+            fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fitter.aspectRatio = W / H;
+            return img;
+        }
+
+        /// <summary>ボタンに、絵で差し替えるための部品(ArtButton)を付ける。</summary>
+        private static void AttachArt(Button b, ButtonKind kind)
+        {
+            var artRt = UiFactory.Stretch(UiFactory.NewRect("Art", b.transform));
+            artRt.SetAsFirstSibling(); // 文字より後ろ
+            var img = artRt.gameObject.AddComponent<Image>();
+            img.preserveAspect = true;
+            img.enabled = false;
+            var ab = b.gameObject.AddComponent<ArtButton>();
+            UiFactory.Set(ab, "button", b);
+            UiFactory.Set(ab, "shape", b.targetGraphic);
+            UiFactory.Set(ab, "art", img);
+            UiFactory.Set(ab, "label", b.GetComponentInChildren<TextMeshProUGUI>());
+            UiFactory.SetInt(ab, "kind", (int)kind);
         }
 
         /// <summary>波紋用の輪を必要数だけ作る(使い回す)</summary>
@@ -405,6 +443,7 @@ namespace EmotionComposer.EditorTools
 
             var start = ui.Button(t, "StartButton", "はじめる", 44, c.accentColor, new Color(0.08f, 0.09f, 0.16f),
                 (W - 420) * 0.5f, 760, 420, 110, 55);
+            AttachArt(start, ButtonKind.Start);
             UiFactory.Set(view, "startButton", start);
         }
 
@@ -440,6 +479,7 @@ namespace EmotionComposer.EditorTools
 
             var confirm = ui.Button(t, "ConfirmButton", "決定", 40, c.accentColor, new Color(0.08f, 0.09f, 0.16f),
                 (W - 360f) * 0.5f, 880, 360, 92, 46);
+            AttachArt(confirm, ButtonKind.Confirm);
             var confirmGroup = confirm.gameObject.AddComponent<CanvasGroup>();
 
             UiFactory.Set(view, "axisText", null);
@@ -538,10 +578,12 @@ namespace EmotionComposer.EditorTools
             var title = ui.Text(t, "TitleText", "あなただけの曲ができました", 60, c.textColor, TextAlignmentOptions.Center, 0, 210, W, 100, true);
             var detail = ui.Text(t, "DetailText", "", 28, c.subTextColor, TextAlignmentOptions.Center, 0, 320, W, 50);
             var play = ui.Button(t, "PlayButton", "▶  曲を聴く", 44, c.accentColor, dark, (W - 460f) * 0.5f, 400, 460, 120, 60);
+            AttachArt(play, ButtonKind.Play);
             var playLabel = play.GetComponentInChildren<TextMeshProUGUI>();
 
             BuildFitRating(ui, t, c);
             var restart = ui.Button(t, "RestartButton", "もう一度遊ぶ", 30, sub, c.textColor, (W - 320f) * 0.5f, 820, 320, 76, 38);
+            AttachArt(restart, ButtonKind.Restart);
 
             UiFactory.Set(view, "titleText", title);
             UiFactory.Set(view, "detailText", detail);
@@ -559,17 +601,50 @@ namespace EmotionComposer.EditorTools
             var area = ui.Container("FitRating", parent);
             var view = area.gameObject.AddComponent<FitRatingView>();
             var question = ui.Text(area, "Question", "", 28, c.textColor, TextAlignmentOptions.Center, 0, 575, W, 44);
-            string[] labels = { "まったく\n合わない", "あまり\n合わない", "どちらとも\nいえない", "わりと\n合う", "とても\n合う" };
-            const float bw = 172f, bh = 84f, gap = 12f;
-            float x0 = (W - (bw * 5 + gap * 4)) * 0.5f;
+            // 星5つ。押せる範囲は 104x104、星の見た目の大きさは UiArt の starSize(初期 80)
+            const float cell = 104f, gap = 16f, starDefault = 80f;
+            float x0 = (W - (cell * 5 + gap * 4)) * 0.5f;
             var buttons = new Object[5];
+            var visuals = new Object[5];
+            var images = new Object[5];
+            var shapes = new Object[5];
             for (int i = 0; i < 5; i++)
             {
-                var b = ui.Button(area, "Rate" + (i + 1), labels[i], 22, new Color(1f, 1f, 1f, 0.12f), c.textColor, x0 + i * (bw + gap), 632, bw, bh, 22);
+                var cellRt = UiFactory.Place(UiFactory.NewRect("Rate" + (i + 1), area), x0 + i * (cell + gap), 626, cell, cell);
+                var hit = cellRt.gameObject.AddComponent<Image>();
+                hit.color = new Color(1f, 1f, 1f, 0f); // 透明な押せる範囲
+                var b = cellRt.gameObject.AddComponent<Button>();
+                b.transition = Selectable.Transition.None;
+                b.targetGraphic = hit;
+                b.navigation = new Navigation { mode = Navigation.Mode.None };
+
+                var vis = UiFactory.NewRect("Star", cellRt);
+                vis.anchorMin = vis.anchorMax = new Vector2(0.5f, 0.5f);
+                vis.pivot = new Vector2(0.5f, 0.5f);
+                vis.anchoredPosition = Vector2.zero;
+                vis.sizeDelta = new Vector2(starDefault, starDefault);
+
+                var shapeRt = UiFactory.Stretch(UiFactory.NewRect("Shape", vis));
+                var shape = shapeRt.gameObject.AddComponent<StarGraphic>();
+                shape.raycastTarget = false;
+                shape.color = new Color(1f, 1f, 1f, 0.18f);
+
+                var imgRt = UiFactory.Stretch(UiFactory.NewRect("Image", vis));
+                var img = imgRt.gameObject.AddComponent<Image>();
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                img.enabled = false;
+
                 buttons[i] = b;
+                visuals[i] = vis;
+                images[i] = img;
+                shapes[i] = shape;
             }
-            var thanks = ui.Text(area, "Thanks", "", 24, c.accentColor, TextAlignmentOptions.Center, 0, 728, W, 40, true);
+            var thanks = ui.Text(area, "Thanks", "", 24, c.accentColor, TextAlignmentOptions.Center, 0, 738, W, 40, true);
             UiFactory.SetArray(view, "buttons", buttons);
+            UiFactory.SetArray(view, "starVisuals", visuals);
+            UiFactory.SetArray(view, "starImages", images);
+            UiFactory.SetArray(view, "starShapes", shapes);
             UiFactory.Set(view, "questionText", question);
             UiFactory.Set(view, "thanksText", thanks);
         }
@@ -656,6 +731,7 @@ namespace EmotionComposer.EditorTools
             var mark = ui.Text(box.transform, "AdvanceMark", "▼", 28, c.accentColor, TextAlignmentOptions.Center, 1420, 240, 40, 40);
 
             var skip = ui.Button(t, "SkipButton", "スキップ", 26, new Color(1f, 1f, 1f, 0.12f), c.textColor, W - 260, 40, 200, 64, 32);
+            AttachArt(skip, ButtonKind.Skip);
 
             UiFactory.Set(view, "dialogue", dialogue);
             UiFactory.Set(view, "advanceButton", advance);
