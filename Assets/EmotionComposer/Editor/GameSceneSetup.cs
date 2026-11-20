@@ -42,6 +42,7 @@ namespace EmotionComposer.EditorTools
         private const string EffectConfigPath = SettingsDir + "/EffectConfig.asset";
         private const string ShareConfigPath = SettingsDir + "/ShareConfig.asset";
         private const string DialogueConfigPath = SettingsDir + "/DialogueConfig.asset";
+        private const string SamArtPath = SettingsDir + "/SamArt.asset";
         private const string GeneratedDir = SettingsDir + "/Generated";
         private const string SoftDotPath = GeneratedDir + "/SoftDot.png";
         private const string ParticleMaterialPath = GeneratedDir + "/SoftParticle.mat";
@@ -72,6 +73,9 @@ namespace EmotionComposer.EditorTools
             LoadOrCreate<EffectConfig>(EffectConfigPath, null);
             LoadOrCreate<ShareConfig>(ShareConfigPath, null);
             LoadOrCreate<DialogueConfig>(DialogueConfigPath, null);
+            SamArtAssigner.GetOrCreate();
+            EnsureFolder(SamArtAssigner.SamDir);
+            EnsureFolder(NaviArtAssigner.NaviDir);
             EnsureParticleMaterial();
             LoadOrCreate<QuestionDatabase>(QuestionDbPath,
                 d => d.EditorSetContents(DefaultContent.Questions(), DefaultContent.Axes()));
@@ -195,13 +199,20 @@ namespace EmotionComposer.EditorTools
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(W, H);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            // Expand: 16:9 以外の画面でも 1920x1080 の枠が必ず全部入る(はみ出さず、余白で調整する)
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var canvasRt = (RectTransform)canvasGo.transform;
 
             BuildBackground(canvasRt, effectConfig);
             // 画面のゆれはこの下だけに掛ける(背景は動かさない)
-            var shakeRoot = ui.Container("ShakeRoot", canvasRt);
+            // 1920x1080 の枠を画面の中央に置く。16:9 以外の画面やエディタの Game ビューでも、
+            // 左右(または上下)の余白が均等になり、画面の中身が真ん中に来る(背景は画面いっぱいのまま)
+            var shakeRoot = UiFactory.NewRect("ShakeRoot", canvasRt);
+            shakeRoot.anchorMin = new Vector2(0.5f, 0.5f);
+            shakeRoot.anchorMax = new Vector2(0.5f, 0.5f);
+            shakeRoot.pivot = new Vector2(0.5f, 0.5f);
+            shakeRoot.sizeDelta = new Vector2(W, H);
+            shakeRoot.anchoredPosition = Vector2.zero;
             var screens = ui.Container("Screens", shakeRoot);
             BuildTitle(ui, screens, config);
             BuildIntro(ui, screens, config, dialogueConfig);
@@ -413,7 +424,8 @@ namespace EmotionComposer.EditorTools
             underline.raycastTarget = false;
 
             // 9段階の選択肢(1,3,5,7,9 = ピクトグラム、2,4,6,8 = 間の点)
-            const float slotY = 400f, slotH = 330f, picW = 270f, dotW = 90f;
+            // 人形の枠 300x330 → 内側(余白18)が 264x294 で、540x600 の絵と同じ比率(9:10)
+            const float slotY = 400f, slotH = 330f, picW = 300f, dotW = 60f;
             float totalW = picW * 5 + dotW * 4;
             float x = (W - totalW) * 0.5f;
             var slotsRoot = ui.Container("Slots", t);
@@ -452,17 +464,33 @@ namespace EmotionComposer.EditorTools
             var visual = UiFactory.Stretch(UiFactory.NewRect("Visual", rt));
             SamPictogramGraphic pic = null;
             CircleGraphic dot = null;
+            Image picImg = null, dotImg = null;
             if (isPic)
             {
                 var pRt = UiFactory.Stretch(UiFactory.NewRect("Pictogram", visual), 18f);
                 pic = pRt.gameObject.AddComponent<SamPictogramGraphic>();
                 pic.raycastTarget = false;
                 pic.Set(SamAxis.Valence, (value - 1) / 8f, c.valenceColor);
+
+                // 絵(SamArt に絵があるときだけ表示)
+                var iRt = UiFactory.Stretch(UiFactory.NewRect("Picture", visual), 18f);
+                picImg = iRt.gameObject.AddComponent<Image>();
+                picImg.preserveAspect = true;
+                picImg.raycastTarget = false;
+                picImg.enabled = false;
             }
             else
             {
                 // 間の点は足元寄りに置く(スケッチに合わせて)
                 dot = UiFactory.Circle(visual, "Dot", c.valenceColor, (w - 22f) * 0.5f, h * 0.62f, 22f, 22f);
+
+                // 点の絵(丸い点と同じ中心に置く。大きさは SamArt の dotSize)
+                const float ds = 48f;
+                var dRt = UiFactory.Place(UiFactory.NewRect("DotImage", visual), (w - ds) * 0.5f, h * 0.62f + 11f - ds * 0.5f, ds, ds);
+                dotImg = dRt.gameObject.AddComponent<Image>();
+                dotImg.preserveAspect = true;
+                dotImg.raycastTarget = false;
+                dotImg.enabled = false;
             }
 
             var button = rt.gameObject.AddComponent<Button>();
@@ -479,6 +507,8 @@ namespace EmotionComposer.EditorTools
             UiFactory.Set(slot, "pictogram", pic);
             UiFactory.Set(slot, "dot", dot);
             UiFactory.Set(slot, "highlight", hl);
+            UiFactory.Set(slot, "pictureImage", picImg);
+            UiFactory.Set(slot, "dotImage", dotImg);
             return slot;
         }
 

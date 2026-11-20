@@ -189,6 +189,9 @@ namespace EmotionComposer.DevTools
                 case "prog_check":
                     ProgCheck();
                     break;
+                case "sam_assign":
+                    Write($"sam_assign: {EmotionComposer.EditorTools.SamArtAssigner.Assign(true)} 枚を割り当て");
+                    break;
                 case "stop":
                     EditorApplication.isPlaying = false;
                     Write("stopped");

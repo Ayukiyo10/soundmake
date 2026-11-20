@@ -24,6 +24,10 @@ namespace EmotionComposer.UI
         [SerializeField] private CircleGraphic dot;
         [Tooltip("選択時の下地")]
         [SerializeField] private RoundedRectGraphic highlight;
+        [Tooltip("人形の絵(SamArt に絵があるときだけ表示し、プログラムの人形の代わりにする)")]
+        [SerializeField] private Image pictureImage;
+        [Tooltip("点の絵(SamArt に絵があるときだけ表示し、丸い点の代わりにする)")]
+        [SerializeField] private Image dotImage;
 
         private GameConfig _config;
         private Action<int> _onClick;
@@ -32,6 +36,8 @@ namespace EmotionComposer.UI
         private Color _axisColor = Color.white;
         private float _scale = 1f;
         private float _scaleVelocity;
+        private bool _dotBaseSaved;
+        private Vector2 _dotBase, _dotImageBase;
 
         public int Value => value;
         public RectTransform Visual => visual;
@@ -49,8 +55,46 @@ namespace EmotionComposer.UI
         {
             _axisColor = axisColor;
             float level = (value - EmotionMath.MinAnswer) / (float)(EmotionMath.MaxAnswer - EmotionMath.MinAnswer);
-            if (pictogram != null) pictogram.Set(axis, level, axisColor);
-            if (dot != null) dot.color = axisColor;
+            SamArtConfig art = _config != null ? _config.samArt : null;
+
+            if (pictogram != null)
+            {
+                pictogram.Set(axis, level, axisColor);
+                Sprite sp = art != null ? art.GetPicture(axis, value) : null;
+                bool useImage = sp != null && pictureImage != null;
+                pictogram.enabled = !useImage;
+                if (pictureImage != null)
+                {
+                    pictureImage.enabled = useImage;
+                    pictureImage.sprite = sp;
+                    pictureImage.color = useImage && art.tintPictures ? axisColor : Color.white;
+                }
+            }
+            if (dot != null)
+            {
+                // 点の高さを質問の種類ごとに変える(元の位置を最初に覚えておく)
+                if (!_dotBaseSaved)
+                {
+                    _dotBase = dot.rectTransform.anchoredPosition;
+                    if (dotImage != null) _dotImageBase = dotImage.rectTransform.anchoredPosition;
+                    _dotBaseSaved = true;
+                }
+                var raise = new Vector2(0f, art != null ? art.GetDotRaise(axis) : 0f);
+                dot.rectTransform.anchoredPosition = _dotBase + raise;
+                if (dotImage != null) dotImage.rectTransform.anchoredPosition = _dotImageBase + raise;
+
+                dot.color = axisColor;
+                Sprite sp = art != null ? art.GetDot(axis, value) : null;
+                bool useImage = sp != null && dotImage != null;
+                dot.enabled = !useImage;
+                if (dotImage != null)
+                {
+                    dotImage.enabled = useImage;
+                    dotImage.sprite = sp;
+                    dotImage.color = useImage && art.tintDots ? axisColor : Color.white;
+                    if (useImage) dotImage.rectTransform.sizeDelta = new Vector2(art.dotSize, art.dotSize);
+                }
+            }
             if (highlight != null)
             {
                 var c = axisColor;

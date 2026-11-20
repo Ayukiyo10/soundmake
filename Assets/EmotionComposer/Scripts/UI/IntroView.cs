@@ -11,6 +11,7 @@ namespace EmotionComposer.UI
     /// ・台詞は DialogueConfig に書く(1要素 = 1回のクリックで送る1画面ぶん)
     /// ・文字は1文字ずつ出る。表示中にクリックすると全部出し、出し終わったらクリックで次へ
     /// ・最後の台詞のあとにクリック、または「スキップ」で質問に進む
+    /// ・台詞ごとに表情と動きを変えられる。目を閉じた絵があればまばたき、口を開けた絵があれば口パクする
     /// ・キャラクターの絵が未設定のあいだは、仮の絵(図形)を出す
     /// </summary>
     public sealed class IntroView : ScreenView
@@ -35,12 +36,28 @@ namespace EmotionComposer.UI
         [Tooltip("話している間、キャラクターを小さく弾ませる大きさ")]
         [SerializeField] private float talkBounce = 0.03f;
 
+        [Header("台詞ごとの動きの大きさ")]
+        [SerializeField] private float jumpHeight = 60f;
+        [SerializeField] private float nodDepth = 18f;
+        [SerializeField] private float shakeWidth = 12f;
+        [SerializeField] private float popScale = 0.16f;
+        [SerializeField] private float tiltAngle = 8f;
+
         private int _line;
         private float _visible;
         private int _length;
         private bool _finished;
         private Vector2 _figureBase, _imageBase, _placeholderBase;
         private RectTransform _figureRt;
+
+        // 表情・まばたき・口パク・動き
+        private DialogueConfig.Expression _expr;
+        private float _nextBlink;
+        private float _blinkLeft;
+        private bool _mouthOpen;
+        private float _mouthTimer;
+        private DialogueConfig.Motion _motion;
+        private float _motionTime;
 
         private bool Typing => _visible < _length;
 
@@ -67,17 +84,14 @@ namespace EmotionComposer.UI
             ApplyCharacter();
             _finished = false;
             _line = -1;
+            ScheduleBlink(false);
             NextLine();
         }
 
         private void ApplyCharacter()
         {
-            bool hasSprite = dialogue != null && dialogue.characterSprite != null;
-            if (characterImage != null)
-            {
-                characterImage.sprite = hasSprite ? dialogue.characterSprite : null;
-                characterImage.enabled = hasSprite;
-            }
+            bool hasSprite = dialogue != null && dialogue.HasAnySprite && characterImage != null;
+            if (characterImage != null) characterImage.enabled = hasSprite;
             if (placeholderFigure != null) placeholderFigure.gameObject.SetActive(!hasSprite);
             _figureRt = hasSprite ? characterImage.rectTransform : placeholderFigure;
             _figureBase = hasSprite ? _imageBase : _placeholderBase;
@@ -91,6 +105,18 @@ namespace EmotionComposer.UI
                 var label = skipButton.GetComponentInChildren<TMP_Text>();
                 if (label != null) label.text = dialogue.skipLabel;
             }
+        }
+
+        /// <summary>名前から表情を選ぶ。絵がない表情なら、絵のある最初の表情にする。</summary>
+        private DialogueConfig.Expression ResolveExpression(string name)
+        {
+            if (dialogue == null) return null;
+            var e = dialogue.FindExpression(name);
+            if (e != null && e.sprite != null) return e;
+            if (dialogue.expressions != null)
+                foreach (var x in dialogue.expressions)
+                    if (x != null && x.sprite != null) return x;
+            return null;
         }
 
         private void OnAdvance()
@@ -108,22 +134,28 @@ namespace EmotionComposer.UI
 
         private void NextLine()
         {
-            var lines = dialogue != null ? dialogue.lines : null;
+            var script = dialogue != null ? dialogue.script : null;
             do
             {
                 _line++;
-            } while (lines != null && _line < lines.Count && string.IsNullOrWhiteSpace(lines[_line]));
+            } while (script != null && _line < script.Count && (script[_line] == null || string.IsNullOrWhiteSpace(script[_line].text)));
 
-            if (lines == null || _line >= lines.Count)
+            if (script == null || _line >= script.Count)
             {
                 Finish();
                 return;
             }
 
-            string text = lines[_line];
+            var line = script[_line];
+            _expr = ResolveExpression(line.expression);
+            _motion = line.motion;
+            _motionTime = 0f;
+            _mouthOpen = false;
+            _mouthTimer = 0f;
+
             if (bodyText != null)
             {
-                bodyText.text = text;
+                bodyText.text = line.text;
                 bodyText.ForceMeshUpdate();
                 _length = bodyText.textInfo.characterCount;
                 bool instant = dialogue.charactersPerSecond <= 0f;
@@ -137,6 +169,19 @@ namespace EmotionComposer.UI
             if (_finished) return;
             _finished = true;
             Events.RequestIntroFinish();
+        }
+
+        private void ScheduleBlink(bool allowDouble)
+        {
+            if (dialogue == null) return;
+            if (allowDouble && Random.value < dialogue.doubleBlinkChance)
+            {
+                _nextBlink = dialogue.blinkDuration + 0.12f; // すぐにもう1回
+                return;
+            }
+            float a = Mathf.Max(0.3f, dialogue.blinkInterval.x);
+            float b = Mathf.Max(a, dialogue.blinkInterval.y);
+            _nextBlink = Random.Range(a, b);
         }
 
         protected override void Update()
@@ -159,13 +204,104 @@ namespace EmotionComposer.UI
                 advanceMark.color = c;
             }
 
-            if (_figureRt != null)
+            UpdateFace(dt);
+            UpdateMotion(dt);
+        }
+
+        /// <summary>まばたきと口パクで、表示する絵を選ぶ。</summary>
+        private void UpdateFace(float dt)
+        {
+            if (dialogue == null) return;
+
+            // まばたき
+            if (_blinkLeft > 0f)
             {
-                float t = Time.unscaledTime;
-                _figureRt.anchoredPosition = _figureBase + new Vector2(0f, Mathf.Sin(t * bobSpeed) * bobAmplitude);
-                float s = 1f + (Typing ? Mathf.Abs(Mathf.Sin(t * 14f)) * talkBounce : 0f);
-                _figureRt.localScale = new Vector3(s, 2f - s, 1f);
+                _blinkLeft -= dt;
+                if (_blinkLeft <= 0f) ScheduleBlink(true);
             }
+            else
+            {
+                _nextBlink -= dt;
+                if (_nextBlink <= 0f) _blinkLeft = dialogue.blinkDuration;
+            }
+            bool eyesClosed = _blinkLeft > 0f;
+
+            // 口パク(文字が出ている間だけ)
+            if (Typing)
+            {
+                _mouthTimer -= dt;
+                if (_mouthTimer <= 0f)
+                {
+                    _mouthOpen = !_mouthOpen;
+                    _mouthTimer = dialogue.mouthInterval;
+                }
+            }
+            else _mouthOpen = false;
+
+            if (_expr == null || characterImage == null || !characterImage.enabled) return;
+            Sprite s = _expr.sprite;
+            if (_mouthOpen && eyesClosed) s = _expr.talkBlink != null ? _expr.talkBlink : (_expr.talk != null ? _expr.talk : (_expr.blink != null ? _expr.blink : s));
+            else if (_mouthOpen) s = _expr.talk != null ? _expr.talk : s;
+            else if (eyesClosed) s = _expr.blink != null ? _expr.blink : s;
+            if (characterImage.sprite != s) characterImage.sprite = s;
+        }
+
+        /// <summary>ふわふわ・話している間の弾み・台詞ごとの動きを合わせて動かす。</summary>
+        private void UpdateMotion(float dt)
+        {
+            if (_figureRt == null) return;
+            float t = Time.unscaledTime;
+            _motionTime += dt;
+
+            Vector2 offset = new Vector2(0f, Mathf.Sin(t * bobSpeed) * bobAmplitude);
+            float squash = 1f + (Typing ? Mathf.Abs(Mathf.Sin(t * 14f)) * talkBounce : 0f);
+            float scale = 1f;
+            float angle = 0f;
+
+            float m = _motionTime;
+            switch (_motion)
+            {
+                case DialogueConfig.Motion.Jump:
+                {
+                    const float d = 0.5f;
+                    if (m < d) { float p = m / d; offset.y += jumpHeight * 4f * p * (1f - p); }
+                    break;
+                }
+                case DialogueConfig.Motion.Nod:
+                {
+                    const float d = 0.7f;
+                    if (m < d) { float p = m / d; offset.y -= nodDepth * Mathf.Abs(Mathf.Sin(p * Mathf.PI * 2f)) * (1f - p * 0.4f); }
+                    break;
+                }
+                case DialogueConfig.Motion.Shake:
+                {
+                    const float d = 0.5f;
+                    if (m < d) { float p = m / d; offset.x += shakeWidth * Mathf.Sin(m * 55f) * (1f - p); }
+                    break;
+                }
+                case DialogueConfig.Motion.Pop:
+                {
+                    const float d = 0.5f;
+                    if (m < d) { float p = m / d; scale += popScale * Mathf.Sin(p * Mathf.PI * 3f) * (1f - p); }
+                    break;
+                }
+                case DialogueConfig.Motion.Tilt:
+                {
+                    const float d = 0.9f;
+                    if (m < d) { float p = m / d; angle = tiltAngle * Mathf.Sin(p * Mathf.PI); }
+                    break;
+                }
+            }
+
+            float sx = scale * squash;
+            float sy = scale * (2f - squash);
+            // 足元を基準に大きさを変える(中心基準だと足が浮いたり沈んだりするため)
+            float h = _figureRt.rect.height;
+            offset.y += (sy - 1f) * h * 0.5f;
+
+            _figureRt.anchoredPosition = _figureBase + offset;
+            _figureRt.localScale = new Vector3(sx, sy, 1f);
+            _figureRt.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
     }
 }

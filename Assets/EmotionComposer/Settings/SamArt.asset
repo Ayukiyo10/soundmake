@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e626fdf6cee1fa1469133de13d3f2ae4, type: 3}
+  m_Name: SamArt
+  m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.SamArtConfig
+  valence:
+    pictures:
+    - {fileID: 21300000, guid: e2ee7cc8e07f714449fed3e3cdc4eb1d, type: 3}
+    - {fileID: 21300000, guid: 0502542aad6dceb45b5888091f281fe0, type: 3}
+    - {fileID: 21300000, guid: ab42d3d84551d10479795e1f7f3fed03, type: 3}
+    - {fileID: 21300000, guid: 9ca70c62f97ab6446909f7008d368cff, type: 3}
+    - {fileID: 21300000, guid: cf1a0e297d5013a4bad8f1904432c6ad, type: 3}
+    dots:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  arousal:
+    pictures:
+    - {fileID: 21300000, guid: 520ec016892e81a4c83e2bf0fbb79bb9, type: 3}
+    - {fileID: 21300000, guid: 724cbb8db21f2a74e85ea932135d6a7c, type: 3}
+    - {fileID: 21300000, guid: d2eb9cc61c2129346a7e420a8987aa46, type: 3}
+    - {fileID: 21300000, guid: a5e7770549f990241be80d4d272a1674, type: 3}
+    - {fileID: 21300000, guid: 2791f33d3059cf141ae1a8be2b004561, type: 3}
+    dots:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  dominance:
+    pictures:
+    - {fileID: 21300000, guid: ae85d436831b7f743811e775cdc3d3a2, type: 3}
+    - {fileID: 21300000, guid: b2e767530427a9148951d2de62235b45, type: 3}
+    - {fileID: 21300000, guid: 3658261dc8d1b184290f214fb2cc6dfc, type: 3}
+    - {fileID: 21300000, guid: 56f3d206f34687e41935b41c28c33172, type: 3}
+    - {fileID: 21300000, guid: 37612748091586145a3899354c8f507c, type: 3}
+    dots:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  sharedDot: {fileID: 21300000, guid: b1128e144d887a24fafebe005c1044a9, type: 3}
+  tintPictures: 0
+  tintDots: 0
+  dotSize: 48
+  dotRaiseValence: 50
+  dotRaiseArousal: 0
+  dotRaiseDominance: 50
