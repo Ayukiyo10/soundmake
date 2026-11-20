@@ -1,0 +1,56 @@
+# ===== Unity が自動で作り直すフォルダ(大きいので入れない) =====
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ===== Unity が異常終了したときの復元用シーン =====
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+
+# ===== ビルドした exe など =====
+/[Bb]uild/
+/[Bb]uilds/
+/[Bb]uild-*/
+
+# ===== Claude との連携用の作業ファイル(毎回変わるので入れない) =====
+**/Diagnostics~/
+
+# ===== Visual Studio / Rider などのエディタが作るファイル =====
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# ===== Unity が作る一時ファイル =====
+sysinfo.txt
+crashlytics-buildid.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ===== OS が作るファイル =====
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b67e3c2263de174494d067809cffa3e, type: 3}
+  m_Name: ShareConfig
+  m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.ShareConfig
+  enabled: 1
+  port: 8765
+  portTries: 10
+  hostOverride: 
+  maxSongs: 50
+  errorCorrection: 1
+  quietZone: 4
+  qrCaption: "\u30B9\u30DE\u30DB\u306E\u30AB\u30E1\u30E9\u3067\u8AAD\u307F\u53D6\u308B\u3068\n\u66F2\u3092\u4FDD\u5B58\u3067\u304D\u307E\u3059"
+  networkHint: "\u3053\u306EPC\u3068\u540C\u3058Wi-Fi\u306B\u3064\u306A\u3044\u3067\u8AAD\u307F\u53D6\u3063\u3066\u304F\u3060\u3055\u3044"
+  unavailableMessage: "\u30B9\u30DE\u30DB\u3078\u306E\u53D7\u3051\u6E21\u3057\u304C\u4F7F\u3048\u307E\u305B\u3093(\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044)"
+  pageTitle: "\u3042\u306A\u305F\u3060\u3051\u306E\u66F2"
+  pageSubtitle: "\u30B2\u30FC\u30E0\u3067\u4F5C\u3063\u305F\u66F2\u3067\u3059"
+  notFoundMessage: "\u66F2\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6QR\u30B3\u30FC\u30C9\u3092\u8AAD\u307F\u53D6\u3063\u3066\u304F\u3060\u3055\u3044\u3002"

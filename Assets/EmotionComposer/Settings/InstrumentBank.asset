@@ -1,0 +1,290 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9abba4c32a26e374d98a2e4ed43cff6d, type: 3}
+  m_Name: InstrumentBank
+  m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.InstrumentBank
+  patches:
+  - name: Piano
+    wave1: 1
+    wave2: 0
+    wave2Mix: 0.3
+    wave2DetuneCents: 0
+    wave2Octave: 1
+    noiseMix: 0
+    envelope:
+      attack: 0.004
+      decay: 0.9
+      sustain: 0.15
+      release: 0.4
+    gain: 0.35
+    cutoffHz: 2200
+    cutoffEnvHz: 3000
+    cutoffEnvDecay: 0.25
+    highpassHz: 0
+    keyTracking: 0.4
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: 0
+    delaySend: 0.15
+    oneShot: 0
+  - name: Pad
+    wave1: 3
+    wave2: 3
+    wave2Mix: 0.5
+    wave2DetuneCents: 9
+    wave2Octave: 0
+    noiseMix: 0
+    envelope:
+      attack: 0.7
+      decay: 1
+      sustain: 0.8
+      release: 1.4
+    gain: 0.16
+    cutoffHz: 1100
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 0
+    keyTracking: 0.2
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 3
+    vibratoHz: 0.4
+    pan: 0
+    delaySend: 0.3
+    oneShot: 0
+  - name: Bass
+    wave1: 3
+    wave2: 0
+    wave2Mix: 0.55
+    wave2DetuneCents: 0
+    wave2Octave: -1
+    noiseMix: 0
+    envelope:
+      attack: 0.004
+      decay: 0.25
+      sustain: 0.6
+      release: 0.12
+    gain: 0.42
+    cutoffHz: 420
+    cutoffEnvHz: 900
+    cutoffEnvDecay: 0.12
+    highpassHz: 0
+    keyTracking: 0.2
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: 0
+    delaySend: 0
+    oneShot: 0
+  - name: Pluck
+    wave1: 3
+    wave2: 2
+    wave2Mix: 0.3
+    wave2DetuneCents: 5
+    wave2Octave: 0
+    noiseMix: 0
+    envelope:
+      attack: 0.002
+      decay: 0.35
+      sustain: 0
+      release: 0.2
+    gain: 0.2
+    cutoffHz: 1300
+    cutoffEnvHz: 3500
+    cutoffEnvDecay: 0.12
+    highpassHz: 0
+    keyTracking: 0.3
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: 0.25
+    delaySend: 0.35
+    oneShot: 0
+  - name: Kick
+    wave1: 0
+    wave2: 0
+    wave2Mix: 0
+    wave2DetuneCents: 7
+    wave2Octave: 0
+    noiseMix: 0
+    envelope:
+      attack: 0.001
+      decay: 0.38
+      sustain: 0
+      release: 0.1
+    gain: 0.95
+    cutoffHz: 2500
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 0
+    keyTracking: 0
+    pitchDropSemitones: 26
+    pitchDropTime: 0.03
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: 0
+    delaySend: 0
+    oneShot: 1
+  - name: Snare
+    wave1: 1
+    wave2: 0
+    wave2Mix: 0
+    wave2DetuneCents: 7
+    wave2Octave: 0
+    noiseMix: 0.75
+    envelope:
+      attack: 0.001
+      decay: 0.2
+      sustain: 0
+      release: 0.1
+    gain: 0.42
+    cutoffHz: 7000
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 160
+    keyTracking: 0
+    pitchDropSemitones: 10
+    pitchDropTime: 0.02
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: 0
+    delaySend: 0.08
+    oneShot: 1
+  - name: HiHat
+    wave1: 4
+    wave2: 4
+    wave2Mix: 0
+    wave2DetuneCents: 7
+    wave2Octave: 0
+    noiseMix: 0
+    envelope:
+      attack: 0.001
+      decay: 0.06
+      sustain: 0
+      release: 0.03
+    gain: 0.22
+    cutoffHz: 14000
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 7000
+    keyTracking: 0
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: -0.2
+    delaySend: 0
+    oneShot: 1
+  - name: Lead
+    wave1: 2
+    wave2: 3
+    wave2Mix: 0.3
+    wave2DetuneCents: 4
+    wave2Octave: 0
+    noiseMix: 0
+    envelope:
+      attack: 0.02
+      decay: 0.3
+      sustain: 0.6
+      release: 0.25
+    gain: 0.16
+    cutoffHz: 2400
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 0
+    keyTracking: 0.3
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 12
+    vibratoHz: 5
+    pan: 0
+    delaySend: 0.35
+    oneShot: 0
+  - name: Bell
+    wave1: 0
+    wave2: 0
+    wave2Mix: 0.35
+    wave2DetuneCents: 702
+    wave2Octave: 1
+    noiseMix: 0
+    envelope:
+      attack: 0.002
+      decay: 1.4
+      sustain: 0
+      release: 1
+    gain: 0.2
+    cutoffHz: 6000
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 0
+    keyTracking: 0.2
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: 0.3
+    delaySend: 0.4
+    oneShot: 0
+  - name: Strings
+    wave1: 3
+    wave2: 3
+    wave2Mix: 0.5
+    wave2DetuneCents: 12
+    wave2Octave: 0
+    noiseMix: 0
+    envelope:
+      attack: 0.45
+      decay: 0.6
+      sustain: 0.85
+      release: 1
+    gain: 0.1
+    cutoffHz: 2200
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 0
+    keyTracking: 0.2
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 8
+    vibratoHz: 5.5
+    pan: -0.3
+    delaySend: 0.25
+    oneShot: 0
+  - name: Crash
+    wave1: 4
+    wave2: 4
+    wave2Mix: 0
+    wave2DetuneCents: 7
+    wave2Octave: 0
+    noiseMix: 0
+    envelope:
+      attack: 0.001
+      decay: 1.4
+      sustain: 0
+      release: 0.5
+    gain: 0.15
+    cutoffHz: 11000
+    cutoffEnvHz: 0
+    cutoffEnvDecay: 0.2
+    highpassHz: 4000
+    keyTracking: 0
+    pitchDropSemitones: 0
+    pitchDropTime: 0.05
+    vibratoCents: 0
+    vibratoHz: 5
+    pan: 0.15
+    delaySend: 0
+    oneShot: 1

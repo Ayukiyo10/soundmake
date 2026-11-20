@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e009b849db48889458f6fb02180ea494, type: 3}
+  m_Name: EffectConfig
+  m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.EffectConfig
+  coolHue: 0.58
+  warmHue: 0.07
+  saturation: {x: 0.35, y: 0.85}
+  brightness: 1
+  selectParticleCount: {x: 4, y: 14}
+  confirmParticleCount: {x: 16, y: 56}
+  particleSpeed: {x: 1.2, y: 5.5}
+  particleSize: {x: 0.06, y: 0.24}
+  particleGravity: {x: -0.15, y: 0.6}
+  particleLifetime: {x: 0.5, y: 1.1}
+  confirmSizeScale: 1.3
+  rippleRadius: {x: 110, y: 320}
+  rippleThickness: {x: 3, y: 10}
+  selectRippleDuration: 0.45
+  confirmRippleDuration: 0.75
+  selectRippleAlpha: 0.35
+  confirmRippleAlpha: 0.85
+  confirmRippleScale: 1.35
+  shakeAmplitude: {x: 0, y: 22}
+  selectShakeScale: 0.12
+  shakeDuration: 0.3
+  shakeFrequency: 28
+  selectSfxVelocity: 0.4
+  confirmSfxVelocity: {x: 0.6, y: 1}
+  confirmArpSpacing: 0.07
+  confirmArpNotes: 3
+  warmTop: {r: 0.3, g: 0.16, b: 0.22, a: 1}
+  warmBottom: {r: 0.12, g: 0.06, b: 0.09, a: 1}
+  coolTop: {r: 0.08, g: 0.14, b: 0.3, a: 1}
+  coolBottom: {r: 0.03, g: 0.05, b: 0.12, a: 1}
+  backgroundStrength: 0.8
+  backgroundBrightness: {x: 0.75, y: 1.3}
+  backgroundDominanceDepth: 0.25
+  backgroundLerpSpeed: 0.6

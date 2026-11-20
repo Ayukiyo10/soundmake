@@ -1,0 +1,2873 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92cb929d468de4e40ad97259dfcd9d55, type: 3}
+  m_Name: ComposerConfig
+  m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.ComposerConfig
+  settings:
+    minBpm: 64
+    maxBpm: 156
+    minVelocity: 0.55
+    maxVelocity: 1
+    arousalLoudnessCompDb: 3.5
+    maxSwing: 0.12
+    lydianAbove: 0.5
+    ionianAbove: 0.15
+    dorianAbove: -0.15
+    aeolianAbove: -0.5
+    keyRoots: 3c0000003e0000003f000000410000004300000039000000
+    dominanceThreshold: 0.3
+    unstableChordChance: 0.75
+    clarityThreshold: 0.7
+    maxHumanizeMs: 18
+  materials:
+    progressions:
+    - name: "\u30B8\u30E3\u30BA\u7CFB\u30002355\u9032\u884C\u3000\u521D\u3081"
+      degrees: 04000000050000000000000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.5
+        max: -0.1
+      useOwnScale: 1
+      scale: 4
+      asWritten: 1
+      chords:
+      - notes: e3ffffffeffffffff2fffffff6fffffff9ffffff
+        degree: 4
+        label: Dm7
+      - notes: e3ffffffeffffffff2fffffff6fffffff9ffffff
+        degree: 4
+        label: Dm7
+      - notes: e5fffffff1fffffff4fffffff8fffffffbffffff
+        degree: 5
+        label: Em7
+      - notes: e5fffffff1fffffff4fffffff8fffffffbffffff
+        degree: 5
+        label: Em7
+      - notes: e9fffffff5fffffff8fffffffcffffffffffffff
+        degree: 0
+        label: G#m7
+      - notes: e9fffffff5fffffff8fffffffcffffffffffffff
+        degree: 0
+        label: G#m7
+      - notes: e8fffffff4fffffffbffffff0000000004000000
+        degree: 0
+        label: G
+      - notes: e8fffffff4fffffffbffffff0000000004000000
+        degree: 0
+        label: G
+    - name: "\u30B8\u30E3\u30BA\u7CFB\u30002355\u9032\u884C\u3000\u5C11\u3057\u3086\u3063\u304F\u308A\u3000\uFF12"
+      degrees: 04000000050000000000000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.1
+        max: 0.5
+      useOwnScale: 1
+      scale: 4
+      asWritten: 1
+      chords:
+      - notes: e3ffffffeffffffff2fffffff6fffffff9ffffff
+        degree: 4
+        label: Dm7
+      - notes: e3ffffffeffffffff2fffffff6fffffff9ffffff
+        degree: 4
+        label: Dm7
+      - notes: e5fffffff1fffffff4fffffff8fffffffbffffff
+        degree: 5
+        label: Em7
+      - notes: e5fffffff1fffffff4fffffff8fffffffbffffff
+        degree: 5
+        label: Em7
+      - notes: e9fffffff5fffffff8fffffffcffffffffffffff
+        degree: 0
+        label: G#m7
+      - notes: e9fffffff5fffffff8fffffffcffffffffffffff
+        degree: 0
+        label: G#m7
+      - notes: e8fffffff4fffffffbffffff0000000004000000
+        degree: 0
+        label: G
+      - notes: e8fffffff4fffffffbffffff0000000004000000
+        degree: 0
+        label: G
+    - name: "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u8907\u96D1\u3000\uFF14"
+      degrees: 03000000040000000500000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.2
+        max: 0.6
+      useOwnScale: 1
+      scale: 4
+      asWritten: 1
+      chords:
+      - notes: edfffffff9fffffffcffffff0000000003000000
+        degree: 3
+        label: Cm7
+      - notes: edfffffff9fffffffcffffff0000000003000000
+        degree: 3
+        label: Cm7
+      - notes: effffffffbfffffffeffffff0200000005000000
+        degree: 4
+        label: Dm7
+      - notes: effffffffbfffffffeffffff0200000005000000
+        degree: 4
+        label: Dm7
+      - notes: f1fffffffdffffff000000000400000007000000
+        degree: 5
+        label: Em7
+      - notes: f1fffffffdffffff000000000400000007000000
+        degree: 5
+        label: Em7
+      - notes: f4ffffff0000000004000000070000000c000000
+        degree: 0
+        label: G
+      - notes: f4ffffff0000000004000000070000000c000000
+        degree: 0
+        label: G
+    - name: "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u5358\u7D14\u6253\u3061\u30003"
+      degrees: 03000000040000000500000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.4
+        max: 0.8
+      useOwnScale: 1
+      scale: 4
+      asWritten: 1
+      chords:
+      - notes: edfffffff9fffffffcffffff0000000003000000
+        degree: 3
+        label: Cm7
+      - notes: edfffffff9fffffffcffffff0000000003000000
+        degree: 3
+        label: Cm7
+      - notes: effffffffbfffffffeffffff0200000005000000
+        degree: 4
+        label: Dm7
+      - notes: effffffffbfffffffeffffff0200000005000000
+        degree: 4
+        label: Dm7
+      - notes: f1fffffffdffffff000000000400000007000000
+        degree: 5
+        label: Em7
+      - notes: f1fffffffdffffff000000000400000007000000
+        degree: 5
+        label: Em7
+      - notes: f4ffffff000000000200000007000000
+        degree: 0
+        label: Gsus2
+      - notes: f4ffffff0000000004000000070000000c000000
+        degree: 0
+        label: G
+    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30006511\u9032\u884C\u3000\u9806\u756A\u6253\u3061\u3000\uFF12"
+      degrees: 05000000040000000100000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.6
+        max: -0.2
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fbffffff070000000a0000000e000000
+        degree: 4
+        label: Gm
+      - notes: fbffffff070000000a0000000e000000
+        degree: 4
+        label: Gm
+      - notes: f7ffffff03000000070000000c000000
+        degree: 1
+        label: "Cm/E\u266D"
+      - notes: f7ffffff03000000070000000c000000
+        degree: 1
+        label: "Cm/E\u266D"
+      - notes: f4ffffff05000000070000000c000000
+        degree: 0
+        label: Csus4
+      - notes: fbffffff0200000005000000070000000b000000
+        degree: 4
+        label: G7
+    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30006511\u9032\u884C\u3000\u88CF\u6253\u3061\uFF13"
+      degrees: 05000000040000000100000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.4
+        max: 0
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fbffffff070000000a0000000e000000
+        degree: 4
+        label: Gm
+      - notes: fbffffff070000000a0000000e000000
+        degree: 4
+        label: Gm
+      - notes: f7ffffff03000000070000000c000000
+        degree: 1
+        label: "Cm/E\u266D"
+      - notes: f7ffffff03000000070000000c000000
+        degree: 1
+        label: "Cm/E\u266D"
+      - notes: f4ffffff0200000005000000070000000c000000
+        degree: 0
+        label: Csus4(9)
+      - notes: fbffffff0200000005000000070000000b000000
+        degree: 4
+        label: G7
+    - name: "\u4E2D\u9593\u8B1B\u8A55\u30001645\u9032\u884C\u3000\u523B\u307F\u6253\u3061"
+      degrees: 05000000030000000400000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.2
+        max: 0.2
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: f9ffffff05000000090000000c00000011000000
+        degree: 3
+        label: F
+      - notes: f9ffffff05000000090000000c00000011000000
+        degree: 3
+        label: F
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: f4ffffff00000000070000000c00000010000000
+        degree: 0
+        label: C
+      - notes: f4ffffff00000000070000000c00000010000000
+        degree: 0
+        label: C
+    - name: "\u771F\u76F8\u89E3\u660E\u5F8C\u30004561\u9032\u884C"
+      degrees: 03000000040000000500000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.9
+        max: -0.5
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f9ffffff05000000090000000c000000
+        degree: 3
+        label: F
+      - notes: f9ffffff05000000090000000c000000
+        degree: 3
+        label: F
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: 0000000004000000070000000c000000
+        degree: 0
+        label: C
+      - notes: 0000000004000000070000000c000000
+        degree: 0
+        label: C
+    - name: "\u5546\u5E97\u8857\u30001456\u9032\u884C\u3000\u5358\u7D14\u6253\u3061\u3000\uFF11"
+      degrees: 00000000030000000400000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.1
+        max: 0.3
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f4ffffff04000000070000000c000000
+        degree: 0
+        label: C
+      - notes: f4ffffff04000000070000000c000000
+        degree: 0
+        label: C
+      - notes: f9ffffff05000000070000000c000000
+        degree: 3
+        label: Fsus2
+      - notes: f9ffffff05000000070000000c000000
+        degree: 3
+        label: Fsus2
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+    - name: "\u5546\u5E97\u8857\u30001456\u9032\u884C\u3000\u5358\u7D14\u6253\u3061\u3000\uFF12"
+      degrees: 00000000030000000400000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0
+        max: 0.4
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f4ffffff0000000004000000070000000b000000
+        degree: 0
+        label: Cmaj7
+      - notes: f4ffffff0000000004000000070000000b000000
+        degree: 0
+        label: Cmaj7
+      - notes: f9ffffff0000000005000000070000000c000000
+        degree: 3
+        label: Fsus2
+      - notes: f9ffffff0000000005000000070000000c000000
+        degree: 3
+        label: Fsus2
+      - notes: fbffffff04000000070000000b0000000e000000
+        degree: 4
+        label: G6
+      - notes: fbffffff04000000070000000b0000000e000000
+        degree: 4
+        label: G6
+      - notes: fdffffff07000000090000000c00000010000000
+        degree: 5
+        label: Am7
+      - notes: fdffffff07000000090000000c00000010000000
+        degree: 5
+        label: Am7
+    - name: "\u795E\u793E\u30006236\u9032\u884C\u3000\u9806\u756A\u88C5\u98FE\u306A\u3057\u3000\uFF11"
+      degrees: 00000000030000000400000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.3
+        max: 0.1
+      useOwnScale: 1
+      scale: 5
+      asWritten: 1
+      chords:
+      - notes: f4fffffffeffffff000000000300000007000000
+        degree: 0
+        label: Am7
+      - notes: f4fffffffeffffff000000000300000007000000
+        degree: 0
+        label: Am7
+      - notes: edfffffffcffffff000000000300000005000000
+        degree: 3
+        label: Dm7
+      - notes: edfffffffcffffff000000000300000005000000
+        degree: 3
+        label: Dm7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: E7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: E7
+      - notes: e8fffffffbfffffffeffffff0000000003000000
+        degree: 0
+        label: Am7
+      - notes: e8fffffffbfffffffeffffff0000000003000000
+        degree: 0
+        label: Am7
+    - name: "\u795E\u793E\u30006236\u9032\u884C\u3000\u9806\u756A\u88C5\u98FE\u3042\u308A\u3000\uFF12"
+      degrees: 00000000030000000400000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0
+        max: 0.4
+      useOwnScale: 1
+      scale: 5
+      asWritten: 1
+      chords:
+      - notes: f4fffffffeffffff000000000300000005000000070000000a000000
+        degree: 0
+        label: Am7(+1)
+      - notes: f4fffffffeffffff000000000300000005000000070000000a000000
+        degree: 0
+        label: Am7(+1)
+      - notes: edfffffffcffffff00000000030000000500000007000000
+        degree: 3
+        label: Dm9
+      - notes: edfffffffcffffff00000000030000000500000007000000
+        degree: 3
+        label: Dm9
+      - notes: efffffffffffffff0200000005000000070000000a000000
+        degree: 4
+        label: Em7(+1)
+      - notes: efffffffffffffff0200000005000000070000000a000000
+        degree: 4
+        label: Em7(+1)
+      - notes: e8fffffffbfffffffeffffff0000000003000000070000000a000000
+        degree: 0
+        label: Am7
+      - notes: e8fffffffbfffffffeffffff0000000003000000070000000a000000
+        degree: 0
+        label: Am7
+    - name: "\u30D4\u30A8\u30ED\u30006423\u9032\u884C\u3000\u88C5\u98FE\u3042\u308A\u3000\uFF11"
+      degrees: 00000000050000000300000004000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.9
+        max: -0.5
+      useOwnScale: 1
+      scale: 6
+      asWritten: 1
+      chords:
+      - notes: f4ffffff00000000020000000300000007000000
+        degree: 0
+        label: Amadd9
+      - notes: f4ffffff00000000020000000300000007000000
+        degree: 0
+        label: Amadd9
+      - notes: f0fffffffcffffff000000000300000006000000
+        degree: 5
+        label: F7
+      - notes: f0fffffffcffffff000000000300000006000000
+        degree: 5
+        label: F7
+      - notes: edfffffffbfffffffcffffff0000000005000000
+        degree: 3
+        label: Dmadd9
+      - notes: edfffffffbfffffffcffffff0000000005000000
+        degree: 3
+        label: Dmadd9
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: E7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: E7
+    - name: "\u30D4\u30A8\u30ED\u30006423\u9032\u884C\u3000\u88C5\u98FE\u306A\u3057\u3000\uFF12"
+      degrees: 00000000050000000300000004000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -1
+        max: -0.6
+      useOwnScale: 1
+      scale: 6
+      asWritten: 1
+      chords:
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Am
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Am
+      - notes: f0fffffffcffffff000000000300000006000000
+        degree: 5
+        label: F7
+      - notes: f0fffffffcffffff000000000300000006000000
+        degree: 5
+        label: F7
+      - notes: edfffffffcffffff0000000005000000
+        degree: 3
+        label: Dm
+      - notes: edfffffffcffffff0000000005000000
+        degree: 3
+        label: Dm
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: E7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: E7
+    - name: "\u30D4\u30B3\u30D4\u30B3\u30003456\u9032\u884C\u3000\u523B\u307F\u6253\u3061\u30001"
+      degrees: 02000000030000000400000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.1
+        max: 0.5
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f8ffffff04000000070000000b000000
+        degree: 2
+        label: Em
+      - notes: f8ffffff04000000070000000b000000
+        degree: 2
+        label: Em
+      - notes: f9ffffff05000000070000000c000000
+        degree: 3
+        label: Fsus2
+      - notes: f9ffffff05000000070000000c000000
+        degree: 3
+        label: Fsus2
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fdffffff090000000c0000001000000013000000
+        degree: 5
+        label: Am7
+      - notes: fdffffff090000000c0000001000000013000000
+        degree: 5
+        label: Am7
+    - name: "\u30D4\u30B3\u30D4\u30B3\u30003456\u9032\u884C\u3000\u6D41\u308C\u308B\u3000\uFF12"
+      degrees: 02000000030000000400000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.3
+        max: 0.7
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f8ffffff04000000070000000b0000000e000000
+        degree: 2
+        label: Em7
+      - notes: f8ffffff04000000070000000b0000000e000000
+        degree: 2
+        label: Em7
+      - notes: f9ffffff05000000080000000c0000000f000000
+        degree: 3
+        label: Fm7
+      - notes: f9ffffff05000000080000000c0000000f000000
+        degree: 3
+        label: Fm7
+      - notes: fbffffff070000000b0000000e00000011000000
+        degree: 4
+        label: G7
+      - notes: fbffffff070000000b0000000e00000011000000
+        degree: 4
+        label: G7
+      - notes: fdffffff090000000c0000001000000013000000
+        degree: 5
+        label: Am7
+      - notes: fdffffff090000000c0000001000000013000000
+        degree: 5
+        label: Am7
+    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF11"
+      degrees: 03000000040000000200000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.6
+        max: 1
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f9ffffff05000000090000000c000000
+        degree: 3
+        label: F
+      - notes: f9ffffff05000000090000000c000000
+        degree: 3
+        label: F
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF12"
+      degrees: 03000000040000000200000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.5
+        max: 0.9
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f9ffffff05000000090000000c00000010000000
+        degree: 3
+        label: Fmaj7
+      - notes: f9ffffff05000000090000000c00000010000000
+        degree: 3
+        label: Fmaj7
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+    rhythms:
+    - name: "\u9759\u304B"
+      kick: x...............
+      snare: ................
+      hat: ........g.......
+      bass: x...............
+      arpRate: 4
+      arousal:
+        min: -1
+        max: -0.45
+    - name: "\u3086\u3063\u305F\u308A"
+      kick: x.......x.......
+      snare: ........x.......
+      hat: ....g.......g...
+      bass: x.......x.......
+      arpRate: 4
+      arousal:
+        min: -0.75
+        max: 0
+    - name: "\u30DF\u30C7\u30A3\u30A2\u30E0"
+      kick: x.......x.x.....
+      snare: ....x.......x...
+      hat: ..o...o...o...o.
+      bass: x.....x.x.....f.
+      arpRate: 2
+      arousal:
+        min: -0.3
+        max: 0.4
+    - name: "\u30CF\u30FC\u30D5\u30BF\u30A4\u30E0"
+      kick: x..x......x.....
+      snare: ........x.......
+      hat: o.o.o.o.o.o.o.o.
+      bass: x..x......x.....
+      arpRate: 2
+      arousal:
+        min: -0.2
+        max: 0.5
+    - name: "\u30CE\u30EA"
+      kick: x...x...x...x...
+      snare: ....x.......x...
+      hat: o.o.o.o.o.o.o.o.
+      bass: x.x...x.x.o...f.
+      arpRate: 2
+      arousal:
+        min: 0.1
+        max: 0.75
+    - name: "\u75BE\u8D70"
+      kick: x...x...x...x.x.
+      snare: ....x..g....x.g.
+      hat: ogogogogogogogog
+      bass: x.x.x.x.x.x.o.f.
+      arpRate: 1
+      arousal:
+        min: 0.5
+        max: 1
+    motifs:
+    - name: "1.\u30B8\u30E3\u30BA\u7CFB\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3D\u3000\u524D\u534A"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.4488189
+        semitone: 12
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 0
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 9
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 8
+        velocity: 0.4488189
+        semitone: 12
+      - bar: 1
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 1
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 1
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 1
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 9
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.4488189
+        semitone: 8
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 6
+      - bar: 2
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 6
+      - bar: 2
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 8
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 8
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.4488189
+        semitone: 9
+      - bar: 3
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 3
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.4488189
+        semitone: 12
+      - bar: 4
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 4
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 4
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 9
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 8
+        velocity: 0.4488189
+        semitone: 12
+      - bar: 5
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 5
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 5
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 9
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.4488189
+        semitone: 8
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 6
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 6
+      - bar: 6
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 8
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 8
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.4488189
+        semitone: 9
+      - bar: 7
+        step: 8
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 7
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 8
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 8
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 8
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 8
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 8
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 8
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 8
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 8
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 9
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 9
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 9
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 9
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 10
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 10
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 10
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 10
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 10
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 10
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 10
+        step: 11
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 11
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 11
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 11
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 11
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 11
+        step: 7
+        degree: 0
+        length: 9
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 12
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 12
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 12
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 12
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 12
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 12
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 12
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 12
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 13
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 13
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 13
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 14
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 14
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 14
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 14
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 14
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 14
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 14
+        step: 11
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 15
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 15
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 15
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 15
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 15
+        step: 7
+        degree: 0
+        length: 9
+        velocity: 0.8031496
+        semitone: 17
+      lengthBars: 16
+      compatibleProgressions:
+      - "\u30B8\u30E3\u30BA\u7CFB\u30002355\u9032\u884C\u3000\u521D\u3081"
+      - "\u30B8\u30E3\u30BA\u7CFB\u30002355\u9032\u884C\u3000\u5C11\u3057\u3086\u3063\u304F\u308A\u3000\uFF12"
+      valence:
+        min: 0.1
+        max: 0.5
+      arousal:
+        min: 0
+        max: 0.8
+    - name: "2.1\u30B8\u30E3\u30BA\u7CFB\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3G\u3000\u5F8C\u534A"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 0
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 0
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 2
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 2
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 20
+      - bar: 3
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 3
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 15
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 4
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 4
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 5
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 5
+        step: 4
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 6
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 7
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 20
+      - bar: 7
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 7
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 7
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      lengthBars: 8
+      compatibleProgressions:
+      - "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u5358\u7D14\u6253\u3061\u30003"
+      - "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u8907\u96D1\u3000\uFF14"
+      valence:
+        min: 0.4
+        max: 0.8
+      arousal:
+        min: 0
+        max: 0.4
+    - name: "2.2\u30B8\u30E3\u30BA\u7CFB\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3G
+        \u5F8C\u534A"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 12
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 0
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 18
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 14
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 2
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 2
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 20
+      - bar: 3
+        step: 4
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 3
+        step: 8
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 12
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 18
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 5
+        step: 4
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 5
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 5
+        step: 14
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 6
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 20
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 6
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 7
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 7
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 10
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 17
+      lengthBars: 8
+      compatibleProgressions:
+      - "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u8907\u96D1\u3000\uFF14"
+      - "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u5358\u7D14\u6253\u3061\u30003"
+      valence:
+        min: 0.1
+        max: 0.5
+      arousal:
+        min: -0.3
+        max: 0.1
+    - name: "2.3\u30B8\u30E3\u30BA\u7CFB\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3G\u3000\u5F8C\u534A"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.4488189
+        semitone: 15
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.4488189
+        semitone: 15
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 1
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 2
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 20
+      - bar: 2
+        step: 12
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 16
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 4
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.4488189
+        semitone: 15
+      - bar: 4
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.4488189
+        semitone: 15
+      - bar: 5
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 5
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 5
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 6
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 20
+      - bar: 6
+        step: 12
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 7
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 8
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 17
+      lengthBars: 8
+      compatibleProgressions:
+      - "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u5358\u7D14\u6253\u3061\u30003"
+      - "\u30B8\u30E3\u30BA\u7CFB\u30001235\u9032\u884C\u3000\u8907\u96D1\u3000\uFF14"
+      valence:
+        min: -0.1
+        max: 0.3
+      arousal:
+        min: -0.4
+        max: 0
+    - name: "3.\u30D4\u30A8\u30ED\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3A\u3000\u65E9\u3044"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 0
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 0
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 0
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 0
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 0
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 0
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -2
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -3
+      - bar: 0
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -4
+      - bar: 0
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -5
+      - bar: 0
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 6
+      - bar: 1
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 1
+        step: 6
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 1
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 1
+        step: 10
+        degree: 0
+        length: 5
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 2
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -4
+      - bar: 2
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -7
+      - bar: 2
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -4
+      - bar: 2
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 2
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 2
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 2
+        step: 7
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 2
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 2
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 2
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 2
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 2
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 2
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 3
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 3
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 3
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 3
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -5
+      - bar: 3
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 3
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 3
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 3
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 4
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 4
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 4
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 4
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 7
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 4
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 4
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 4
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 4
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 4
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 6
+      - bar: 5
+        step: 3
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 5
+        step: 6
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 6
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -4
+      - bar: 6
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -7
+      - bar: 6
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 6
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -4
+      - bar: 6
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -7
+      - bar: 6
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 6
+        step: 7
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -4
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -7
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 6
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 6
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 7
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 7
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 7
+        step: 5
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 7
+        step: 7
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 7
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 7
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 7
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 7
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 7
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 7
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 0
+      lengthBars: 8
+      compatibleProgressions:
+      - "\u30D4\u30A8\u30ED\u30006423\u9032\u884C\u3000\u88C5\u98FE\u3042\u308A\u3000\uFF11"
+      valence:
+        min: -1
+        max: -0.6
+      arousal:
+        min: 0.3
+        max: 0.7
+    - name: "4.\u30D4\u30B3\u30D4\u30B3\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3C"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 0
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 0
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 0
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 1
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 1
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 1
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 1
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 1
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 2
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 2
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 2
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 2
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 2
+        step: 5
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 2
+        step: 9
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 2
+        step: 11
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 2
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 3
+        step: 1
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 3
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 3
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 3
+        step: 4
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 3
+        step: 5
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 11
+      - bar: 3
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 3
+        step: 7
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 3
+        step: 8
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 12
+      lengthBars: 4
+      compatibleProgressions:
+      - "\u30D4\u30B3\u30D4\u30B3\u30003456\u9032\u884C\u3000\u523B\u307F\u6253\u3061\u30001"
+      - "\u30D4\u30B3\u30D4\u30B3\u30003456\u9032\u884C\u3000\u6D41\u308C\u308B\u3000\uFF12"
+      valence:
+        min: -0.5
+        max: -0.1
+      arousal:
+        min: -0.4
+        max: 0
+    - name: "5.\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3C\u3000\u3086\u3063\u304F\u308A"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 11
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 0
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 0
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 5
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 1
+        step: 6
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 1
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 2
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 2
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 15
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 11
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 4
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 4
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 5
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 5
+        step: 6
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 5
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 6
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 6
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 15
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 8
+        step: 0
+        degree: 0
+        length: 11
+        velocity: 0.8031496
+        semitone: 0
+      - bar: 8
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 8
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 9
+        step: 0
+        degree: 0
+        length: 5
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 9
+        step: 6
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: -1
+      - bar: 9
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: -5
+      - bar: 10
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 10
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 10
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 1
+      - bar: 10
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 10
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 11
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 4
+      - bar: 11
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 11
+        step: 8
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 11
+        step: 12
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 4
+      lengthBars: 12
+      compatibleProgressions:
+      - "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF11"
+      - "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF12"
+      valence:
+        min: -0.1
+        max: 0.3
+      arousal:
+        min: -0.6
+        max: -0.2
+    basses: []
+  drumMap:
+    kick: 2400000023000000
+    snare: 260000002800000025000000
+    hat: 2a0000002c0000002e000000
+  logPlans: 1

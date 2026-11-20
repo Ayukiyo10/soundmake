@@ -1,0 +1,14 @@
+{
+    "name": "EmotionComposer.Share",
+    "rootNamespace": "EmotionComposer.Share",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

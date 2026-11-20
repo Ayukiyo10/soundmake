@@ -1,0 +1,16 @@
+{
+    "name": "EmotionComposer.Music",
+    "rootNamespace": "EmotionComposer.Music",
+    "references": [
+        "EmotionComposer.Emotion"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

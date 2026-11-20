@@ -1,0 +1,20 @@
+{
+    "name": "EmotionComposer.Runtime",
+    "rootNamespace": "EmotionComposer",
+    "references": [
+        "EmotionComposer.Emotion",
+        "EmotionComposer.Music",
+        "EmotionComposer.Share",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

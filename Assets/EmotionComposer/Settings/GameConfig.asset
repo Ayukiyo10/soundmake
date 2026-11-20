@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d62ac5a30fd33042a2376466e2dee01, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.GameConfig
+  backgroundTop: {r: 0.1, g: 0.12, b: 0.22, a: 1}
+  backgroundBottom: {r: 0.04, g: 0.05, b: 0.1, a: 1}
+  panelColor: {r: 1, g: 1, b: 1, a: 0.025}
+  textColor: {r: 0.95, g: 0.96, b: 1, a: 1}
+  subTextColor: {r: 0.7, g: 0.74, b: 0.85, a: 1}
+  accentColor: {r: 1, g: 0.78, b: 0.35, a: 1}
+  inactiveColor: {r: 1, g: 1, b: 1, a: 0.07}
+  valenceColor: {r: 1, g: 0.62, b: 0.45, a: 1}
+  arousalColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  dominanceColor: {r: 0.72, g: 0.6, b: 1, a: 1}
+  screenFadeDuration: 0.35
+  composeDuration: 7
+  selectedScale: 1.18
+  hoverScale: 1.06
+  scaleLerpSpeed: 14
+  selectedHighlightAlpha: 0.12
+  hoverHighlightAlpha: 0.05
+  confirmCooldown: 0.25
+  gaugeSmoothTime: 0.35
+  colorLerpSpeed: 6
+  currentPulseSpeed: 3
+  layerNames:
+  - "\u30D1\u30C3\u30C9"
+  - "\u30D9\u30FC\u30B9"
+  - "\u30C9\u30E9\u30E0"
+  - "\u30E1\u30ED\u30C7\u30A3"
+  - "\u30A2\u30EB\u30DA\u30B8\u30AA"
+  - "\u30CF\u30A4\u30CF\u30C3\u30C8"
+  - "\u5BFE\u65CB\u5F8B"
+  - "\u9AD8\u97F3\u30D1\u30C3\u30C9"
+  - "\u4ED5\u4E0A\u3052"
