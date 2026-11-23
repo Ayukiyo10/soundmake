@@ -62,6 +62,10 @@ namespace EmotionComposer.Data
         public string speakerName = "ナビ";
         [Tooltip("表情の一覧。いちばん上が基本の表情。絵が1枚もなければ仮の絵(図形)を出す")]
         public List<Expression> expressions = new List<Expression> { new Expression() };
+        [Tooltip("キャラクターの絵の大きさ(1 = 520x560)。大きくすると下側は台詞の枠の後ろに隠れる")]
+        [Range(0.5f, 2.5f)] public float characterScale = 1.5f;
+        [Tooltip("キャラクターの位置のずれ(px、1920x1080 基準。X は右、Y は上がプラス)")]
+        public Vector2 characterOffset = new Vector2(0f, 140f);
 
         [Header("台詞(1つの要素 = 1回のクリックで送る1画面ぶん)")]
         public List<Line> script = DefaultScript();

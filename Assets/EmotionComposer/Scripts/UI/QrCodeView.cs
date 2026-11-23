@@ -32,6 +32,7 @@ namespace EmotionComposer.UI
         {
             events.SongShareReady += Show;
             events.SongShareFailed += ShowFailed;
+            events.SongShareStatus += ShowStatus;
             events.SongPrepareProgress += OnPrepareProgress;
             events.ScreenChanged += OnScreenChanged;
             Hide();
@@ -41,6 +42,7 @@ namespace EmotionComposer.UI
         {
             events.SongShareReady -= Show;
             events.SongShareFailed -= ShowFailed;
+            events.SongShareStatus -= ShowStatus;
             events.SongPrepareProgress -= OnPrepareProgress;
             events.ScreenChanged -= OnScreenChanged;
         }
@@ -55,6 +57,19 @@ namespace EmotionComposer.UI
             {
                 string format = config != null ? config.preparingText : "{0}%";
                 preparingLabel.text = string.Format(format, Mathf.RoundToInt(Mathf.Clamp01(t) * 100f));
+                preparingLabel.gameObject.SetActive(true);
+            }
+        }
+
+        /// <summary>QRコードを出す前の案内(「インターネットに接続中…」など)を、QRコードの場所に出す</summary>
+        private void ShowStatus(string message)
+        {
+            if (CurrentUrl != null) return;
+            if (card != null) card.SetActive(true);
+            if (qrImage != null) qrImage.enabled = false;
+            if (preparingLabel != null)
+            {
+                preparingLabel.text = message;
                 preparingLabel.gameObject.SetActive(true);
             }
         }
@@ -89,7 +104,7 @@ namespace EmotionComposer.UI
             if (captionText != null) captionText.text = config != null ? config.qrCaption : "";
             if (hintText != null)
             {
-                hintText.text = config != null ? config.networkHint : "";
+                hintText.text = config != null ? config.CurrentHint : "";
                 hintText.gameObject.SetActive(!string.IsNullOrEmpty(hintText.text));
             }
             if (card != null) card.SetActive(true);

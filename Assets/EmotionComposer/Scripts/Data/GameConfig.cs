@@ -48,6 +48,15 @@ namespace EmotionComposer.Data
         public SamArtConfig samArt;
         [Tooltip("画面の部品の絵(評価の星など。Settings/UiArt.asset)。空ならプログラムで描いた形を使う")]
         public UiArtConfig uiArt;
+
+        [Header("BGM(タイトルと会話の画面だけで流す)")]
+        [Tooltip("タイトル画面の曲。Assets/EmotionComposer/Audio に bgm_title を置くと自動で入る")]
+        public AudioClip titleBgm;
+        [Tooltip("会話画面の曲。空ならタイトルの曲を続けて流す(bgm_intro で自動で入る)")]
+        public AudioClip introBgm;
+        [Range(0f, 1f)] public float bgmVolume = 0.6f;
+        [Tooltip("曲の切り替えと、質問に進むときに消えていく時間(秒)")]
+        [Range(0f, 5f)] public float bgmFadeSeconds = 1.2f;
         [Tooltip("選択中のピクトグラムの拡大率")]
         public float selectedScale = 1.18f;
         [Tooltip("マウスを乗せたときの拡大率")]

@@ -29,8 +29,20 @@ namespace EmotionComposer.Music.Composition
         public float aeolianAbove = -0.5f;
         // それ未満は Phrygian
 
-        /// <summary>キー(主音のMIDI番号)の候補。最初の回答から決まる</summary>
+        /// <summary>キー(主音のMIDI番号)の候補。最初の回答から決まる(会話の読み方で決めないとき)</summary>
         public int[] keyRoots = { 60, 62, 63, 65, 67, 57 };
+
+        // ---- 会話の読み方 → キー ----
+        /// <summary>質問の前の会話の読み方(せっかち〜じっくり)でキーを決めるか</summary>
+        public bool keyFromReading = true;
+        /// <summary>読み方で選ぶキー(主音のMIDI番号)を、せっかち → じっくり の順に。初期値は D, G, A, C, F, E♭</summary>
+        public int[] readingKeyRoots = { 62, 67, 57, 60, 65, 63 };
+        /// <summary>読むのにかかる目安(1秒あたりの文字数)</summary>
+        public float readingCharsPerSecond = 8f;
+        /// <summary>目安の時間のこの倍以下で進める人を、いちばんせっかちとする</summary>
+        public float readingFastRatio = 0.5f;
+        /// <summary>目安の時間のこの倍以上かける人を、いちばんじっくりとする</summary>
+        public float readingSlowRatio = 2f;
 
         // ---- Dominance → 音域・音色 ----
         public float dominanceThreshold = 0.3f;
@@ -62,7 +74,8 @@ namespace EmotionComposer.Music.Composition
 
         /// <param name="keySeed">キー選び用(最初の回答から決まり、途中で調が飛び回らないようにする)</param>
         /// <param name="seed">和音の味付けなど用(全回答から決まる)</param>
-        public SongPlan Compose(EmotionState s, ulong keySeed, ulong seed, ComposerSettings cfg, MaterialSet materials)
+        /// <param name="keyRootOverride">0以上なら、この主音(MIDI番号)を使う(会話の読み方で決めたキー)</param>
+        public SongPlan Compose(EmotionState s, ulong keySeed, ulong seed, ComposerSettings cfg, MaterialSet materials, int keyRootOverride = -1)
         {
             cfg ??= new ComposerSettings();
             float v = s.Valence, a = s.Arousal, d = s.Dominance, c = s.Confidence;
@@ -74,6 +87,7 @@ namespace EmotionComposer.Music.Composition
             // ---- キーとスケール ----
             _rng.Reseed(keySeed);
             plan.rootMidi = cfg.keyRoots != null && cfg.keyRoots.Length > 0 ? cfg.keyRoots[_rng.Range(0, cfg.keyRoots.Length)] : 60;
+            if (keyRootOverride >= 0) plan.rootMidi = keyRootOverride; // 乱数の進み方は変えない(素材選びが同じになるように)
             plan.mode = ModeFor(v, cfg);
 
             // ---- テンポ・強さ・跳ね ----

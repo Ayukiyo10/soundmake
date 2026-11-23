@@ -38,6 +38,9 @@ namespace EmotionComposer.UI
         private float _scaleVelocity;
         private bool _dotBaseSaved;
         private Vector2 _dotBase, _dotImageBase;
+        private Image _selectImage;      // 選んだときの後ろの絵(SamArt に絵があるときだけ)
+        private RectTransform _selectRt;
+        private bool _useSelectImage;
 
         public int Value => value;
         public RectTransform Visual => visual;
@@ -101,6 +104,39 @@ namespace EmotionComposer.UI
                 c.a = 0f;
                 highlight.color = c;
             }
+
+            // 選んだときの後ろの絵
+            Sprite sel = art != null ? art.GetSelectBackground(axis, dot != null) : null;
+            _useSelectImage = sel != null && highlight != null;
+            if (_useSelectImage)
+            {
+                EnsureSelectImage(art.selectBackgroundPops);
+                _selectImage.sprite = sel;
+                var c = art.tintSelectBackground ? axisColor : Color.white;
+                c.a = 0f;
+                _selectImage.color = c;
+            }
+            if (_selectImage != null) _selectImage.enabled = _useSelectImage;
+        }
+
+        /// <summary>後ろの絵の Image を用意する(シーンを作り直さなくても使えるよう、なければここで作る)。</summary>
+        private void EnsureSelectImage(bool pops)
+        {
+            Transform parent = pops ? visual : highlight.transform.parent;
+            if (_selectImage == null)
+            {
+                var go = new GameObject("SelectImage", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                go.layer = gameObject.layer;
+                _selectRt = (RectTransform)go.transform;
+                _selectImage = go.GetComponent<Image>();
+                _selectImage.raycastTarget = false;
+                _selectImage.preserveAspect = false;
+            }
+            if (_selectRt.parent != parent) _selectRt.SetParent(parent, false);
+            // 人形・点より後ろ(弾ませるときは Visual の一番後ろ、そうでなければ下地のすぐ上)
+            if (pops) _selectRt.SetAsFirstSibling();
+            else _selectRt.SetSiblingIndex(highlight.transform.GetSiblingIndex() + 1);
+            _selectRt.anchorMin = _selectRt.anchorMax = _selectRt.pivot = new Vector2(0.5f, 0.5f);
         }
 
         public void SetSelected(bool selected) => _selected = selected;
@@ -118,6 +154,38 @@ namespace EmotionComposer.UI
 
         private void OnDisable() => _hover = false;
 
+        private bool _picSaved;
+        private Vector2 _picBase, _pictoBase;
+
+        /// <summary>SamArt の「人形の絵の大きさ・位置」を反映(プレイ中に変えてもすぐ変わる)</summary>
+        private void ApplyPictureSize()
+        {
+            if (dot != null) return; // 点の枠は対象外
+            var art = _config.samArt;
+            if (art == null) return;
+            var pic = pictureImage != null ? pictureImage.rectTransform : null;
+            var picto = pictogram != null ? pictogram.rectTransform : null;
+            if (!_picSaved)
+            {
+                if (pic != null) _picBase = pic.anchoredPosition;
+                if (picto != null) _pictoBase = picto.anchoredPosition;
+                _picSaved = true;
+            }
+            var sc = new Vector3(art.pictureScale, art.pictureScale, 1f);
+            if (pic != null)
+            {
+                if (pic.localScale != sc) pic.localScale = sc;
+                var p = _picBase + art.pictureOffset;
+                if (pic.anchoredPosition != p) pic.anchoredPosition = p;
+            }
+            if (picto != null)
+            {
+                if (picto.localScale != sc) picto.localScale = sc;
+                var p = _pictoBase + art.pictureOffset;
+                if (picto.anchoredPosition != p) picto.anchoredPosition = p;
+            }
+        }
+
         private void Update()
         {
             if (_config == null) return;
@@ -130,13 +198,34 @@ namespace EmotionComposer.UI
             _scaleVelocity += (_config.popStiffness * (targetScale - _scale) - _config.popDamping * _scaleVelocity) * sdt;
             _scale += _scaleVelocity * sdt;
             visual.localScale = new Vector3(_scale, _scale, 1f);
+            ApplyPictureSize();
 
             if (highlight != null)
             {
                 var c = _axisColor;
                 float targetA = _selected ? _config.selectedHighlightAlpha : (_hover ? _config.hoverHighlightAlpha : 0f);
+                if (_useSelectImage) targetA = 0f; // 絵を使うときは角丸の四角は出さない
                 c.a = Mathf.Lerp(highlight.color.a, targetA, k);
                 highlight.color = c;
+            }
+
+            if (_useSelectImage && _selectImage != null)
+            {
+                var art = _config.samArt;
+                var hlRt = highlight.rectTransform;
+                Vector2 size = hlRt.rect.size * art.selectBackgroundScale;
+                _selectRt.sizeDelta = size;
+                // 下地(Highlight)の中心に合わせる
+                Vector3 centerWorld = hlRt.TransformPoint(hlRt.rect.center);
+                var parentRt = (RectTransform)_selectRt.parent;
+                Vector2 local = parentRt.InverseTransformPoint(centerWorld);
+                local -= parentRt.rect.center; // anchor(0.5,0.5) 基準へ
+                _selectRt.anchoredPosition = local + art.selectBackgroundOffset;
+
+                float targetA = _selected ? art.selectBackgroundAlpha : (_hover ? art.hoverBackgroundAlpha : 0f);
+                var sc = _selectImage.color;
+                sc.a = Mathf.Lerp(sc.a, targetA, k);
+                _selectImage.color = sc;
             }
         }
     }

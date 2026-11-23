@@ -24,6 +24,7 @@ namespace EmotionComposer.Music.Playback
         private EmotionState _state = EmotionState.Neutral(0.5f);
         private ulong _keySeed;
         private ulong _seed;
+        private int _keyRoot = -1; // 会話の読み方で決めた主音(-1 なら最初の回答で決める)
         private bool _active;
         private GameEvents _events;
         private bool _songPlaying;
@@ -36,6 +37,7 @@ namespace EmotionComposer.Music.Playback
             events.ScreenChanged += OnScreenChanged;
             events.LayerCountChanged += OnLayerCountChanged;
             events.SeedsUpdated += OnSeedsUpdated;
+            events.ReadingMeasured += OnReadingMeasured;
             events.EmotionUpdated += OnEmotionUpdated;
             events.SongPlayRequested += OnSongPlayRequested;
             events.SongStopRequested += OnSongStopRequested;
@@ -48,6 +50,7 @@ namespace EmotionComposer.Music.Playback
             events.ScreenChanged -= OnScreenChanged;
             events.LayerCountChanged -= OnLayerCountChanged;
             events.SeedsUpdated -= OnSeedsUpdated;
+            events.ReadingMeasured -= OnReadingMeasured;
             events.EmotionUpdated -= OnEmotionUpdated;
             events.SongPlayRequested -= OnSongPlayRequested;
             events.SongStopRequested -= OnSongStopRequested;
@@ -62,6 +65,7 @@ namespace EmotionComposer.Music.Playback
             {
                 case GameScreen.Title:
                     _active = false;
+                    _keyRoot = -1;
                     sequencer.Stop();
                     SetSongPlaying(false);
                     break;
@@ -92,6 +96,22 @@ namespace EmotionComposer.Music.Playback
         {
             _keySeed = keySeed;
             _seed = seed;
+        }
+
+        private static readonly string[] NoteNames = { "C", "C#", "D", "E♭", "E", "F", "F#", "G", "A♭", "A", "B♭", "B" };
+
+        /// <summary>会話の読み方から、このプレイの曲のキーを決める</summary>
+        private void OnReadingMeasured(ReadingRecord r)
+        {
+            var cfg = composerConfig != null ? composerConfig.settings : null;
+            float score = ReadingPace.Score(r.seconds, r.chars, r.skipped, cfg);
+            _keyRoot = ReadingPace.KeyFor(score, cfg);
+            if (Application.isEditor || Debug.isDebugBuild)
+            {
+                string key = _keyRoot >= 0 ? NoteNames[_keyRoot % 12] : "最初の回答で決める";
+                Debug.Log($"[Music] 会話の読み方 {(score < 0f ? "測れず" : score.ToString("0.00"))}" +
+                          $"(0=せっかち 1=じっくり、{r.seconds.Count}画面{(r.skipped ? "・スキップ" : "")}) → キー {key}");
+            }
         }
 
         private void OnEmotionUpdated(EmotionState state)
@@ -146,7 +166,7 @@ namespace EmotionComposer.Music.Playback
         {
             var plan = _composer.Compose(_state, _keySeed, _seed,
                 composerConfig != null ? composerConfig.settings : null,
-                composerConfig != null ? composerConfig.materials : null);
+                composerConfig != null ? composerConfig.materials : null, _keyRoot);
             if (composerConfig != null && composerConfig.logPlans && (Application.isEditor || Debug.isDebugBuild))
             {
                 Debug.Log($"[Music] n={_state.AnswerCount} {plan.description}");

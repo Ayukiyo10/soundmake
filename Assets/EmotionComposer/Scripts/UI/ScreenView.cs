@@ -12,6 +12,8 @@ namespace EmotionComposer.UI
     {
         [Tooltip("どの画面で表示するか(複数選択可)")]
         [SerializeField] private GameScreen visibleOn = GameScreen.Title;
+        /// <summary>この画面が表示される場面</summary>
+        public GameScreen VisibleOn => visibleOn;
 
         protected GameEvents Events { get; private set; }
         protected GameConfig Config { get; private set; }

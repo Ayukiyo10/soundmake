@@ -68,11 +68,19 @@ namespace EmotionComposer.EditorTools
                     continue;
                 }
 
-                if (string.Equals(name, "dot", System.StringComparison.OrdinalIgnoreCase))
+                string lower = name.ToLowerInvariant();
+                if (lower == "dot") { art.sharedDot = sprite; count++; continue; }
+                if (lower == "select") { art.selectBackground = sprite; count++; continue; }
+                if (lower == "select_dot") { art.selectBackgroundDot = sprite; count++; continue; }
+                if (lower.EndsWith("_select"))
                 {
-                    art.sharedDot = sprite;
-                    count++;
-                    continue;
+                    string ax = lower.Substring(0, lower.Length - 7);
+                    if (ax == "valence" || ax == "arousal" || ax == "dominance")
+                    {
+                        art.Get(ParseAxis(ax)).selectBackground = sprite;
+                        count++;
+                        continue;
+                    }
                 }
                 var m = NamePattern.Match(name);
                 if (!m.Success)
@@ -92,7 +100,7 @@ namespace EmotionComposer.EditorTools
             {
                 Debug.Log($"[SAMの絵] {count} 枚を割り当てました。");
                 if (unknown.Count > 0)
-                    Debug.LogWarning("[SAMの絵] 名前から場所がわからない画像があります(例: valence_1, arousal_4, dot):\n" +
+                    Debug.LogWarning("[SAMの絵] 名前から場所がわからない画像があります(例: valence_1, arousal_4, dot, select, select_dot, valence_select):\n" +
                                      string.Join("\n", unknown));
             }
             return count;
@@ -115,6 +123,20 @@ namespace EmotionComposer.EditorTools
     /// </summary>
     internal sealed class SamArtPostprocessor : AssetPostprocessor
     {
+        /// <summary>BGM は大きいので、少しずつ読みながら鳴らす設定にする(初回だけ)。</summary>
+        private void OnPreprocessAudio()
+        {
+            if (!assetPath.StartsWith(BgmAssigner.AudioDir + "/")) return;
+            var ai = (AudioImporter)assetImporter;
+            if (!ai.importSettingsMissing) return;
+            var s = ai.defaultSampleSettings;
+            s.loadType = AudioClipLoadType.Streaming;
+            s.compressionFormat = AudioCompressionFormat.Vorbis;
+            s.quality = 0.7f;
+            ai.defaultSampleSettings = s;
+            ai.loadInBackground = true;
+        }
+
         private void OnPreprocessTexture()
         {
             if (!assetPath.StartsWith(SamArtAssigner.ArtDir + "/")) return;
@@ -136,6 +158,8 @@ namespace EmotionComposer.EditorTools
             Run(imported, moved, SamArtAssigner.SamDir, () => SamArtAssigner.Assign(true));
             Run(imported, moved, NaviArtAssigner.NaviDir, () => NaviArtAssigner.Assign(true));
             Run(imported, moved, UiArtAssigner.UiDir, () => UiArtAssigner.Assign(true));
+            Run(imported, moved, UiArtAssigner.FontDir, () => UiArtAssigner.Assign(true));
+            Run(imported, moved, BgmAssigner.AudioDir, () => BgmAssigner.Assign(true));
         }
 
         private static void Run(string[] imported, string[] moved, string dir, System.Func<int> assign)

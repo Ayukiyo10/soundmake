@@ -78,6 +78,7 @@ namespace EmotionComposer.EditorTools
             EnsureFolder(NaviArtAssigner.NaviDir);
             UiArtAssigner.GetOrCreate();
             EnsureFolder(UiArtAssigner.UiDir);
+            EnsureFolder(BgmAssigner.AudioDir);
             EnsureParticleMaterial();
             LoadOrCreate<QuestionDatabase>(QuestionDbPath,
                 d => d.EditorSetContents(DefaultContent.Questions(), DefaultContent.Axes()));
@@ -248,6 +249,13 @@ namespace EmotionComposer.EditorTools
             var share = musicGo.AddComponent<SongShareService>();
             UiFactory.Set(share, "config", shareConfig);
 
+            // BGM(タイトルと会話の画面だけ。2つの音源を交互に使ってフェードで切り替える)
+            var bgmGo = new GameObject("Bgm");
+            bgmGo.transform.SetParent(musicGo.transform, false);
+            var bgm = bgmGo.AddComponent<BgmPlayer>();
+            UiFactory.Set(bgm, "sourceA", MakeBgmSource("SourceA", bgmGo.transform));
+            UiFactory.Set(bgm, "sourceB", MakeBgmSource("SourceB", bgmGo.transform));
+
             // 選択・決定の演出
             var particleGo = new GameObject("SelectionParticles");
             var ps = particleGo.AddComponent<ParticleSystem>();
@@ -308,6 +316,33 @@ namespace EmotionComposer.EditorTools
             UiFactory.Set(view, "effectConfig", effectConfig);
             UiFactory.Set(view, "imageA", MakeBackgroundImage("ImageA", rt));
             UiFactory.Set(view, "imageB", MakeBackgroundImage("ImageB", rt));
+        }
+
+        private static AudioSource MakeBgmSource(string name, Transform parent)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var s = go.AddComponent<AudioSource>();
+            s.playOnAwake = false;
+            s.loop = true;
+            s.volume = 0f;
+            s.spatialBlend = 0f;
+            return s;
+        }
+
+        /// <summary>会話の枠・名前の札に、絵で差し替えるための部品(ArtPanel)を付ける。</summary>
+        private static void AttachPanel(Graphic shape, PanelKind kind, TMP_Text text)
+        {
+            var artRt = UiFactory.Stretch(UiFactory.NewRect("Art", shape.transform));
+            artRt.SetAsFirstSibling(); // 文字より後ろ
+            var img = artRt.gameObject.AddComponent<Image>();
+            img.raycastTarget = false;
+            img.enabled = false;
+            var panel = shape.gameObject.AddComponent<ArtPanel>();
+            UiFactory.SetInt(panel, "kind", (int)kind);
+            UiFactory.Set(panel, "shape", shape);
+            UiFactory.Set(panel, "art", img);
+            UiFactory.Set(panel, "text", text);
         }
 
         /// <summary>背景の絵。画面の縦横比が違っても隙間ができないよう、はみ出す側を切って画面を覆う。</summary>
@@ -729,6 +764,8 @@ namespace EmotionComposer.EditorTools
             UiFactory.Stretch(name.rectTransform);
             var body = ui.Text(box.transform, "Body", "", 38, c.textColor, TextAlignmentOptions.TopLeft, 60, 70, 1380, 200);
             var mark = ui.Text(box.transform, "AdvanceMark", "▼", 28, c.accentColor, TextAlignmentOptions.Center, 1420, 240, 40, 40);
+            AttachPanel(box, PanelKind.DialogBox, body);
+            AttachPanel(plate, PanelKind.NamePlate, name);
 
             var skip = ui.Button(t, "SkipButton", "スキップ", 26, new Color(1f, 1f, 1f, 0.12f), c.textColor, W - 260, 40, 200, 64, 32);
             AttachArt(skip, ButtonKind.Skip);

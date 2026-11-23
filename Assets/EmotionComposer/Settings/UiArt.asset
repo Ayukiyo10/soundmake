@@ -14,42 +14,183 @@ MonoBehaviour:
   m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.UiArtConfig
   backgroundCommon: {fileID: 0}
   backgroundTitle: {fileID: 21300000, guid: 92cda7fba6edc3342933c445246c0348, type: 3}
-  backgroundIntro: {fileID: 0}
+  backgroundIntro: {fileID: 21300000, guid: da82d16c3c74b394d873588627d93ff8, type: 3}
   backgroundQuestion: {fileID: 21300000, guid: ecd7f817e4846da4ea5d61873461c868, type: 3}
-  backgroundComposing: {fileID: 0}
-  backgroundResult: {fileID: 0}
+  backgroundComposing: {fileID: 21300000, guid: d0971154db7443547824cbff02cf5929, type: 3}
+  backgroundResult: {fileID: 21300000, guid: 3f0e1e036ba6236439cff0a418987733, type: 3}
   backgroundFade: 0.5
   startButton:
     normal: {fileID: 21300000, guid: b7e08e8340dff554ca66937d0f372ef7, type: 3}
     hover: {fileID: 21300000, guid: cc611987cf2d37c4ab846fb0360a9775, type: 3}
     pressed: {fileID: 0}
     hideLabel: 0
+    size: 1
+    labelOffset: {x: 0, y: 0}
+    labelSize: 1
+    changeLabelColor: 0
+    labelColor: {r: 1, g: 1, b: 1, a: 1}
   confirmButton:
     normal: {fileID: 21300000, guid: 678142ece01e12d43a3864fa50585f78, type: 3}
     hover: {fileID: 0}
     pressed: {fileID: 0}
     hideLabel: 0
+    size: 1
+    labelOffset: {x: -9, y: 4}
+    labelSize: 1.1
+    changeLabelColor: 1
+    labelColor: {r: 1, g: 1, b: 1, a: 1}
   playButton:
     normal: {fileID: 21300000, guid: e640eb07ef01844479b4b1a24cd9963c, type: 3}
     hover: {fileID: 0}
     pressed: {fileID: 0}
     hideLabel: 0
+    size: 1
+    labelOffset: {x: 0, y: 0}
+    labelSize: 1
+    changeLabelColor: 1
+    labelColor: {r: 1, g: 1, b: 1, a: 1}
   stopButton:
     normal: {fileID: 0}
     hover: {fileID: 0}
     pressed: {fileID: 0}
     hideLabel: 0
+    size: 1
+    labelOffset: {x: 0, y: 0}
+    labelSize: 1
+    changeLabelColor: 1
+    labelColor: {r: 1, g: 1, b: 1, a: 1}
   restartButton:
-    normal: {fileID: 0}
+    normal: {fileID: 21300000, guid: cb0a83aa639c09142b234c6ac0f2c878, type: 3}
     hover: {fileID: 0}
     pressed: {fileID: 0}
     hideLabel: 0
+    size: 1
+    labelOffset: {x: 0, y: 0}
+    labelSize: 0.85
+    changeLabelColor: 0
+    labelColor: {r: 1, g: 1, b: 1, a: 1}
   skipButton:
-    normal: {fileID: 0}
+    normal: {fileID: 21300000, guid: 337bcd083e3aa1a4ab941e989a471578, type: 3}
     hover: {fileID: 0}
     pressed: {fileID: 0}
     hideLabel: 0
+    size: 1.3
+    labelOffset: {x: 0, y: 0}
+    labelSize: 1
+    changeLabelColor: 1
+    labelColor: {r: 0.098039225, g: 0.29803923, b: 0.49411768, a: 1}
+  dialogBox: {fileID: 21300000, guid: 33a29a6a29eabbe4a83fde00dbd1b33e, type: 3}
+  namePlate: {fileID: 21300000, guid: 9cd867dec012eea4898562cb80f6716e, type: 3}
+  overrideTextColors: 0
+  bodyTextColor: {r: 0.96, g: 0.96, b: 0.98, a: 1}
+  nameTextColor: {r: 0.08, g: 0.09, b: 0.16, a: 1}
   starOn: {fileID: 21300000, guid: 50dba263d05fcc54eaadbbb600839918, type: 3}
   starOff: {fileID: 21300000, guid: 5040d283a70a8004d8acee482d0306f9, type: 3}
   starSize: 100
   tintStars: 0
+  mainFont: {fileID: 12800000, guid: 63f6011c004bc4445b501f0d62cfc87f, type: 3}
+  mainFontScale: 1.1
+  nameFont: {fileID: 12800000, guid: 63f6011c004bc4445b501f0d62cfc87f, type: 3}
+  nameFontScale: 1.5
+  overrideNameColor: 1
+  lineSpacing: 7.5
+  nameColor: {r: 1, g: 1, b: 1, a: 1}
+  titleTitle:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  titleSubtitle:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  introDialogBox:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  introNamePlate:
+    offset: {x: 20, y: 30}
+    size: 1.194
+    lineSpacing: 0
+  introBody:
+    offset: {x: 40, y: -10}
+    size: 1.07
+    lineSpacing: 0
+  introAdvanceMark:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  introName:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  questionText:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  questionMark:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  composingMessage:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  resultTitle:
+    offset: {x: 0, y: 40}
+    size: 1
+    lineSpacing: 0
+  resultDetail:
+    offset: {x: 0, y: 20}
+    size: 1
+    lineSpacing: 0
+  resultRatingQuestion:
+    offset: {x: 0, y: 10}
+    size: 1
+    lineSpacing: 0
+  resultThanks:
+    offset: {x: 0, y: -70}
+    size: 1
+    lineSpacing: 0
+  resultQrCaption:
+    offset: {x: 0, y: 0}
+    size: 0.945
+    lineSpacing: 0
+  resultQrHint:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  titleTextColors:
+    change: 0
+    main: {r: 0.95, g: 0.96, b: 1, a: 1}
+    sub: {r: 0.7, g: 0.74, b: 0.85, a: 1}
+    accent: {r: 1, g: 0.78, b: 0.35, a: 1}
+  introTextColors:
+    change: 1
+    main: {r: 0.098039225, g: 0.29803923, b: 0.49411768, a: 1}
+    sub: {r: 0.7, g: 0.74, b: 0.85, a: 1}
+    accent: {r: 1, g: 0.78, b: 0.35, a: 1}
+  questionTextColors:
+    change: 0
+    main: {r: 0.95, g: 0.96, b: 1, a: 1}
+    sub: {r: 0.7, g: 0.74, b: 0.85, a: 1}
+    accent: {r: 1, g: 0.78, b: 0.35, a: 1}
+  composingTextColors:
+    change: 0
+    main: {r: 0.95, g: 0.96, b: 1, a: 1}
+    sub: {r: 0.7, g: 0.74, b: 0.85, a: 1}
+    accent: {r: 1, g: 0.78, b: 0.35, a: 1}
+  resultTextColors:
+    change: 1
+    main: {r: 1, g: 1, b: 1, a: 1}
+    sub: {r: 1, g: 1, b: 1, a: 1}
+    accent: {r: 1, g: 1, b: 1, a: 1}
+  noteSprite: {fileID: 0}
+  noteGlyph: "\u266A"
+  noteSize: 80
+  noteOffset: {x: 0, y: 0}
+  noteColorMode: 0
+  noteColor: {r: 0.95, g: 0.96, b: 1, a: 1}
+  tintNoteSprite: 0
+  trackSprite: {fileID: 0}
+  trackColor: {r: 1, g: 1, b: 1, a: 0.07}
+  fillTint: {r: 1, g: 1, b: 1, a: 1}

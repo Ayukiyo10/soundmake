@@ -35,6 +35,7 @@ namespace EmotionComposer.Core
         /// <summary>他のシステムが購読するためのイベントハブ</summary>
         public GameEvents Events => _events;
         public GameScreen CurrentScreen => _screen;
+        public GameConfig Config => config;
         /// <summary>現在の推定器(読み取り用。作曲やデバッグで参照する)</summary>
         public EmotionEstimator Estimator => _estimator;
 

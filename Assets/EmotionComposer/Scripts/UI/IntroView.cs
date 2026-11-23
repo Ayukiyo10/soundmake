@@ -48,6 +48,7 @@ namespace EmotionComposer.UI
         private int _length;
         private bool _finished;
         private Vector2 _figureBase, _imageBase, _placeholderBase;
+        private Vector2 _imageSize;
         private RectTransform _figureRt;
 
         // 表情・まばたき・口パク・動き
@@ -59,15 +60,23 @@ namespace EmotionComposer.UI
         private DialogueConfig.Motion _motion;
         private float _motionTime;
 
+        // 読み方の記録(キー選び用)
+        private ReadingRecord _reading;
+        private float _lineStart;
+
         private bool Typing => _visible < _length;
 
         public override void Bind(GameEvents events, GameConfig config)
         {
             base.Bind(events, config);
             if (advanceButton != null) advanceButton.onClick.AddListener(OnAdvance);
-            if (skipButton != null) skipButton.onClick.AddListener(Finish);
+            if (skipButton != null) skipButton.onClick.AddListener(Skip);
             // 揺らす前の位置を覚えておく(画面に入るたびに覚え直すと、ずれていくため)
-            if (characterImage != null) _imageBase = characterImage.rectTransform.anchoredPosition;
+            if (characterImage != null)
+            {
+                _imageBase = characterImage.rectTransform.anchoredPosition;
+                _imageSize = characterImage.rectTransform.sizeDelta;
+            }
             if (placeholderFigure != null) _placeholderBase = placeholderFigure.anchoredPosition;
         }
 
@@ -75,7 +84,7 @@ namespace EmotionComposer.UI
         {
             base.Unbind(events);
             if (advanceButton != null) advanceButton.onClick.RemoveListener(OnAdvance);
-            if (skipButton != null) skipButton.onClick.RemoveListener(Finish);
+            if (skipButton != null) skipButton.onClick.RemoveListener(Skip);
         }
 
         protected override void OnScreenChanged(GameScreen screen, bool visible, bool changed)
@@ -84,6 +93,7 @@ namespace EmotionComposer.UI
             ApplyCharacter();
             _finished = false;
             _line = -1;
+            _reading = new ReadingRecord();
             ScheduleBlink(false);
             NextLine();
         }
@@ -94,7 +104,7 @@ namespace EmotionComposer.UI
             if (characterImage != null) characterImage.enabled = hasSprite;
             if (placeholderFigure != null) placeholderFigure.gameObject.SetActive(!hasSprite);
             _figureRt = hasSprite ? characterImage.rectTransform : placeholderFigure;
-            _figureBase = hasSprite ? _imageBase : _placeholderBase;
+            _figureBase = hasSprite ? ImageBase() : _placeholderBase;
 
             string speaker = dialogue != null ? dialogue.speakerName : "";
             if (nameText != null) nameText.text = speaker;
@@ -105,6 +115,19 @@ namespace EmotionComposer.UI
                 var label = skipButton.GetComponentInChildren<TMP_Text>();
                 if (label != null) label.text = dialogue.skipLabel;
             }
+        }
+
+        /// <summary>
+        /// 大きさを反映した絵の位置。上の端の位置はそのままにして下へ伸ばす
+        /// (下側は台詞の枠の後ろに隠れる)。プレイ中に大きさを変えてもすぐ反映される。
+        /// </summary>
+        private Vector2 ImageBase()
+        {
+            float scale = dialogue != null ? dialogue.characterScale : 1f;
+            Vector2 offset = dialogue != null ? dialogue.characterOffset : Vector2.zero;
+            var size = _imageSize * scale;
+            if (characterImage != null) characterImage.rectTransform.sizeDelta = size;
+            return _imageBase + new Vector2(0f, -(size.y - _imageSize.y) * 0.5f) + offset;
         }
 
         /// <summary>名前から表情を選ぶ。絵がない表情なら、絵のある最初の表情にする。</summary>
@@ -129,7 +152,22 @@ namespace EmotionComposer.UI
                 if (bodyText != null) bodyText.maxVisibleCharacters = _length;
                 return;
             }
+            RecordLine();
             NextLine();
+        }
+
+        /// <summary>今の画面を読み終えて次へ進むまでの時間を記録する</summary>
+        private void RecordLine()
+        {
+            if (_reading == null || _line < 0 || _length <= 0) return;
+            _reading.seconds.Add(Time.unscaledTime - _lineStart);
+            _reading.chars.Add(_length);
+        }
+
+        private void Skip()
+        {
+            if (_reading != null) _reading.skipped = true;
+            Finish();
         }
 
         private void NextLine()
@@ -152,6 +190,7 @@ namespace EmotionComposer.UI
             _motionTime = 0f;
             _mouthOpen = false;
             _mouthTimer = 0f;
+            _lineStart = Time.unscaledTime;
 
             if (bodyText != null)
             {
@@ -168,6 +207,7 @@ namespace EmotionComposer.UI
         {
             if (_finished) return;
             _finished = true;
+            if (_reading != null) Events.RaiseReadingMeasured(_reading);
             Events.RequestIntroFinish();
         }
 
@@ -250,6 +290,7 @@ namespace EmotionComposer.UI
         private void UpdateMotion(float dt)
         {
             if (_figureRt == null) return;
+            if (characterImage != null && _figureRt == characterImage.rectTransform) _figureBase = ImageBase();
             float t = Time.unscaledTime;
             _motionTime += dt;
 

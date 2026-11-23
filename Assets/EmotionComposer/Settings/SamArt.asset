@@ -24,6 +24,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
+    selectBackground: {fileID: 0}
   arousal:
     pictures:
     - {fileID: 21300000, guid: 520ec016892e81a4c83e2bf0fbb79bb9, type: 3}
@@ -36,6 +37,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
+    selectBackground: {fileID: 0}
   dominance:
     pictures:
     - {fileID: 21300000, guid: ae85d436831b7f743811e775cdc3d3a2, type: 3}
@@ -48,10 +50,21 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
+    selectBackground: {fileID: 0}
   sharedDot: {fileID: 21300000, guid: b1128e144d887a24fafebe005c1044a9, type: 3}
+  selectBackground: {fileID: 21300000, guid: bc9a3f7570d3609409eb744b0774f013, type: 3}
+  selectBackgroundDot: {fileID: 0}
+  tintSelectBackground: 0
+  selectBackgroundScale: 1
+  selectBackgroundOffset: {x: 0, y: 0}
+  selectBackgroundAlpha: 1
+  hoverBackgroundAlpha: 0.4
+  selectBackgroundPops: 1
+  pictureScale: 1.1
+  pictureOffset: {x: 0, y: 0}
   tintPictures: 0
   tintDots: 0
   dotSize: 48
   dotRaiseValence: 50
-  dotRaiseArousal: 0
+  dotRaiseArousal: 10
   dotRaiseDominance: 50

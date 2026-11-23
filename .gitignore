@@ -54,3 +54,6 @@ crashlytics-buildid.txt
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# ===== インターネット経由の受け渡し用ソフト(55MBあるので入れない。Tools~ に手で置く) =====
+**/Tools~/cloudflared.exe

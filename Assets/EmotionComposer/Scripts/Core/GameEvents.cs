@@ -95,6 +95,8 @@ namespace EmotionComposer.Core
         public event Action StartRequested;
         /// <summary>キャラクターの説明を終えて質問に進みたい(最後の台詞・スキップ)</summary>
         public event Action IntroFinishRequested;
+        /// <summary>会話の読み方を測り終えた(質問に進む直前)</summary>
+        public event Action<ReadingRecord> ReadingMeasured;
         /// <summary>「曲が気持ちに合っているか」に答えた(1=まったく合わない 〜 5=とても合う)</summary>
         public event Action<int> FitRated;
         /// <summary>完成した曲を再生/停止したい(結果画面のボタン)</summary>
@@ -110,6 +112,8 @@ namespace EmotionComposer.Core
         public event Action<string> SongShareReady;
         /// <summary>スマホへの受け渡しができなかった(表示するメッセージ)</summary>
         public event Action<string> SongShareFailed;
+        /// <summary>QRコードを出す前の状態の案内(「インターネットに接続中…」など)</summary>
+        public event Action<string> SongShareStatus;
         public event Action<int> ConfirmRequested;
         public event Action RestartRequested;
 
@@ -125,6 +129,7 @@ namespace EmotionComposer.Core
 
         public void RequestStart() => StartRequested?.Invoke();
         public void RequestIntroFinish() => IntroFinishRequested?.Invoke();
+        public void RaiseReadingMeasured(ReadingRecord record) => ReadingMeasured?.Invoke(record);
         public void RaiseFitRated(int rating) => FitRated?.Invoke(rating);
         public void RequestSongPlay() => SongPlayRequested?.Invoke();
         public void RequestSongStop() => SongStopRequested?.Invoke();
@@ -133,6 +138,7 @@ namespace EmotionComposer.Core
         public void RaiseSongFilesReady(SongFiles files) => SongFilesReady?.Invoke(files);
         public void RaiseSongShareReady(string url) => SongShareReady?.Invoke(url);
         public void RaiseSongShareFailed(string message) => SongShareFailed?.Invoke(message);
+        public void RaiseSongShareStatus(string message) => SongShareStatus?.Invoke(message);
         public void RequestConfirm(int value) => ConfirmRequested?.Invoke(value);
         public void RequestRestart() => RestartRequested?.Invoke();
     }
@@ -152,5 +158,14 @@ namespace EmotionComposer.Core
     {
         void Bind(GameEvents events, GameConfig config);
         void Unbind(GameEvents events);
+    }
+
+    /// <summary>会話の読み方の記録(1画面ごとの、表示されてから次へ進むまでの秒数と文字数)</summary>
+    public sealed class ReadingRecord
+    {
+        public readonly System.Collections.Generic.List<float> seconds = new System.Collections.Generic.List<float>();
+        public readonly System.Collections.Generic.List<int> chars = new System.Collections.Generic.List<int>();
+        /// <summary>スキップボタンで飛ばしたか</summary>
+        public bool skipped;
     }
 }

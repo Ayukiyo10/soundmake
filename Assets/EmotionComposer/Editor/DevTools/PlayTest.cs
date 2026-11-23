@@ -25,6 +25,7 @@ namespace EmotionComposer.DevTools
         private static volatile string _shareCheck;
         private static bool _introShot;
         private static int _introClicks;
+        private static bool _q4Selected;
 
         // ---- 処理の重さ(画面ごとに集計) ----
         private sealed class PerfBucket
@@ -186,6 +187,7 @@ namespace EmotionComposer.DevTools
             _answered = 0;
             _introShot = false;
             _introClicks = 0;
+            _q4Selected = false;
             _maxPeak = 0f;
             _maxParticles = 0;
             _songFinished = false;
@@ -252,12 +254,30 @@ namespace EmotionComposer.DevTools
                     {
                         var adv = GameObject.Find("AdvanceArea");
                         if (adv != null && _introClicks < 2) { adv.GetComponent<UnityEngine.UI.Button>().onClick.Invoke(); _introClicks++; _t0 = EditorApplication.timeSinceStartup - 2.6; }
-                        else flow.Events.RequestIntroFinish();
+                        else
+                        {
+                            // 会話画面の Finish を呼ぶ(読み方の記録→キー決定も通るように)。見つからなければ直接進める
+                            var t2 = System.Type.GetType("EmotionComposer.UI.IntroView, EmotionComposer.Runtime");
+                            var iv = t2 != null ? UnityEngine.Object.FindFirstObjectByType(t2) : null;
+                            var fin = t2?.GetMethod("Finish", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                            if (iv != null && fin != null) fin.Invoke(iv, null);
+                            else flow.Events.RequestIntroFinish();
+                        }
                     }
                     break;
                 case 1:
                     // 明るい=速く、暗い=迷いながら(だんだん遅く)答える
                     double wait = bright ? 1.2 : 2.0 + _answered * 0.6;
+                    // 4問目は先に選択だけして、選んだときの見た目を撮る
+                    if (_answered == 3 && !_q4Selected && t > wait - 0.5)
+                    {
+                        int sv = bright ? 9 : 1;
+                        var sg = GameObject.Find("Slot" + sv);
+                        var btn = sg != null ? sg.GetComponent<UnityEngine.UI.Button>() : null;
+                        if (btn != null) btn.onClick.Invoke();
+                        ScheduleShot(0.4, "q4_selected");
+                        _q4Selected = true;
+                    }
                     if (t > wait)
                     {
                         int v = bright ? (_answered % 3 == 0 ? 9 : 8) : (_answered % 3 == 0 ? 1 : 2);

@@ -9,11 +9,15 @@ namespace EmotionComposer.EditorTools
     ///   bg_common / bg_title / bg_intro / bg_question / bg_composing / bg_result … 背景
     ///   btn_start / btn_confirm / btn_play / btn_stop / btn_restart / btn_skip   … ボタン
     ///     (後ろに _hover を付けるとマウスを乗せたとき、_pressed を付けると押したときの絵)
+    ///   dialog_box / name_plate … 会話の台詞の枠・名前の札
     ///   star_on / star_off … 評価の星
+    ///   bar_note / bar_track … 進捗バーの音符・バーの下地
     /// </summary>
     public static class UiArtAssigner
     {
         public const string UiDir = SamArtAssigner.ArtDir + "/UI";
+        /// <summary>main.ttf / name.ttf(.otf も可)を置くとフォントとして割り当てる</summary>
+        public const string FontDir = SamArtAssigner.ArtDir + "/Fonts";
         private const string AssetPath = "Assets/EmotionComposer/Settings/UiArt.asset";
         private const string GameConfigPath = "Assets/EmotionComposer/Settings/GameConfig.asset";
 
@@ -42,10 +46,21 @@ namespace EmotionComposer.EditorTools
 
         public static int Assign(bool log)
         {
+            if (!AssetDatabase.IsValidFolder(FontDir)) AssetDatabase.CreateFolder(SamArtAssigner.ArtDir, "Fonts");
             if (!AssetDatabase.IsValidFolder(UiDir)) return 0;
             var art = GetOrCreate();
             int count = 0;
             var unknown = new System.Collections.Generic.List<string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:Font", new[] { FontDir }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                string name = System.IO.Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
+                var font = AssetDatabase.LoadAssetAtPath<Font>(path);
+                if (font == null) continue;
+                if (name == "main") { art.mainFont = font; count++; }
+                else if (name == "name") { art.nameFont = font; count++; }
+                else unknown.Add("Fonts/" + name + "(main か name にしてください)");
+            }
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { UiDir }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -61,7 +76,7 @@ namespace EmotionComposer.EditorTools
             {
                 Debug.Log($"[画面の部品の絵] {count} 枚を割り当てました。");
                 if (unknown.Count > 0)
-                    Debug.LogWarning("[画面の部品の絵] 名前から場所がわからない画像があります(例: bg_title, btn_start, btn_start_hover, star_on):\n" +
+                    Debug.LogWarning("[画面の部品の絵] 名前から場所がわからない画像があります(例: bg_title, btn_start, btn_start_hover, dialog_box, name_plate, star_on, bar_note):\n" +
                                      string.Join("\n", unknown));
             }
             return count;
@@ -71,8 +86,12 @@ namespace EmotionComposer.EditorTools
         {
             switch (name)
             {
+                case "dialog_box": art.dialogBox = sprite; return true;
+                case "name_plate": art.namePlate = sprite; return true;
                 case "star_on": art.starOn = sprite; return true;
                 case "star_off": art.starOff = sprite; return true;
+                case "bar_note": art.noteSprite = sprite; return true;
+                case "bar_track": art.trackSprite = sprite; return true;
                 case "bg_common": art.backgroundCommon = sprite; return true;
                 case "bg_title": art.backgroundTitle = sprite; return true;
                 case "bg_intro": art.backgroundIntro = sprite; return true;

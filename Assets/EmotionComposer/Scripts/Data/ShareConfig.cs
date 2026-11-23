@@ -3,6 +3,13 @@ using UnityEngine;
 
 namespace EmotionComposer.Data
 {
+    /// <summary>スマホへの渡し方</summary>
+    public enum ShareMode
+    {
+        [InspectorName("同じWi-Fi(ルーター)")] LocalNetwork = 0,
+        [InspectorName("インターネット(トンネル)")] InternetTunnel = 1,
+    }
+
     /// <summary>
     /// 曲をスマホに持ち帰る(QRコード)の設定。
     /// ゲームを動かしているPCが会場のWi-Fi内で小さなWebサーバーになり、
@@ -14,6 +21,8 @@ namespace EmotionComposer.Data
         [Header("サーバー")]
         [Tooltip("QRコードでスマホに渡す機能を使うか")]
         public bool enabled = true;
+        [Tooltip("インターネット(トンネル):PCがネットにつながっていれば、スマホはモバイル通信のままで受け取れる。\n同じWi-Fi(ルーター):PCとスマホを同じルーターにつなぐ")]
+        public ShareMode mode = ShareMode.InternetTunnel;
         [Tooltip("待ち受けるポート。使われていれば +1, +2 … と試す")]
         [Range(1024, 65000)] public int port = 8765;
         [Range(1, 50)] public int portTries = 10;
@@ -21,6 +30,17 @@ namespace EmotionComposer.Data
         public string hostOverride = "";
         [Tooltip("覚えておく曲の数(古いものからQRが無効になる。ファイルは消さない)")]
         [Range(1, 500)] public int maxSongs = 50;
+
+        [Header("インターネット(トンネル)")]
+        [Tooltip("cloudflared.exe の場所。空なら ゲームの exe と同じフォルダ → (エディタでは)Assets/EmotionComposer/Tools~ の順に探す")]
+        public string cloudflaredPath = "";
+        [Tooltip("つなぎ方。auto(おすすめ)/ http2 / quic。学校などでつながらないときは http2 を試す")]
+        public string tunnelProtocol = "auto";
+        [Tooltip("曲ができてから、インターネットにつながるのを待つ最長の秒数")]
+        [Range(10f, 180f)] public float tunnelWaitSeconds = 60f;
+        [TextArea] public string tunnelConnectingText = "インターネットに接続中…";
+        [TextArea] public string tunnelHint = "モバイル通信のままで受け取れます(数MBのデータ通信をします)";
+        [TextArea] public string tunnelFailedMessage = "インターネットにつながらないため、スマホに渡せません";
 
         [Header("QRコード")]
         public QrEcc errorCorrection = QrEcc.Medium;
@@ -45,6 +65,9 @@ namespace EmotionComposer.Data
         [TextArea(3, 6)]
         public string pageNote = "ループ版は、くり返し再生するとつなぎ目なく続きます。\niPhone:保存した曲は「ファイル」アプリの「ダウンロード」に入ります。\nAndroid:「ダウンロード」フォルダに入ります。";
         [TextArea] public string notFoundMessage = "曲が見つかりませんでした。もう一度QRコードを読み取ってください。";
+
+        /// <summary>QRコードの下に出す案内(渡し方で変わる)</summary>
+        public string CurrentHint => mode == ShareMode.InternetTunnel ? tunnelHint : networkHint;
 
         public SharePageText ToPageText() => new SharePageText
         {

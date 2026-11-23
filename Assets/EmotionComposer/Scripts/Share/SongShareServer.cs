@@ -241,6 +241,8 @@ namespace EmotionComposer.Share
                 WriteFile(stream, file, range, false, head);
             else if (TryFile(target, "/f/", out file))
                 WriteFile(stream, file, range, true, head);
+            else if (target == "/ping")
+                WriteText(stream, 200, "OK", "text/plain; charset=utf-8", "ok", head); // つながっているかの確認用
             else if (target == "/favicon.ico")
                 WriteText(stream, 404, "Not Found", "text/plain", "", head);
             else
