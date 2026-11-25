@@ -32,6 +32,10 @@ namespace EmotionComposer.UI
         [SerializeField] private string thanks = "ありがとう！";
         [Tooltip("星1〜5の意味(マウスを乗せたときと、選んだあとに下に出る)")]
         [SerializeField] private string[] levelLabels = { "まったく合わない", "あまり合わない", "どちらともいえない", "わりと合う", "とても合う" };
+        [Tooltip("選んだあと、お礼の前に評価の言葉(「とても合う」など)も出す")]
+        [SerializeField] private bool showLevelWithThanks = false;
+        [Tooltip("星にマウスを乗せたときに評価の言葉を出す")]
+        [SerializeField] private bool showLevelOnHover = true;
         [Tooltip("曲を何秒聴いたら答えられるようにするか")]
         [SerializeField] private float unlockAfterSeconds = 8f;
         [Tooltip("答えられるようになるまで出す案内")]
@@ -150,8 +154,8 @@ namespace EmotionComposer.UI
             {
                 string text;
                 if (!Unlocked) text = waitingText;
-                else if (_hover > 0) text = Label(_hover);
-                else if (_selected > 0) text = Label(_selected) + "　" + thanks;
+                else if (_hover > 0 && showLevelOnHover) text = Label(_hover);
+                else if (_selected > 0) text = showLevelWithThanks ? Label(_selected) + "　" + thanks : thanks;
                 else text = "";
                 thanksText.text = text;
                 thanksText.gameObject.SetActive(!string.IsNullOrEmpty(text));

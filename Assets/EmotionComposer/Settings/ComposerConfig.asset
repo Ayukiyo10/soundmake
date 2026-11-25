@@ -24,6 +24,11 @@ MonoBehaviour:
     dorianAbove: -0.15
     aeolianAbove: -0.5
     keyRoots: 3c0000003e0000003f000000410000004300000039000000
+    keyFromReading: 1
+    readingKeyRoots: 3e00000043000000390000003c000000410000003f000000
+    readingCharsPerSecond: 8
+    readingFastRatio: 0.5
+    readingSlowRatio: 2
     dominanceThreshold: 0.3
     unstableChordChance: 0.75
     clarityThreshold: 0.7
@@ -166,6 +171,74 @@ MonoBehaviour:
       - notes: f4ffffff0000000004000000070000000c000000
         degree: 0
         label: G
+    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF11"
+      degrees: 03000000040000000200000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.6
+        max: 1
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f9ffffff05000000090000000c000000
+        degree: 3
+        label: F
+      - notes: f9ffffff05000000090000000c000000
+        degree: 3
+        label: F
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF12"
+      degrees: 03000000040000000200000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.5
+        max: 0.9
+      useOwnScale: 1
+      scale: 0
+      asWritten: 1
+      chords:
+      - notes: f9ffffff05000000090000000c00000010000000
+        degree: 3
+        label: Fmaj7
+      - notes: f9ffffff05000000090000000c00000010000000
+        degree: 3
+        label: Fmaj7
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: fbffffff070000000b0000000e000000
+        degree: 4
+        label: G
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: f8ffffff070000000b0000000e00000010000000
+        degree: 2
+        label: Em7
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
+      - notes: fdffffff090000000c00000010000000
+        degree: 5
+        label: Am
     - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30006511\u9032\u884C\u3000\u9806\u756A\u6253\u3061\u3000\uFF12"
       degrees: 05000000040000000100000000000000
       flavors: 00000000000000000000000000000000
@@ -574,12 +647,182 @@ MonoBehaviour:
       - notes: fdffffff090000000c0000001000000013000000
         degree: 5
         label: Am7
-    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF11"
-      degrees: 03000000040000000200000005000000
+    - name: "\u7121\u7F6A\u3000\uFF11"
+      degrees: 00000000030000000400000000000000
       flavors: 00000000000000000000000000000000
       valence:
-        min: 0.6
-        max: 1
+        min: 0.1
+        max: 0.55
+      useOwnScale: 1
+      scale: 1
+      asWritten: 1
+      chords:
+      - notes: f4ffffff03000000070000000c000000
+        degree: 0
+        label: Cm
+      - notes: f4ffffff03000000070000000c000000
+        degree: 0
+        label: Cm
+      - notes: f9ffffff0300000005000000090000000c000000
+        degree: 3
+        label: F7
+      - notes: f9ffffff0300000005000000090000000c000000
+        degree: 3
+        label: F7
+      - notes: fbffffff0200000005000000070000000a0000000e00000011000000
+        degree: 4
+        label: Gm7
+      - notes: fbffffff0200000005000000070000000a0000000e00000011000000
+        degree: 4
+        label: Gm7
+      - notes: f4ffffff070000000a0000000c00000011000000
+        degree: 0
+        label: C7sus4
+      - notes: f4ffffff04000000070000000a0000000c000000
+        degree: 0
+        label: C7
+    - name: "\u7121\u7F6A\u3000\uFF12"
+      degrees: 00000000030000000400000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.4
+        max: 0.7
+      useOwnScale: 1
+      scale: 1
+      asWritten: 1
+      chords:
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+    - name: "\u7121\u7F6A\u3000\uFF13"
+      degrees: 00000000030000000400000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.7
+        max: -0.3
+      useOwnScale: 1
+      scale: 1
+      asWritten: 1
+      chords:
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+    - name: "\u7121\u7F6A\u3000\uFF14"
+      degrees: 00000000030000000400000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -0.8
+        max: -0.5
+      useOwnScale: 1
+      scale: 1
+      asWritten: 1
+      chords:
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+      - notes: f4ffffff0000000003000000070000000a000000
+        degree: 0
+        label: Cm7
+    - name: "\u7121\u7F6A\u3000\uFF15"
+      degrees: 00000000030000000400000000000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: -1
+        max: -0.7
+      useOwnScale: 1
+      scale: 1
+      asWritten: 1
+      chords:
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: edfffffffdffffff000000000300000005000000
+        degree: 3
+        label: F7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: efffffffffffffff020000000500000007000000
+        degree: 4
+        label: G7
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+      - notes: f4ffffff000000000300000007000000
+        degree: 0
+        label: Cm
+    - name: "\u968E\u6BB5"
+      degrees: 03000000000000000400000005000000
+      flavors: 00000000000000000000000000000000
+      valence:
+        min: 0.4
+        max: 0.75
       useOwnScale: 1
       scale: 0
       asWritten: 1
@@ -590,58 +833,58 @@ MonoBehaviour:
       - notes: f9ffffff05000000090000000c000000
         degree: 3
         label: F
+      - notes: f4ffffff04000000070000000c000000
+        degree: 0
+        label: C
+      - notes: f4ffffff04000000070000000c000000
+        degree: 0
+        label: C
       - notes: fbffffff070000000b0000000e000000
         degree: 4
         label: G
-      - notes: fbffffff070000000b0000000e000000
+      - notes: fcffffff080000000b0000000e000000
         degree: 4
-        label: G
-      - notes: f8ffffff070000000b0000000e00000010000000
-        degree: 2
-        label: Em7
-      - notes: f8ffffff070000000b0000000e00000010000000
-        degree: 2
-        label: Em7
+        label: "A\u266Ddim"
       - notes: fdffffff090000000c00000010000000
         degree: 5
         label: Am
       - notes: fdffffff090000000c00000010000000
         degree: 5
         label: Am
-    - name: "\u30ED\u30FC\u30EA\u30A8\u30A4\u30E1\u30FC\u30B8\u30004536\u9032\u884C\u3000\u88CF\u6253\u3061\uFF11.\uFF12"
-      degrees: 03000000040000000200000005000000
+    - name: "\u30CF\u30EB\u30B3"
+      degrees: 00000000030000000400000000000000
       flavors: 00000000000000000000000000000000
       valence:
-        min: 0.5
-        max: 0.9
+        min: -0.75
+        max: -0.2
       useOwnScale: 1
-      scale: 0
+      scale: 1
       asWritten: 1
       chords:
-      - notes: f9ffffff05000000090000000c00000010000000
+      - notes: f4ffffff03000000070000000c000000
+        degree: 0
+        label: Cm
+      - notes: f4ffffff03000000070000000c000000
+        degree: 0
+        label: Cm
+      - notes: f9ffffff0300000005000000090000000c000000
         degree: 3
-        label: Fmaj7
-      - notes: f9ffffff05000000090000000c00000010000000
+        label: F7
+      - notes: f9ffffff0300000005000000090000000c000000
         degree: 3
-        label: Fmaj7
-      - notes: fbffffff070000000b0000000e000000
+        label: F7
+      - notes: fbffffff070000000a0000000e00000011000000
         degree: 4
-        label: G
-      - notes: fbffffff070000000b0000000e000000
+        label: Gm7
+      - notes: fbffffff070000000a0000000e00000011000000
         degree: 4
-        label: G
-      - notes: f8ffffff070000000b0000000e00000010000000
-        degree: 2
-        label: Em7
-      - notes: f8ffffff070000000b0000000e00000010000000
-        degree: 2
-        label: Em7
-      - notes: fdffffff090000000c00000010000000
-        degree: 5
-        label: Am
-      - notes: fdffffff090000000c00000010000000
-        degree: 5
-        label: Am
+        label: Gm7
+      - notes: f4ffffff070000000a0000000c00000011000000
+        degree: 0
+        label: C7sus4
+      - notes: f4ffffff04000000070000000a0000000c000000
+        degree: 0
+        label: C7
     rhythms:
     - name: "\u9759\u304B"
       kick: x...............
@@ -661,42 +904,366 @@ MonoBehaviour:
       arousal:
         min: -0.75
         max: 0
-    - name: "\u30DF\u30C7\u30A3\u30A2\u30E0"
-      kick: x.......x.x.....
-      snare: ....x.......x...
-      hat: ..o...o...o...o.
-      bass: x.....x.x.....f.
-      arpRate: 2
-      arousal:
-        min: -0.3
-        max: 0.4
-    - name: "\u30CF\u30FC\u30D5\u30BF\u30A4\u30E0"
-      kick: x..x......x.....
-      snare: ........x.......
-      hat: o.o.o.o.o.o.o.o.
-      bass: x..x......x.....
+    - name: 1
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
       arpRate: 2
       arousal:
         min: -0.2
-        max: 0.5
-    - name: "\u30CE\u30EA"
-      kick: x...x...x...x...
-      snare: ....x.......x...
-      hat: o.o.o.o.o.o.o.o.
-      bass: x.x...x.x.o...f.
-      arpRate: 2
+        max: 0.2
+    - name: 2
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...
+      bass: x.......x.......
+      arpRate: 4
+      arousal:
+        min: -0.6
+        max: -0.2
+    - name: 3
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: xooo.oooxooo.oooxooo.oooxooo.oooxooo.oooxooo.oooxooo.oooxooo.ooo
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0
+        max: 0.4
+    - name: 4
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.oo..oox.oo..oox.oo..oox.oo..oox.oo..oox.oo..oox.oo..oox.oo..oo
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: -0.4
+        max: 0
+    - name: 5
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.oo..oox.oo..oox.oo..oox.oo..oox.oo..oox.oo..oox.oo..oox.oo..oo
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: -0.1
+        max: 0.3
+    - name: 6
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0
+        max: 0.3
+    - name: 7
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0
+        max: 0.6
+    - name: 8
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: xoo...ooxoo...ooxoo...ooxoo...ooxoo...ooxoo...ooxoo...ooxoo...oo
+      bass: x.......x.......
+      arpRate: 1
       arousal:
         min: 0.1
-        max: 0.75
-    - name: "\u75BE\u8D70"
-      kick: x...x...x...x.x.
-      snare: ....x..g....x.g.
-      hat: ogogogogogogogog
-      bass: x.x.x.x.x.x.o.f.
+        max: 0.5
+    - name: 9
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: xo.o.o.oxo.o.o.oxo.o.o.oxo.o.o.oxo.o.o.oxo.o.o.oxo.o.o.oxo.o.o.o
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: -0.1
+        max: 0.3
+    - name: 10
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.4
+        max: 0.8
+    - name: 11
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.25
+        max: 0.65
+    - name: 12
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.x.x.o.x.o.x.o.x.x.x.o.x.o.x.o.x.x.x.o.x.o.x.o.x.x.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.3
+        max: 0.1
+    - name: 13
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.3
+        max: 0.7
+    - name: 14
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: oox..ox.oox..ox.oox..ox.oox..ox.oox..ox.oox..ox.oox..ox.oox..ox.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0
+        max: 0.4
+    - name: 15
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x..x.x..x.......x..x.x..x.......x..x.x..x.......x..x.x..x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: -0.1
+        max: 0.3
+    - name: 16
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x..x.o..x.......x..x.o..x.......x..x.o..x.......x..x.o..x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.15
+        max: 0.55
+    - name: 17
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: .o..x..o.o..x..o.o..x..o.o..x..o.o..x..o.o..x..oo...x..o.o..x..o
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.05
+        max: 0.45
+    - name: 18
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ....x.........x.....x.........x.....x.........x.....x.........x.
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.8
+        max: -0.3
+    - name: 19
+      kick: o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.....
+      snare: ......x.....x.........x.....x.........x.....x.........x.....x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.3
+        max: 0.1
+    - name: 20
+      kick: x.......o.......x.......o.......x.......o.......x.......o.......
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.25
+        max: 0.25
+    - name: 21
+      kick: o.....o.o.o.....o.....o.o.o.....o.....o.o.o.....o.....o.o.o.....
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.2
+        max: 0.2
+    - name: 22
+      kick: o.....o.o.o...o.o.....o.o.o...o.o.....o.o.o...o.o.....o.o.o...o.
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.15
+        max: 0.35
+    - name: 23
+      kick: o.....o...o...o.o.....o...o...o.o.....o...o...o.o.....o...o...o.
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.15
+        max: 0.55
+    - name: 24
+      kick: x.....o...o...o.......o...o...o.x.....o...o...o.......o...o...o.
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.05
+        max: 0.35
+    - name: 25
+      kick: x.....oo..o...o.o.....oo..o...o.x.....oo..o...o.o.....oo..o...o.
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.25
+        max: 0.65
+    - name: 26
+      kick: x......o..o...o.o......o..o...o.x......o..o...o.o......o..o...o.
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.4
+        max: 0.8
+    - name: 27
+      kick: x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.05
+        max: 0.45
+    - name: 28
+      kick: x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...
+      snare: ....x.......x.......x.......x.......x.......x.......x.......x...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: 0.45
+        max: 0.85
+    - name: 29
+      kick: x..o..oxo.xo..x.x..o..oxo.xo..x.x..o..oxo.xo..x.x..o..oxo.xo..x.
+      snare: ....o.......o.......o.......o.......o.......o.......o.......o...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
       arpRate: 1
       arousal:
         min: 0.5
+        max: 0.95
+    - name: 30
+      kick: x.....x...x.....x.....x...x.....x.....x...x.....x.....x...x.....
+      snare: ....o..o.o..o.......o..o.o..o.......o..o.o..o.......o..o.o..o...
+      hat: x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.28
+        max: 0.58
+    - name: 31
+      kick: x.....x...x.....x.....x...x.....x.....x...x.....x.....x...x.....
+      snare: ....o..o.o..o.......o..o.o..o.......o..o.o..o.......o..o.o..o...
+      hat: xooo.oo.x.oo.oooxooo.oo.x.oo.oooxooo.oo.x.oo.oooxooo.oo.x.oo.ooo
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.25
+        max: 0.65
+    - name: 32
+      kick: x.....x...x.....x.....x...x.....x.....x...x.....x.....x...x.....
+      snare: ....o..o.o..o.......o..o.o..o.......o..o.o..o.......o..o.o..o...
+      hat: xooo.oo.x.oo..o.xooo.oo.x.oo..o.xooo.oo.x.oo..o.xooo.oo.x.oo..o.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.3
+        max: 0.7
+    - name: 33
+      kick: x..x..x...x...x.x..x..x...x...x.x..x..x...x...x.x..x..x...x...x.
+      snare: ....o..o.o..o.......o..o.o..o.......o..o.o..o.......o..o.o..o...
+      hat: xooo.oo.x.oo..o.xooo.oo.x.oo..o.xooo.oo.x.oo..o.xooo.oo.x.oo..o.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.27
+        max: 0.47
+    - name: 34
+      kick: x.......x.x.....x.......x.x.....x.......x.x.....x.......x.x.....
+      snare: ....x.......x.oo....x.......x.oo....x.......x.oo....x.......x.oo
+      hat: xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.4
+        max: 0.6
+    - name: 35
+      kick: x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...
+      snare: ....o.....ggo.......o.....ggo.......o.....ggo.......o.....ggo...
+      hat: .oo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..oo.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.3
+        max: 0.5
+    - name: 36
+      kick: x...o...x...o...x...o...x...o...x...o...x...o...x...o...x...o...
+      snare: ...........oo.o............oo.o............oo.o............oo.o.
+      hat: xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..xo.xoo..oo.xoo..xo.xoo..oo.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.6
         max: 1
+    - name: 37
+      kick: x.......o.......x.......o.......x.......o.......x.......o.......x.......o.......x.......o.......x.......o.......x.......o.......
+      snare: ....o.......o.o.....o.......o.o.....o.......o.o.....o.....o.o.x.....o.......o.o.....o.......o.o.....o.......o.o.....o.......o.o.
+      hat: x.o.o...x.o.o.o...o.o...x.o.o.o...o.o...x.o.o.o...o.o...o.o...o.x.o.o...x.o.o.o...o.o...x.o.o.o...o.o...x.o.o.o...o.o...x.o.o.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.1
+        max: 0.3
+    - name: 38
+      kick: x...o...x.x.....x...o...x.x.....x...o...x.x.....x...o...x.x.....
+      snare: ...........oo.o............oo.o............oo.o............oo.o.
+      hat: xoo..oo.xoo..oo.xoo..oo.xoo..oo.xoo..xo.xoo..oo.xoo..xo.xoo..oo.
+      bass: x.......x.......
+      arpRate: 1
+      arousal:
+        min: 0.5
+        max: 0.85
+    - name: 39
+      kick: ................................................................
+      snare: ................................................................
+      hat: x.o.o.o.x.o.o.o.x.o.o.o.x.o.o.o.x.o.o.o.x.o.o.o.x.o.o.o.x.o.o.o.
+      bass: x.......x.......
+      arpRate: 2
+      arousal:
+        min: -0.85
+        max: -0.4
+    - name: 40
+      kick: ................................................................
+      snare: ................................................................
+      hat: x...o...x...o...x...o...x...o...x...o...x...o...x...o...x...o...
+      bass: x.......x.......
+      arpRate: 4
+      arousal:
+        min: -1
+        max: -0.7
     motifs:
     - name: "1.\u30B8\u30E3\u30BA\u7CFB\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3D\u3000\u524D\u534A"
       pitchMode: 1
@@ -5720,6 +6287,1144 @@ MonoBehaviour:
       arousal:
         min: 0.4
         max: 0.8
+    - name: "11. \u7121\u7F6A\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 26
+      - bar: 1
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 27
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 26
+      - bar: 1
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 1
+        step: 8
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 2
+        step: 4
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 3
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 3
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 4
+        step: 4
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 8
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 26
+      - bar: 5
+        step: 3
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 27
+      - bar: 5
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 26
+      - bar: 5
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 5
+        step: 8
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 6
+        step: 4
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 7
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 7
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 8
+        step: 0
+        degree: 0
+        length: 16
+        velocity: 0.503937
+        semitone: 12
+      lengthBars: 9
+      compatibleProgressions:
+      - "\u7121\u7F6A\u3000\uFF11"
+      - "\u7121\u7F6A\u3000\uFF12"
+      - "\u7121\u7F6A\u3000\uFF13"
+      - "\u7121\u7F6A\u3000\uFF14"
+      - "\u7121\u7F6A\u3000\uFF15"
+      valence:
+        min: -0.75
+        max: -0.4
+      arousal:
+        min: -0.1
+        max: 0.25
+    - name: "11.2 \u7121\u7F6A\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 0
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 18
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 1
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 1
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 1
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 2
+        step: 2
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 2
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 3
+        step: 4
+        degree: 0
+        length: 9
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 4
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 18
+      - bar: 4
+        step: 4
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 4
+        step: 10
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 5
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 5
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 5
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 5
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 6
+        step: 2
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 7
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 7
+        step: 6
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 12
+      lengthBars: 8
+      compatibleProgressions:
+      - "\u7121\u7F6A\u3000\uFF11"
+      - "\u7121\u7F6A\u3000\uFF12"
+      - "\u7121\u7F6A\u3000\uFF13"
+      - "\u7121\u7F6A\u3000\uFF14"
+      - "\u7121\u7F6A\u3000\uFF15"
+      valence:
+        min: -0.6
+        max: -0.3
+      arousal:
+        min: -0.05
+        max: 0.35
+    - name: "11.3 \u7121\u7F6A\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 0
+        step: 2
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 0
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 1
+        step: 2
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 1
+        step: 6
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 1
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 2
+        step: 2
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 2
+        step: 6
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 2
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 3
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 3
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 4
+        step: 2
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 4
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 4
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 4
+        step: 14
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 5
+        step: 2
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 5
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 5
+        step: 14
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 6
+        step: 2
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 6
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 2
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 7
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 7
+        step: 10
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 7
+        step: 14
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 8
+        step: 2
+        degree: 0
+        length: 13
+        velocity: 0.8031496
+        semitone: 12
+      lengthBars: 9
+      compatibleProgressions:
+      - "\u7121\u7F6A\u3000\uFF11"
+      - "\u7121\u7F6A\u3000\uFF12"
+      - "\u7121\u7F6A\u3000\uFF13"
+      - "\u7121\u7F6A\u3000\uFF14"
+      - "\u7121\u7F6A\u3000\uFF15"
+      valence:
+        min: -0.1
+        max: 0.2
+      arousal:
+        min: -0.7
+        max: -0.4
+    - name: "11.4 \u7121\u7F6A\u3000\u30E1\u30ED\u30C7\u30A3\u30FC\u3000\u4E3B\u97F3"
+      pitchMode: 1
+      notes:
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 0
+        step: 0
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 0
+        step: 4
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 24
+      - bar: 0
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 0
+        step: 6
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 24
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 0
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 22
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 8
+      - bar: 0
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 20
+      - bar: 0
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 0
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 1
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 1
+        step: 2
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 1
+        step: 4
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 1
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 1
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 2
+        step: 0
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 2
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 2
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 2
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 2
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 3
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 3
+        step: 2
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 3
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 3
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 3
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 4
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 4
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 4
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 4
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 4
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 4
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 4
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 5
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 5
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 5
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 18
+      - bar: 5
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 6
+        step: 0
+        degree: 0
+        length: 8
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 6
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 6
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 6
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 6
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 7
+        step: 0
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 7
+        step: 2
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 7
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 7
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 7
+        step: 12
+        degree: 0
+        length: 4
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 8
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 17
+      - bar: 8
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 8
+        step: 4
+        degree: 0
+        length: 3
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 8
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 8
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 8
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 8
+        step: 14
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 9
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 9
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 9
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 9
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 9
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 9
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 24
+      - bar: 9
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 19
+      - bar: 10
+        step: 0
+        degree: 0
+        length: 6
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 10
+        step: 6
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 15
+      - bar: 10
+        step: 8
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 10
+        step: 10
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 10
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 14
+      - bar: 10
+        step: 14
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 11
+        step: 0
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 10
+      - bar: 11
+        step: 2
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 12
+      - bar: 11
+        step: 4
+        degree: 0
+        length: 7
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 11
+        step: 12
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 11
+        step: 13
+        degree: 0
+        length: 1
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 12
+        step: 0
+        degree: 0
+        length: 7
+        velocity: 0.8031496
+        semitone: 7
+      - bar: 12
+        step: 8
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 5
+      - bar: 12
+        step: 10
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 3
+      - bar: 12
+        step: 12
+        degree: 0
+        length: 2
+        velocity: 0.8031496
+        semitone: 2
+      - bar: 12
+        step: 14
+        degree: 0
+        length: 17
+        velocity: 0.8031496
+        semitone: 0
+      lengthBars: 14
+      compatibleProgressions:
+      - "\u7121\u7F6A\u3000\uFF11"
+      - "\u7121\u7F6A\u3000\uFF12"
+      - "\u7121\u7F6A\u3000\uFF13"
+      - "\u7121\u7F6A\u3000\uFF14"
+      - "\u7121\u7F6A\u3000\uFF15"
+      valence:
+        min: -0.05
+        max: 0.2
+      arousal:
+        min: 0.4
+        max: 0.75
     basses: []
   drumMap:
     kick: 2400000023000000

@@ -61,15 +61,24 @@ namespace EmotionComposer.EditorTools
                 else if (name == "name") { art.nameFont = font; count++; }
                 else unknown.Add("Fonts/" + name + "(main か name にしてください)");
             }
+            var frames = new System.Collections.Generic.SortedDictionary<int, Sprite>();
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { UiDir }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string name = System.IO.Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
                 var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
                 if (sprite == null) continue;
+                // composing_1, composing_2 ... は曲を組み立てている画面のパラパラ漫画
+                if (name.StartsWith("composing_") && int.TryParse(name.Substring(10), out int n))
+                {
+                    frames[n] = sprite;
+                    count++;
+                    continue;
+                }
                 if (Apply(art, name, sprite)) count++;
                 else unknown.Add(name);
             }
+            if (frames.Count > 0) art.composingFrames = new System.Collections.Generic.List<Sprite>(frames.Values).ToArray();
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssets();
             if (log)

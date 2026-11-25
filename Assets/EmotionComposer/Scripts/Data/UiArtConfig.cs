@@ -130,6 +130,20 @@ namespace EmotionComposer.Data
         [Tooltip("ついている星にアクセント色を掛ける(白一色で描いた星のときに ON)")]
         public bool tintStars;
 
+        [Header("曲を組み立てている画面のモーン(パラパラ漫画)")]
+        [Tooltip("順番に切り替えて表示する絵。Art/UI に composing_1.png, composing_2.png ... と置くと自動で入る。空なら何も出さない")]
+        public Sprite[] composingFrames = new Sprite[0];
+        [Tooltip("1秒に何枚切り替えるか")]
+        [Range(0.5f, 24f)] public float composingFps = 4f;
+        [Tooltip("絵の大きさ(縦横の px、1920x1080 基準)。絵の縦横比は保たれる")]
+        public Vector2 composingSize = new Vector2(420f, 420f);
+        [Tooltip("絵の位置(画面の中心からのずれ px)。+X で右、+Y で上。初期値はメッセージの上")]
+        public Vector2 composingOffset = new Vector2(0f, 270f);
+        [Tooltip("ふわふわ上下に揺れる幅(px)。0 で揺れない")]
+        [Range(0f, 40f)] public float composingBob = 8f;
+        [Tooltip("揺れの速さ(1秒あたりの往復回数)")]
+        [Range(0f, 3f)] public float composingBobSpeed = 0.6f;
+
         [Header("フォント(.ttf / .otf。空ならいまの Noto Sans JP)")]
         [Tooltip("ゲーム内のほぼすべての文字に使うフォント。Art/Fonts に main.ttf (または main.otf) を置くと自動で入る")]
         public Font mainFont;

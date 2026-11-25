@@ -822,7 +822,7 @@ namespace EmotionComposer.EditorTools
 
         private static void BuildHud(UiFactory ui, Transform canvas, GameConfig c, QuestionDatabase db)
         {
-            var hud = AddScreen<HudView>(ui, canvas, "HUD", GameScreen.Question | GameScreen.Composing | GameScreen.Result);
+            var hud = AddScreen<HudView>(ui, canvas, "HUD", GameScreen.Question | GameScreen.Composing); // 曲が完成した画面では出さない
             var t = hud.transform;
 
             // ---- 音符バー(上部) ----

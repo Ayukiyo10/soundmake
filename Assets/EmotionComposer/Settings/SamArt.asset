@@ -60,11 +60,11 @@ MonoBehaviour:
   selectBackgroundAlpha: 1
   hoverBackgroundAlpha: 0.4
   selectBackgroundPops: 1
-  pictureScale: 1.1
+  pictureScale: 1.33
   pictureOffset: {x: 0, y: 0}
   tintPictures: 0
   tintDots: 0
-  dotSize: 48
+  dotSize: 60
   dotRaiseValence: 50
   dotRaiseArousal: 10
   dotRaiseDominance: 50

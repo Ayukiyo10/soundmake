@@ -142,6 +142,7 @@ namespace EmotionComposer.DevTools
         }
         private static double _shotAt = -1;
         private static string _shotName;
+        private static double _resultShotAt = -1;
 
         /// <summary>ゲーム画面を Diagnostics~ にPNGで保存する(開発用の目視確認)</summary>
         private static void ScheduleShot(double delay, string name)
@@ -233,6 +234,11 @@ namespace EmotionComposer.DevTools
 
             SamplePerf(flow.CurrentScreen, synth);
             bool bright = SessionState.GetInt(KeyMode, 1) == 1;
+            if (_resultShotAt > 0 && _shotAt < 0 && EditorApplication.timeSinceStartup >= _resultShotAt - 0.01)
+            {
+                _resultShotAt = -1;
+                ScheduleShot(0.0, "result_ready");
+            }
             if (_shotAt > 0 && EditorApplication.timeSinceStartup >= _shotAt)
             {
                 string path = $"Assets/EmotionComposer/Diagnostics~/{(bright ? "bright" : "dark")}_{_shotName}.png";
@@ -290,7 +296,7 @@ namespace EmotionComposer.DevTools
                         flow.Events.RequestConfirm(v);
                         if (_answered == 3) ScheduleShot(0.12, "q4_confirm");
                         if (_answered == 7) ScheduleShot(1.0, "q9_question");
-                        if (_answered == 8) ScheduleShot(9.0, "result_ready");
+                        if (_answered == 8) { ScheduleShot(1.5, "composing"); _resultShotAt = EditorApplication.timeSinceStartup + 9.0; }
                         _answered++;
                         _t0 = EditorApplication.timeSinceStartup;
                         if (_answered >= 9) _phase = 2;

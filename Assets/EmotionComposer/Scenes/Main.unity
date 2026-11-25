@@ -155,7 +155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 240, y: -565}
+  m_AnchoredPosition: {x: 100, y: -565}
   m_SizeDelta: {x: 300, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &166588
@@ -1156,6 +1156,8 @@ MonoBehaviour:
   - "\u3069\u3061\u3089\u3068\u3082\u3044\u3048\u306A\u3044"
   - "\u307E\u3042\u307E\u3042\u5408\u3046"
   - "\u5408\u3046"
+  showLevelWithThanks: 0
+  showLevelOnHover: 1
   unlockAfterSeconds: 8
   waitingText: "\u66F2\u3092\u8074\u3044\u3066\u304B\u3089\u3001\u7B54\u3048\u3066\u306D\uFF5E"
 --- !u!1 &241101679
@@ -3252,7 +3254,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -950}
+  m_AnchoredPosition: {x: 960, y: -975}
   m_SizeDelta: {x: 320, y: 76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &506769315
@@ -3382,7 +3384,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -566}
+  m_AnchoredPosition: {x: 960, y: -300}
   m_SizeDelta: {x: 800, y: 12}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &524681759
@@ -9028,7 +9030,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1200, y: -678}
+  m_AnchoredPosition: {x: 1240, y: -730}
   m_SizeDelta: {x: 104, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &749901289
@@ -9284,7 +9286,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1500, y: -565}
+  m_AnchoredPosition: {x: 1585, y: -565}
   m_SizeDelta: {x: 60, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &807884158
@@ -9521,7 +9523,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -678}
+  m_AnchoredPosition: {x: 960, y: -730}
   m_SizeDelta: {x: 104, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &829571774
@@ -9798,7 +9800,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1680, y: -565}
+  m_AnchoredPosition: {x: 1785, y: -565}
   m_SizeDelta: {x: 300, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &854819145
@@ -10036,7 +10038,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 720, y: -678}
+  m_AnchoredPosition: {x: 680, y: -730}
   m_SizeDelta: {x: 104, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &895004696
@@ -12124,7 +12126,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 420, y: -565}
+  m_AnchoredPosition: {x: 330, y: -565}
   m_SizeDelta: {x: 60, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1135967125
@@ -14263,7 +14265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.UI.Graphics.RoundedRectGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.78, b: 0.35, a: 1}
+  m_Color: {r: 0.9490196, g: 0.6745098, b: 0.80135095, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15100,7 +15102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9043be8f466e1f24486ae0f672a9df95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.UI.HudView
-  visibleOn: 14
+  visibleOn: 2
 --- !u!225 &1572871130
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -15423,7 +15425,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 600, y: -565}
+  m_AnchoredPosition: {x: 540, y: -565}
   m_SizeDelta: {x: 300, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1599377717
@@ -16287,7 +16289,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 780, y: -565}
+  m_AnchoredPosition: {x: 750, y: -565}
   m_SizeDelta: {x: 60, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1667468170
@@ -17019,7 +17021,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1140, y: -565}
+  m_AnchoredPosition: {x: 1185, y: -565}
   m_SizeDelta: {x: 60, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1755773246
@@ -17598,7 +17600,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1320, y: -565}
+  m_AnchoredPosition: {x: 1385, y: -565}
   m_SizeDelta: {x: 300, y: 330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1804385460
@@ -17701,7 +17703,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 840, y: -678}
+  m_AnchoredPosition: {x: 820, y: -730}
   m_SizeDelta: {x: 104, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1813345391
@@ -19314,7 +19316,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1080, y: -678}
+  m_AnchoredPosition: {x: 1100, y: -730}
   m_SizeDelta: {x: 104, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2100632750
@@ -19523,7 +19525,8 @@ MonoBehaviour:
   visibleOn: 4
   messageText: {fileID: 1221600857}
   progressFill: {fileID: 1390295130}
-  message: "\u3042\u306A\u305F\u306E\u66F2\u3092\u7D44\u307F\u7ACB\u3066\u3066\u3044\u307E\u3059"
+  message: "\u541B\u3060\u3051\u306E\u66F2\u3092\u4F5C\u3063\u3066\u308B\u3088"
+  dotSymbols: "\u266A"
   dotInterval: 0.4
 --- !u!225 &2101596098
 CanvasGroup:

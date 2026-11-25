@@ -30,6 +30,10 @@ MonoBehaviour:
   composeDuration: 7
   samArt: {fileID: 11400000, guid: 060899a370e80c94ab96af4e9f1cee75, type: 2}
   uiArt: {fileID: 11400000, guid: 8b51728df5caff246b6776442a7ca4ab, type: 2}
+  titleBgm: {fileID: 0}
+  introBgm: {fileID: 0}
+  bgmVolume: 0.6
+  bgmFadeSeconds: 1.2
   selectedScale: 1.18
   hoverScale: 1.06
   scaleLerpSpeed: 14
@@ -56,17 +60,17 @@ MonoBehaviour:
   - "\u4ED5\u4E0A\u3052"
   valenceAnswerGradient:
     serializedVersion: 2
-    key0: {r: 0.36, g: 0.5, b: 0.95, a: 1}
-    key1: {r: 0.78, g: 0.74, b: 0.92, a: 1}
-    key2: {r: 1, g: 0.66, b: 0.32, a: 0}
+    key0: {r: 0.54668033, g: 0.8584906, b: 0.83900243, a: 1}
+    key1: {r: 0.5484603, g: 0.8018868, b: 0.7830368, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 32768
-    ctime2: 65535
+    ctime1: 65535
+    ctime2: 0
     ctime3: 0
     ctime4: 0
     ctime5: 0
@@ -82,21 +86,21 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 3
+    m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   arousalAnswerGradient:
     serializedVersion: 2
-    key0: {r: 0.4, g: 0.8, b: 0.74, a: 1}
-    key1: {r: 0.8, g: 0.8, b: 0.7, a: 1}
-    key2: {r: 1, g: 0.35, b: 0.55, a: 0}
+    key0: {r: 0.35933605, g: 0.6561054, b: 0.8018868, a: 1}
+    key1: {r: 0.35933605, g: 0.6561054, b: 0.8018868, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 32768
-    ctime2: 65535
+    ctime1: 65535
+    ctime2: 0
     ctime3: 0
     ctime4: 0
     ctime5: 0
@@ -112,21 +116,21 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 3
+    m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   dominanceAnswerGradient:
     serializedVersion: 2
-    key0: {r: 0.8, g: 0.86, b: 0.96, a: 1}
-    key1: {r: 0.7, g: 0.62, b: 0.95, a: 1}
-    key2: {r: 0.5, g: 0.28, b: 0.92, a: 0}
+    key0: {r: 0.42239228, g: 0.5514347, b: 0.7924528, a: 1}
+    key1: {r: 0.42239228, g: 0.5514347, b: 0.7924528, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 32768
-    ctime2: 65535
+    ctime1: 65535
+    ctime2: 0
     ctime3: 0
     ctime4: 0
     ctime5: 0
@@ -142,7 +146,7 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 3
+    m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   noteBarSmoothTime: 0.45
   noteBobAmplitude: 4
