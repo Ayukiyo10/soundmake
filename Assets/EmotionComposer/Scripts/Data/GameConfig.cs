@@ -54,9 +54,27 @@ namespace EmotionComposer.Data
         public AudioClip titleBgm;
         [Tooltip("会話画面の曲。空ならタイトルの曲を続けて流す(bgm_intro で自動で入る)")]
         public AudioClip introBgm;
+        [Tooltip("BGM 全体の音量")]
         [Range(0f, 1f)] public float bgmVolume = 0.6f;
-        [Tooltip("曲の切り替えと、質問に進むときに消えていく時間(秒)")]
+        [Tooltip("タイトルの曲だけの音量の倍率(全体の音量に掛ける。1 でそのまま)")]
+        [Range(0f, 3f)] public float titleBgmVolume = 1f;
+        [Tooltip("会話の曲だけの音量の倍率(全体の音量に掛ける。1 でそのまま)")]
+        [Range(0f, 3f)] public float introBgmVolume = 1f;
+
+        /// <summary>その曲を流すときの音量(全体の音量 × 曲ごとの倍率。最大 1)</summary>
+        public float BgmVolumeFor(AudioClip clip)
+        {
+            float mult = clip != null && clip == introBgm && clip != titleBgm ? introBgmVolume : titleBgmVolume;
+            return Mathf.Clamp01(bgmVolume * mult);
+        }
+        [Tooltip("曲が消えていく時間(秒)。曲の切り替えと、質問に進むとき")]
         [Range(0f, 5f)] public float bgmFadeSeconds = 1.2f;
+        [Tooltip("次の曲が入ってくる時間(秒)")]
+        [Range(0f, 5f)] public float bgmFadeInSeconds = 1.2f;
+        [Tooltip("前の曲が消えてから次の曲が始まるまでの間(秒)")]
+        [Range(0f, 3f)] public float bgmGapSeconds = 0.2f;
+        [Tooltip("会話の画面でも、タイトルの BGM をそのまま途切れずに流し続ける(ON だと Intro Bgm は使わない)")]
+        public bool bgmContinueIntoIntro = false;
         [Tooltip("選択中のピクトグラムの拡大率")]
         public float selectedScale = 1.18f;
         [Tooltip("マウスを乗せたときの拡大率")]

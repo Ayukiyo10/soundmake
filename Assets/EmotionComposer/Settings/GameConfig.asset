@@ -23,17 +23,22 @@ MonoBehaviour:
   subTextColor: {r: 0.7, g: 0.74, b: 0.85, a: 1}
   accentColor: {r: 1, g: 0.78, b: 0.35, a: 1}
   inactiveColor: {r: 1, g: 1, b: 1, a: 0.07}
-  valenceColor: {r: 1, g: 0.62, b: 0.45, a: 1}
-  arousalColor: {r: 0.45, g: 0.85, b: 1, a: 1}
-  dominanceColor: {r: 0.72, g: 0.6, b: 1, a: 1}
+  valenceColor: {r: 0.5882353, g: 1, b: 0.69411767, a: 1}
+  arousalColor: {r: 1, g: 0.9254902, b: 0.5372549, a: 1}
+  dominanceColor: {r: 0.7803922, g: 0.54509807, b: 1, a: 1}
   screenFadeDuration: 0.35
   composeDuration: 7
   samArt: {fileID: 11400000, guid: 060899a370e80c94ab96af4e9f1cee75, type: 2}
   uiArt: {fileID: 11400000, guid: 8b51728df5caff246b6776442a7ca4ab, type: 2}
-  titleBgm: {fileID: 0}
-  introBgm: {fileID: 0}
-  bgmVolume: 0.6
+  titleBgm: {fileID: 8300000, guid: c0bcd818139207d48af77efffb800fda, type: 3}
+  introBgm: {fileID: 8300000, guid: 5473b13b0bde4f249ae2af59dfd10406, type: 3}
+  bgmVolume: 0.3
+  titleBgmVolume: 1
+  introBgmVolume: 0.35
   bgmFadeSeconds: 1.2
+  bgmFadeInSeconds: 1.2
+  bgmGapSeconds: 0.2
+  bgmContinueIntoIntro: 0
   selectedScale: 1.18
   hoverScale: 1.06
   scaleLerpSpeed: 14
@@ -60,8 +65,8 @@ MonoBehaviour:
   - "\u4ED5\u4E0A\u3052"
   valenceAnswerGradient:
     serializedVersion: 2
-    key0: {r: 0.54668033, g: 0.8584906, b: 0.83900243, a: 1}
-    key1: {r: 0.5484603, g: 0.8018868, b: 0.7830368, a: 1}
+    key0: {r: 0.5882353, g: 1, b: 0.69411767, a: 1}
+    key1: {r: 0.5882353, g: 1, b: 0.69411767, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -90,8 +95,8 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   arousalAnswerGradient:
     serializedVersion: 2
-    key0: {r: 0.35933605, g: 0.6561054, b: 0.8018868, a: 1}
-    key1: {r: 0.35933605, g: 0.6561054, b: 0.8018868, a: 1}
+    key0: {r: 1, g: 0.92549026, b: 0.5372549, a: 1}
+    key1: {r: 1, g: 0.92549026, b: 0.5372549, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -120,8 +125,8 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   dominanceAnswerGradient:
     serializedVersion: 2
-    key0: {r: 0.42239228, g: 0.5514347, b: 0.7924528, a: 1}
-    key1: {r: 0.42239228, g: 0.5514347, b: 0.7924528, a: 1}
+    key0: {r: 0.7803922, g: 0.54509807, b: 1, a: 1}
+    key1: {r: 0.7803922, g: 0.54509807, b: 1, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}

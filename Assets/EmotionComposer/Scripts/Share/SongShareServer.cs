@@ -34,6 +34,55 @@ namespace EmotionComposer.Share
         public string DownloadLabel = "曲を保存する";
         public string Note = "";
         public string NotFound = "曲が見つかりませんでした。もう一度QRコードを読み取ってください。";
+        /// <summary>確認用ページ(/preview)の2つ目のボタンの文字</summary>
+        public string LoopLabel = "ループ版を保存する";
+
+        // ---- 見た目(CSS の色の書き方: #rrggbb や rgba(r,g,b,a)) ----
+        public string BackgroundTop = "#1b1e3a";
+        public string BackgroundBottom = "#3a2a55";
+        public string TextColor = "#f4f2ff";
+        public string ButtonColor = "#ffd36e";
+        public string ButtonTextColor = "#1b1e3a";
+        public string SubButtonColor = "rgba(255,255,255,0.14)";
+        public string SubButtonTextColor = "#f4f2ff";
+        public int TitleSize = 26;
+        public int SubtitleSize = 16;
+        public int ButtonFontSize = 19;
+        public int SubButtonFontSize = 19;
+        public int NoteSize = 13;
+        /// <summary>ボタンの幅(ページの幅に対する %)と、色のボタンの上下の余白(px)</summary>
+        public int ButtonWidth = 100, SubButtonWidth = 100;
+        public int ButtonPadding = 18, SubButtonPadding = 18;
+        /// <summary>文字の位置のずれ(px。X は右へ、Y は上へ)</summary>
+        public float TitleOffsetX, TitleOffsetY, SubtitleOffsetX, SubtitleOffsetY;
+        public float ButtonLabelOffsetX, ButtonLabelOffsetY, SubButtonLabelOffsetX, SubButtonLabelOffsetY;
+        public float NoteOffsetX, NoteOffsetY;
+        public float HeaderOffsetX, HeaderOffsetY;
+        /// <summary>見出しの上の絵と見出しの間(px。マイナスで重なる)</summary>
+        public int HeaderSpacing = 16;
+        /// <summary>ページで使うフォント(.ttf / .otf のバイト列。null ならスマホのフォント)</summary>
+        public byte[] FontData;
+        /// <summary>"font/ttf" か "font/otf"</summary>
+        public string FontMime = "font/ttf";
+        /// <summary>0 = すべての文字、1 = 見出しだけ、2 = 見出しとボタン</summary>
+        public int FontScope;
+        public bool ShowPlayer = true;
+        /// <summary>見出しの上に出す絵(PNG のバイト列。null なら出さない)</summary>
+        public byte[] HeaderImage;
+        /// <summary>見出しの上の絵の幅(画面幅に対する %)</summary>
+        public int HeaderImageWidth = 70;
+        /// <summary>背景の絵(PNG のバイト列。null ならグラデーション)</summary>
+        public byte[] BackgroundImage;
+        /// <summary>背景の絵の上端・下端の色(画面の外側やブラウザのバーの裏を同じ色でうめる。null なら上下のグラデーションの色)</summary>
+        public string EdgeTopColor, EdgeBottomColor;
+        /// <summary>1つ目のボタン(曲を保存する)の絵(PNG。null なら色のボタン)と、その縦横のピクセル数</summary>
+        public byte[] ButtonImage;
+        public int ButtonImageWidth, ButtonImageHeight;
+        /// <summary>2つ目のボタン(ループ版)の絵</summary>
+        public byte[] SubButtonImage;
+        public int SubButtonImageWidth, SubButtonImageHeight;
+        /// <summary>ボタンの絵の上にも文字を出す(絵に文字を描いたときは false)</summary>
+        public bool ShowLabelOnButtonImage = true;
     }
 
     /// <summary>
@@ -241,6 +290,18 @@ namespace EmotionComposer.Share
                 WriteFile(stream, file, range, false, head);
             else if (TryFile(target, "/f/", out file))
                 WriteFile(stream, file, range, true, head);
+            else if (target == "/img/header" && Page?.HeaderImage != null)
+                WriteBytes(stream, "image/png", Page.HeaderImage, head);
+            else if (target == "/img/bg" && Page?.BackgroundImage != null)
+                WriteBytes(stream, "image/png", Page.BackgroundImage, head);
+            else if (target == "/font" && Page?.FontData != null)
+                WriteBytes(stream, Page.FontMime ?? "font/ttf", Page.FontData, head);
+            else if (target == "/img/btn" && Page?.ButtonImage != null)
+                WriteBytes(stream, "image/png", Page.ButtonImage, head);
+            else if (target == "/img/btn2" && Page?.SubButtonImage != null)
+                WriteBytes(stream, "image/png", Page.SubButtonImage, head);
+            else if (target == "/preview")
+                WriteText(stream, 200, "OK", "text/html; charset=utf-8", BuildPreviewHtml(Page, false), head); // 見た目の確認用
             else if (target == "/ping")
                 WriteText(stream, 200, "OK", "text/plain; charset=utf-8", "ok", head); // つながっているかの確認用
             else if (target == "/favicon.ico")
@@ -320,6 +381,12 @@ namespace EmotionComposer.Share
             if (!headOnly) stream.Write(bytes, 0, bytes.Length);
         }
 
+        private static void WriteBytes(Stream stream, string contentType, byte[] bytes, bool headOnly)
+        {
+            WriteHead(stream, 200, "OK", contentType, bytes.Length, null);
+            if (!headOnly) stream.Write(bytes, 0, bytes.Length);
+        }
+
         private static void WriteFile(Stream stream, ShareFile entry, string range, bool asDownload, bool headOnly)
         {
             using (var file = new FileStream(entry.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
@@ -390,43 +457,129 @@ namespace EmotionComposer.Share
         // ページ
         // ------------------------------------------------------------------
 
-        private const string Style =
-            "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;" +
-            "background:linear-gradient(160deg,#1b1e3a,#3a2a55);color:#f4f2ff;" +
-            "font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif}" +
-            "main{width:min(88vw,420px);text-align:center;padding:32px 0}" +
-            "h1{font-size:26px;margin:0 0 8px}.sub{opacity:.75;margin:0 0 28px}" +
-            "audio{width:100%;margin-bottom:24px}" +
-            ".btn{display:block;padding:18px;border-radius:999px;background:#ffd36e;color:#1b1e3a;" +
-            "font-weight:bold;font-size:19px;text-decoration:none;margin-bottom:14px}" +
-            ".btn.sub{background:rgba(255,255,255,.14);color:#f4f2ff}" +
-            ".note{font-size:13px;opacity:.7;line-height:1.7;margin-top:24px;white-space:pre-line}";
+        private static int Clamp(int percent) => Math.Max(10, Math.Min(100, percent));
 
-        private string BuildPage(string token, Entry entry)
+        /// <summary>要素を見た目だけずらす(まわりの並びは変えない)</summary>
+        private static string Shift(string sel, float x, float y)
         {
-            var p = Page ?? new SharePageText();
+            if (Math.Abs(x) < 0.01f && Math.Abs(y) < 0.01f) return "";
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            return sel + "{position:relative;left:" + x.ToString("0.#", ci) + "px;top:" + (-y).ToString("0.#", ci) + "px}";
+        }
+
+        private static string BuildStyle(SharePageText p, string bgUrl, string btnUrl = null, string btn2Url = null, string fontUrl = null)
+        {
+            // 自分のフォント(読み込むまではスマホのフォントで表示し、届いたら切り替わる)
+            string fontCss = "";
+            if (fontUrl != null)
+            {
+                string fmt = p.FontMime == "font/otf" ? "opentype" : "truetype";
+                string sel = p.FontScope == 1 ? "h1" : p.FontScope == 2 ? "h1,.btn" : "body,.btn";
+                // 一部のフォントは英字の詰め(カーニング)情報がこわれていて「Andro id」のように間があくので、詰めは使わない
+                fontCss = "@font-face{font-family:'PageFont';src:url('" + fontUrl + "') format('" + fmt + "');font-display:swap}" +
+                          sel + "{font-family:'PageFont',-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;" +
+                          "font-kerning:none;font-feature-settings:'kern' 0,'palt' 0}";
+            }
+            string ImgBtn(string sel, string url, int w, int h) => url == null ? "" :
+                $"{sel}{{background:url('{url}') center/100% 100% no-repeat;border-radius:0;padding:0;" +
+                $"aspect-ratio:{Math.Max(1, w)}/{Math.Max(1, h)};display:flex;align-items:center;justify-content:center;" +
+                (p.ShowLabelOnButtonImage ? "" : "font-size:0;color:transparent;") + "}";
+            string gradient = $"linear-gradient(160deg,{Css(p.BackgroundTop)},{Css(p.BackgroundBottom)})";
+            string bg = bgUrl != null ? $"url('{bgUrl}') center/cover no-repeat,{gradient}" : gradient;
+            return
+                // 背景は画面に貼りつけた別の層に描く(スマホはスクロールやバーの出入りで背景の高さが変わり、境目が見えるため)。
+                // 画面の外側(時計のあたり・バーの裏)は、ブラウザのふつうの色(白)のまま
+                "html{background:#fff;min-height:100%}" +
+                $"body::before{{content:'';position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:{bg}}}" +
+                "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;" +
+                $"background:transparent;color:{Css(p.TextColor)};" +
+                "font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif}" +
+                "main{width:min(88vw,420px);text-align:center;padding:32px 0}" +
+                $".hero{{display:block;width:{Math.Max(5, Math.Min(100, p.HeaderImageWidth))}%;margin:0 auto {p.HeaderSpacing}px}}" +
+                $"h1{{font-size:{Math.Max(10, p.TitleSize)}px;margin:0 0 8px}}p.sub{{opacity:.75;margin:0 0 28px;font-size:{Math.Max(8, p.SubtitleSize)}px}}" +
+                "audio{width:100%;margin-bottom:24px}" +
+                $".btn{{display:block;padding:18px;border-radius:999px;background:{Css(p.ButtonColor)};color:{Css(p.ButtonTextColor)};" +
+                $"font-weight:bold;font-size:{Math.Max(8, p.ButtonFontSize)}px;text-decoration:none;margin-bottom:14px;white-space:pre-line;line-height:1.35}}" +
+                $".btn.sub{{background:{Css(p.SubButtonColor)};color:{Css(p.SubButtonTextColor)};font-size:{Math.Max(8, p.SubButtonFontSize)}px}}" +
+                $".note{{font-size:{Math.Max(8, p.NoteSize)}px;opacity:.7;line-height:1.7;margin-top:24px;white-space:pre-line}}" +
+                Shift(".hero", p.HeaderOffsetX, p.HeaderOffsetY) +
+                Shift("h1", p.TitleOffsetX, p.TitleOffsetY) +
+                Shift("p.sub", p.SubtitleOffsetX, p.SubtitleOffsetY) +
+                Shift(".btn.main span", p.ButtonLabelOffsetX, p.ButtonLabelOffsetY) +
+                Shift(".btn.sub span", p.SubButtonLabelOffsetX, p.SubButtonLabelOffsetY) +
+                Shift(".note", p.NoteOffsetX, p.NoteOffsetY) +
+                $".btn.main{{width:{Clamp(p.ButtonWidth)}%;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-top:{Math.Max(0, p.ButtonPadding)}px;padding-bottom:{Math.Max(0, p.ButtonPadding)}px}}" +
+                $".btn.sub{{width:{Clamp(p.SubButtonWidth)}%;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-top:{Math.Max(0, p.SubButtonPadding)}px;padding-bottom:{Math.Max(0, p.SubButtonPadding)}px}}" +
+                ImgBtn(".btn.main", btnUrl, p.ButtonImageWidth, p.ButtonImageHeight) +
+                ImgBtn(".btn.sub", btn2Url, p.SubButtonImageWidth, p.SubButtonImageHeight) +
+                fontCss;
+        }
+
+        /// <summary>CSS に入れる色(" ; { } < > は入れない)</summary>
+        private static string Css(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "transparent";
+            var sb = new StringBuilder(s.Length);
+            foreach (char c in s) if (c != '"' && c != ';' && c != '{' && c != '}' && c != '<' && c != '>' && c != '\\') sb.Append(c);
+            return sb.ToString();
+        }
+
+        private static string BuildHtml(SharePageText p, string headerUrl, string bgUrl, string audioUrl, (string href, string label, string download)[] buttons,
+            string btnUrl = null, string btn2Url = null, string fontUrl = null)
+        {
             var sb = new StringBuilder(2048);
             sb.Append("<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">");
-            sb.Append("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
-            sb.Append("<title>").Append(Html(p.Title)).Append("</title><style>").Append(Style).Append("</style></head><body><main>");
+            sb.Append("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">");
+            sb.Append("<title>").Append(Html(p.Title)).Append("</title><style>").Append(BuildStyle(p, bgUrl, btnUrl, btn2Url, fontUrl)).Append("</style></head><body><main>");
+            if (headerUrl != null) sb.Append("<img class=\"hero\" alt=\"\" src=\"").Append(headerUrl).Append("\">");
             sb.Append("<h1>").Append(Html(p.Title)).Append("</h1>");
             sb.Append("<p class=\"sub\">").Append(Html(p.Subtitle)).Append("</p>");
-            sb.Append("<audio controls preload=\"none\" src=\"/p/").Append(token).Append("/0\"></audio>");
-            for (int i = 0; i < entry.Files.Length; i++)
+            if (p.ShowPlayer) sb.Append("<audio controls preload=\"none\"").Append(audioUrl != null ? " src=\"" + audioUrl + "\"" : "").Append("></audio>");
+            for (int i = 0; i < buttons.Length; i++)
             {
-                var f = entry.Files[i];
-                sb.Append("<a class=\"btn").Append(i == 0 ? "" : " sub").Append("\" href=\"/f/").Append(token).Append('/').Append(i);
-                sb.Append("\" download=\"").Append(Html(f.DownloadName)).Append("\">").Append(Html(f.Label)).Append("</a>");
+                var b = buttons[i];
+                sb.Append("<a class=\"btn").Append(i == 0 ? " main" : " sub").Append("\" href=\"").Append(b.href).Append('"');
+                if (b.download != null) sb.Append(" download=\"").Append(Html(b.download)).Append('"');
+                sb.Append("><span>").Append(Html(b.label)).Append("</span></a>");
             }
             if (!string.IsNullOrEmpty(p.Note)) sb.Append("<p class=\"note\">").Append(Html(p.Note)).Append("</p>");
             sb.Append("</main></body></html>");
             return sb.ToString();
         }
 
-        private static string BuildMessagePage(string message) =>
-            "<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">" +
-            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>" + Style +
-            "</style></head><body><main><p>" + Html(message) + "</p></main></body></html>";
+        private string BuildPage(string token, Entry entry)
+        {
+            var p = Page ?? new SharePageText();
+            var buttons = new (string, string, string)[entry.Files.Length];
+            for (int i = 0; i < entry.Files.Length; i++)
+                buttons[i] = ("/f/" + token + "/" + i, entry.Files[i].Label, entry.Files[i].DownloadName);
+            return BuildHtml(p, p.HeaderImage != null ? "/img/header" : null, p.BackgroundImage != null ? "/img/bg" : null,
+                "/p/" + token + "/0", buttons,
+                p.ButtonImage != null ? "/img/btn" : null, p.SubButtonImage != null ? "/img/btn2" : null,
+                p.FontData != null ? "/font" : null);
+        }
+
+        /// <summary>
+        /// 見た目の確認用ページ(曲なし)。inlineImages=true なら絵をページに埋め込む(ファイルにしてブラウザで開く用)。
+        /// </summary>
+        public static string BuildPreviewHtml(SharePageText p, bool inlineImages)
+        {
+            p ??= new SharePageText();
+            string header = p.HeaderImage == null ? null : inlineImages ? "data:image/png;base64," + Convert.ToBase64String(p.HeaderImage) : "/img/header";
+            string bg = p.BackgroundImage == null ? null : inlineImages ? "data:image/png;base64," + Convert.ToBase64String(p.BackgroundImage) : "/img/bg";
+            string Img(byte[] b, string route) => b == null ? null : inlineImages ? "data:image/png;base64," + Convert.ToBase64String(b) : route;
+            var buttons = new[] { ("#", p.DownloadLabel, (string)null), ("#", p.LoopLabel, (string)null) };
+            string font = p.FontData == null ? null : inlineImages ? "data:" + (p.FontMime ?? "font/ttf") + ";base64," + Convert.ToBase64String(p.FontData) : "/font";
+            return BuildHtml(p, header, bg, null, buttons, Img(p.ButtonImage, "/img/btn"), Img(p.SubButtonImage, "/img/btn2"), font);
+        }
+
+        private string BuildMessagePage(string message)
+        {
+            var p = Page ?? new SharePageText();
+            return "<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">" +
+                   "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>" + BuildStyle(p, p.BackgroundImage != null ? "/img/bg" : null) +
+                   "</style></head><body><main><p>" + Html(message) + "</p></main></body></html>";
+        }
 
         private static string Html(string s)
         {

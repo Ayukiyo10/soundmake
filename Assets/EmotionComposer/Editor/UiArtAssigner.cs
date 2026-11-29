@@ -62,6 +62,8 @@ namespace EmotionComposer.EditorTools
                 else unknown.Add("Fonts/" + name + "(main か name にしてください)");
             }
             var frames = new System.Collections.Generic.SortedDictionary<int, Sprite>();
+            var flies = new System.Collections.Generic.SortedDictionary<int, Sprite>();
+            var barNotes = new System.Collections.Generic.SortedDictionary<int, Sprite>();
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { UiDir }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -75,10 +77,49 @@ namespace EmotionComposer.EditorTools
                     count++;
                     continue;
                 }
+                // bar_note_1 ... bar_note_9(何問目か) / bar_note_valence など(質問の種類)は、今の質問に合わせたバーの音符
+                if (name.StartsWith("bar_note_"))
+                {
+                    string rest = name.Substring(9);
+                    if (int.TryParse(rest, out int q) && q >= 1) { barNotes[q] = sprite; count++; continue; }
+                    if (rest == "valence") { art.noteSpriteValence = sprite; count++; continue; }
+                    if (rest == "arousal") { art.noteSpriteArousal = sprite; count++; continue; }
+                    if (rest == "dominance") { art.noteSpriteDominance = sprite; count++; continue; }
+                }
+                // fly_1 ... fly_9(何問目か) / fly_valence など(質問の種類)は、回答したときに飛ぶ絵
+                if (name.StartsWith("fly_"))
+                {
+                    string rest = name.Substring(4);
+                    if (int.TryParse(rest, out int q) && q >= 1) { flies[q] = sprite; count++; continue; }
+                    if (rest == "valence") { art.flyValence = sprite; count++; continue; }
+                    if (rest == "arousal") { art.flyArousal = sprite; count++; continue; }
+                    if (rest == "dominance") { art.flyDominance = sprite; count++; continue; }
+                }
+                if (name == "page_header" || name == "page_bg" || name == "page_btn" || name == "page_btn_sub")
+                {
+                    if (AssignSharePage(name, sprite)) count++;
+                    continue;
+                }
                 if (Apply(art, name, sprite)) count++;
                 else unknown.Add(name);
             }
             if (frames.Count > 0) art.composingFrames = new System.Collections.Generic.List<Sprite>(frames.Values).ToArray();
+            if (barNotes.Count > 0)
+            {
+                int maxB = 0;
+                foreach (var k in barNotes.Keys) maxB = Mathf.Max(maxB, k);
+                var arrB = new Sprite[maxB];
+                foreach (var kv in barNotes) arrB[kv.Key - 1] = kv.Value;
+                art.noteSpriteByQuestion = arrB;
+            }
+            if (flies.Count > 0)
+            {
+                int max = 0;
+                foreach (var k in flies.Keys) max = Mathf.Max(max, k);
+                var arr = new Sprite[max];
+                foreach (var kv in flies) arr[kv.Key - 1] = kv.Value;
+                art.flyByQuestion = arr;
+            }
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssets();
             if (log)
@@ -100,6 +141,11 @@ namespace EmotionComposer.EditorTools
                 case "star_on": art.starOn = sprite; return true;
                 case "star_off": art.starOff = sprite; return true;
                 case "bar_note": art.noteSprite = sprite; return true;
+                case "title": art.titleImage = sprite; return true;
+                case "summary_marker": art.summaryMarker = sprite; return true;
+                case "summary_marker_valence": art.summaryMarkerValence = sprite; return true;
+                case "summary_marker_arousal": art.summaryMarkerArousal = sprite; return true;
+                case "summary_marker_dominance": art.summaryMarkerDominance = sprite; return true;
                 case "bar_track": art.trackSprite = sprite; return true;
                 case "bg_common": art.backgroundCommon = sprite; return true;
                 case "bg_title": art.backgroundTitle = sprite; return true;
@@ -129,6 +175,23 @@ namespace EmotionComposer.EditorTools
             else if (state == "pressed") b.pressed = sprite;
             else b.normal = sprite;
             return true;
+        }
+
+        /// <summary>スマホのページの絵(page_header / page_bg)を ShareConfig に入れる</summary>
+        private static bool AssignSharePage(string name, Sprite sprite)
+        {
+            foreach (string g in AssetDatabase.FindAssets("t:ShareConfig"))
+            {
+                var cfg = AssetDatabase.LoadAssetAtPath<EmotionComposer.Data.ShareConfig>(AssetDatabase.GUIDToAssetPath(g));
+                if (cfg == null) continue;
+                if (name == "page_header") { if (cfg.pageHeaderImage == sprite) return true; cfg.pageHeaderImage = sprite; }
+                else if (name == "page_btn") { if (cfg.pageButtonImage == sprite) return true; cfg.pageButtonImage = sprite; }
+                else if (name == "page_btn_sub") { if (cfg.pageSubButtonImage == sprite) return true; cfg.pageSubButtonImage = sprite; }
+                else { if (cfg.pageBackgroundImage == sprite) return true; cfg.pageBackgroundImage = sprite; }
+                EditorUtility.SetDirty(cfg);
+                return true;
+            }
+            return false;
         }
     }
 }

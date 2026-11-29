@@ -24,7 +24,9 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
-    selectBackground: {fileID: 0}
+    selectBackground: {fileID: 21300000, guid: bc9a3f7570d3609409eb744b0774f013, type: 3}
+    selectBackgroundScale: 1
+    selectBackgroundOffset: {x: -10, y: 0}
   arousal:
     pictures:
     - {fileID: 21300000, guid: 520ec016892e81a4c83e2bf0fbb79bb9, type: 3}
@@ -37,7 +39,9 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
-    selectBackground: {fileID: 0}
+    selectBackground: {fileID: 21300000, guid: 0fe1dce2ed654ee48bc3abfa95d50d5a, type: 3}
+    selectBackgroundScale: 0.957
+    selectBackgroundOffset: {x: -18, y: -12}
   dominance:
     pictures:
     - {fileID: 21300000, guid: ae85d436831b7f743811e775cdc3d3a2, type: 3}
@@ -50,21 +54,23 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
-    selectBackground: {fileID: 0}
+    selectBackground: {fileID: 21300000, guid: 0fe1dce2ed654ee48bc3abfa95d50d5a, type: 3}
+    selectBackgroundScale: 1.03
+    selectBackgroundOffset: {x: 5, y: -20}
   sharedDot: {fileID: 21300000, guid: b1128e144d887a24fafebe005c1044a9, type: 3}
   selectBackground: {fileID: 21300000, guid: bc9a3f7570d3609409eb744b0774f013, type: 3}
-  selectBackgroundDot: {fileID: 0}
+  selectBackgroundDot: {fileID: 21300000, guid: 6b2686a0e3761fb42afa700a54f9b753, type: 3}
   tintSelectBackground: 0
   selectBackgroundScale: 1
   selectBackgroundOffset: {x: 0, y: 0}
   selectBackgroundAlpha: 1
-  hoverBackgroundAlpha: 0.4
+  hoverBackgroundAlpha: 0.3
   selectBackgroundPops: 1
   pictureScale: 1.33
   pictureOffset: {x: 0, y: 0}
   tintPictures: 0
   tintDots: 0
-  dotSize: 60
+  dotSize: 81
   dotRaiseValence: 50
   dotRaiseArousal: 10
   dotRaiseDominance: 50

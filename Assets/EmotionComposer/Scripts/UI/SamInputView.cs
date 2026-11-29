@@ -26,6 +26,7 @@ namespace EmotionComposer.UI
         [SerializeField, Range(0f, 1f)] private float disabledConfirmAlpha = 0.35f;
 
         private int _selected;
+        private bool _locked;
         private SamAxis _axis;
 
         public override void Bind(GameEvents events, GameConfig config)
@@ -46,6 +47,7 @@ namespace EmotionComposer.UI
 
         private void OnQuestionPresented(QuestionContext ctx)
         {
+            _locked = false;
             _axis = ctx.Axis;
             Color axisColor = Config.GetAxisColor(_axis);
             var info = ctx.AxisInfo;
@@ -61,7 +63,7 @@ namespace EmotionComposer.UI
             if (lowLabel != null) lowLabel.text = info != null ? info.lowLabel : "";
             if (highLabel != null) highLabel.text = info != null ? info.highLabel : "";
 
-            foreach (var s in slots) s.SetAxis(_axis, axisColor);
+            foreach (var s in slots) { s.SetAxis(_axis, axisColor); s.SetLocked(false); }
             SetSelected(0);
 
             if (questionGroup != null) questionGroup.alpha = 0f; // Updateでフェードイン
@@ -69,7 +71,7 @@ namespace EmotionComposer.UI
 
         private void OnSlotClicked(int value)
         {
-            if (!IsVisible) return;
+            if (!IsVisible || _locked) return;
             SetSelected(value);
             var slot = FindSlot(value);
             if (slot != null)
@@ -106,8 +108,10 @@ namespace EmotionComposer.UI
                 slot.Pop(Config.confirmPopVelocity);
                 Events.RaiseSelectionEffect(new SelectionFx(_axis, _selected, slot.WorldPosition, true));
             }
-            // 次の問題が出るまで(演出の間)決定ボタンを押せないようにする
+            // 次の問題が出るまで(演出の間)決定ボタンもイラストも押せないようにする
             confirmButton.interactable = false;
+            _locked = true;
+            foreach (var s in slots) s.SetLocked(true);
             Events.RequestConfirm(_selected);
         }
 

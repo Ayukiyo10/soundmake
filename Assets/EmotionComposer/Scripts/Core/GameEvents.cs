@@ -129,6 +129,12 @@ namespace EmotionComposer.Core
 
         public void RequestStart() => StartRequested?.Invoke();
         public void RequestIntroFinish() => IntroFinishRequested?.Invoke();
+
+        /// <summary>
+        /// 回答の演出(音符が飛ぶなど)が動いている数。最後の質問のあと、これが 0 になるまで作曲の画面へ進むのを待つ。
+        /// </summary>
+        public int BusyEffects { get; private set; }
+        public void AddBusyEffects(int delta) => BusyEffects = System.Math.Max(0, BusyEffects + delta);
         public void RaiseReadingMeasured(ReadingRecord record) => ReadingMeasured?.Invoke(record);
         public void RaiseFitRated(int rating) => FitRated?.Invoke(rating);
         public void RequestSongPlay() => SongPlayRequested?.Invoke();

@@ -160,15 +160,36 @@ namespace EmotionComposer.DevTools
         {
             _write = write;
             SessionState.SetInt(KeyMode, bright ? 1 : 2);
+            SessionState.SetBool(KeyPending, true);
             if (!EditorApplication.isPlaying) EditorApplication.isPlaying = true;
-            else Begin();
+            else { SessionState.SetBool(KeyPending, false); Begin(); }
         }
+
+        /// <summary>自動テストを途中でやめる(次に手でプレイしたときに勝手に動かないように)</summary>
+        public static void Cancel()
+        {
+            SessionState.SetBool(KeyPending, false);
+            SessionState.SetInt(KeyMode, 0);
+            _phase = 3;
+            EditorApplication.update -= Tick;
+            Application.logMessageReceived -= OnLog;
+        }
+
+        // 「自動テストのためにプレイを始めた」印。プレイが始まったら1回で消す
+        // (途中で止まっても、次に手でプレイしたときに自動テストが動き出さないように)
+        private const string KeyPending = "EmotionComposer.PlayTest.Pending";
 
         private static void OnPlayModeChanged(PlayModeStateChange s)
         {
-            if (s == PlayModeStateChange.EnteredPlayMode && SessionState.GetInt(KeyMode, 0) != 0) Begin();
+            if (s == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(KeyPending, false))
+            {
+                SessionState.SetBool(KeyPending, false);
+                if (SessionState.GetInt(KeyMode, 0) != 0) Begin();
+            }
             if (s == PlayModeStateChange.ExitingPlayMode)
             {
+                _phase = 3;
+                SessionState.SetInt(KeyMode, 0);
                 EditorApplication.update -= Tick;
                 Application.logMessageReceived -= OnLog;
                 DisposePerf();

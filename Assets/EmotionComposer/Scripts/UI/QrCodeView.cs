@@ -35,6 +35,7 @@ namespace EmotionComposer.UI
             events.SongShareStatus += ShowStatus;
             events.SongPrepareProgress += OnPrepareProgress;
             events.ScreenChanged += OnScreenChanged;
+            CreateTopNote(); // 先に(隠したまま)作っておき、出る前にフォントや大きさがそろうようにする
             Hide();
         }
 
@@ -108,6 +109,7 @@ namespace EmotionComposer.UI
                 hintText.gameObject.SetActive(!string.IsNullOrEmpty(hintText.text));
             }
             if (card != null) card.SetActive(true);
+            ShowTopNote();
             Debug.Log($"[Share] QRコードを表示しました(型番{qr.Version}) 画面={Screen.width}x{Screen.height} 画面内={IsCardOnScreen()}");
         }
 
@@ -144,6 +146,47 @@ namespace EmotionComposer.UI
             CurrentUrl = null;
             if (card != null) card.SetActive(false);
             if (hintText != null) hintText.gameObject.SetActive(false);
+            if (_topNote != null) _topNote.gameObject.SetActive(false);
+        }
+
+        // ---- QRカードの上の文(シーンを作り直さなくても使えるよう、下のヒントの文字を複製して作る) ----
+        private TMP_Text _topNote;
+
+        private void ShowTopNote()
+        {
+            string text = config != null ? config.qrTopNote : "";
+            if (string.IsNullOrEmpty(text) || card == null || hintText == null)
+            {
+                if (_topNote != null) _topNote.gameObject.SetActive(false);
+                return;
+            }
+            if (_topNote == null) CreateTopNote();
+            if (_topNote == null) return;
+            bool wasHidden = !_topNote.gameObject.activeSelf;
+            _topNote.text = text;
+            _topNote.gameObject.SetActive(true);
+            if (wasHidden) TextStyleApplier.RefreshNow();
+        }
+
+        private void CreateTopNote()
+        {
+            if (_topNote != null || card == null || hintText == null) return;
+            {
+                var go = Instantiate(hintText.gameObject, hintText.transform.parent, false);
+                go.name = "QrTopNote";
+                _topNote = go.GetComponent<TMP_Text>();
+                _topNote.alignment = TextAlignmentOptions.Bottom;
+                var rt = _topNote.rectTransform;
+                var cardRt = (RectTransform)card.transform;
+                rt.pivot = new Vector2(0.5f, 0f);
+                rt.sizeDelta = new Vector2(Mathf.Max(cardRt.rect.width + 120f, rt.rect.width), 80f);
+                // カードの上端のまん中の、少し上に置く
+                Vector3 top = cardRt.TransformPoint(new Vector3(cardRt.rect.center.x, cardRt.rect.yMax, 0f));
+                rt.position = top;
+                rt.anchoredPosition += new Vector2(0f, 14f);
+                _topNote.text = config != null ? config.qrTopNote : "";
+                go.SetActive(false);
+            }
         }
 
         private void BuildTexture(QrCode qr, int quiet)

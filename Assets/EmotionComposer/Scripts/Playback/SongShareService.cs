@@ -338,8 +338,12 @@ namespace EmotionComposer.Music.Playback
             _events.RaiseSongShareReady(LastUrl);
         }
 
-        private string Register(SongFiles files) => _server.Register(
+        private string Register(SongFiles files)
+        {
+            _server.Page = config.ToPageText(); // プレイ中に見た目を変えても、次の曲から反映
+            return _server.Register(
             new ShareFile(files.FullPath, config.fullLabel, Path.GetFileName(files.FullPath)),
             new ShareFile(files.LoopPath, config.loopLabel, Path.GetFileName(files.LoopPath)));
+        }
     }
 }

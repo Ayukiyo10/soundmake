@@ -47,6 +47,14 @@ namespace EmotionComposer.Data
         public Color accent = new Color(1f, 0.78f, 0.35f, 1f);
     }
 
+    /// <summary>回答したときに飛ぶ音符の行き先</summary>
+    public enum FlyTarget
+    {
+        [InspectorName("バーの音符(♪)")] BarNote,
+        [InspectorName("バーの中(新しい区切り)")] BarSegment,
+        [InspectorName("バーの先端")] BarTip,
+    }
+
     /// <summary>進捗の音符の色の決め方</summary>
     public enum NoteColorMode
     {
@@ -130,6 +138,93 @@ namespace EmotionComposer.Data
         [Tooltip("ついている星にアクセント色を掛ける(白一色で描いた星のときに ON)")]
         public bool tintStars;
 
+        [Header("タイトル画像(タイトル画面の文字の代わり)")]
+        [Tooltip("タイトルの絵。入れるとタイトルの文字は消える。Art/UI に title.png を置くと自動で入る")]
+        public Sprite titleImage;
+        [Tooltip("絵の大きさの倍率(1 で画像のピクセル数そのまま。1920x1080 基準)")]
+        [Range(0.1f, 3f)] public float titleImageScale = 1f;
+        [Tooltip("絵の位置のずれ(px。元のタイトルの文字の中心から)。+X で右、+Y で上")]
+        public Vector2 titleImageOffset = Vector2.zero;
+        [Tooltip("ふわふわ上下に揺れる幅(px)。0 で揺れない")]
+        [Range(0f, 30f)] public float titleImageBob = 6f;
+        [Tooltip("下の説明文(9つの質問に答えると…)も消す")]
+        public bool hideTitleSubtitle;
+
+        [Header("回答したときに音符が飛んでいく演出")]
+        [Tooltip("回答したとき、選んだイラストから音符がはねて上のバーまで飛び、着いたらバーが伸びる")]
+        public bool flyNoteOnAnswer = true;
+        [Tooltip("最初にその場ではねる高さ(px)")]
+        [Range(0f, 200f)] public float flyHopHeight = 60f;
+        [Tooltip("最初にはねる時間(秒)")]
+        [Range(0.05f, 1f)] public float flyHopTime = 0.22f;
+        [Tooltip("バーまで飛ぶ時間(秒)")]
+        [Range(0.2f, 2f)] public float flyTime = 0.6f;
+        [Tooltip("飛ぶときの山の高さ(px)")]
+        [Range(0f, 500f)] public float flyArcHeight = 180f;
+        [Tooltip("飛ぶ音符の大きさ(バーの音符に対する倍率)")]
+        [Range(0.3f, 3f)] public float flyNoteScale = 1.2f;
+        [Tooltip("飛ぶ音符を、選んだ答えの色にする(OFF なら進捗の音符と同じ色)。下の専用の絵には、Tint Fly Sprite が ON のときだけ色を付ける")]
+        public bool flyNoteAnswerColor = true;
+        [Tooltip("飛んでいく先")]
+        public FlyTarget flyTarget = FlyTarget.BarNote;
+        [HideInInspector] public bool flyIntoBar = true; // 古い設定(使っていない)
+        [Tooltip("最初にその場で弾む回数(だんだん小さくなる)")]
+        [Range(1, 4)] public int flyHopCount = 2;
+        [Tooltip("弾むときのつぶれ・のびの強さ(0 でつぶれない)")]
+        [Range(0f, 0.6f)] public float flySquash = 0.3f;
+        [Tooltip("着いたときにバーの音符が弾む強さ")]
+        [Range(0f, 2f)] public float flyArrivePunch = 0.6f;
+        [Tooltip("バーに入るときに小さくなって消える時間(秒)")]
+        [Range(0.05f, 1f)] public float flyAbsorbTime = 0.25f;
+        [Tooltip("質問の種類ごとの、飛ぶ絵。Art/UI に fly_valence.png / fly_arousal.png / fly_dominance.png を置くと自動で入る。空なら進捗の音符と同じ")]
+        public Sprite flyValence;
+        public Sprite flyArousal;
+        public Sprite flyDominance;
+        [Tooltip("何問目かごとの、飛ぶ絵(上の種類ごとの絵より優先)。Art/UI に fly_1.png 〜 fly_9.png を置くと自動で入る")]
+        public Sprite[] flyByQuestion = new Sprite[0];
+        [Tooltip("専用の絵にも答えの色を掛ける(白一色で描いた絵のときに ON)")]
+        public bool tintFlySprite;
+
+        /// <summary>その回答で飛ばす絵(なければ null = 進捗の音符と同じ)</summary>
+        public Sprite GetFlySprite(int questionIndex, EmotionComposer.Emotion.SamAxis axis)
+        {
+            if (flyByQuestion != null && questionIndex >= 0 && questionIndex < flyByQuestion.Length && flyByQuestion[questionIndex] != null)
+                return flyByQuestion[questionIndex];
+            switch (axis)
+            {
+                case EmotionComposer.Emotion.SamAxis.Valence: return flyValence;
+                case EmotionComposer.Emotion.SamAxis.Arousal: return flyArousal;
+                case EmotionComposer.Emotion.SamAxis.Dominance: return flyDominance;
+            }
+            return null;
+        }
+
+        [Header("結果画面の、気持ちを示すバーの印")]
+        [Tooltip("バーの上を動く印の絵(3本共通)。Art/UI に summary_marker.png を置くと自動で入る。空なら丸")]
+        public Sprite summaryMarker;
+        [Tooltip("本ごとの印の絵(共通の絵より優先)。summary_marker_valence.png など")]
+        public Sprite summaryMarkerValence;
+        public Sprite summaryMarkerArousal;
+        public Sprite summaryMarkerDominance;
+        [Tooltip("印の大きさ(px)")]
+        public Vector2 summaryMarkerSize = new Vector2(48f, 48f);
+        [Tooltip("印の位置のずれ(px)。+Y で上")]
+        public Vector2 summaryMarkerOffset = Vector2.zero;
+        [Tooltip("絵に軸の色を掛ける(白一色で描いた絵のときに ON)")]
+        public bool tintSummaryMarker;
+
+        public Sprite GetSummaryMarker(EmotionComposer.Emotion.SamAxis axis)
+        {
+            Sprite s = null;
+            switch (axis)
+            {
+                case EmotionComposer.Emotion.SamAxis.Valence: s = summaryMarkerValence; break;
+                case EmotionComposer.Emotion.SamAxis.Arousal: s = summaryMarkerArousal; break;
+                case EmotionComposer.Emotion.SamAxis.Dominance: s = summaryMarkerDominance; break;
+            }
+            return s != null ? s : summaryMarker;
+        }
+
         [Header("曲を組み立てている画面のモーン(パラパラ漫画)")]
         [Tooltip("順番に切り替えて表示する絵。Art/UI に composing_1.png, composing_2.png ... と置くと自動で入る。空なら何も出さない")]
         public Sprite[] composingFrames = new Sprite[0];
@@ -188,6 +283,20 @@ namespace EmotionComposer.Data
         public TextPlace resultQrCaption = new TextPlace();
         [Tooltip("QRカードの下のヒント")]
         public TextPlace resultQrHint = new TextPlace();
+        [Tooltip("QRカードの上の文(展示中のみ使えます など)")]
+        public TextPlace resultQrTopNote = new TextPlace();
+        [Tooltip("左の「いまの気持ち」の枠ごと(中の文字とバーもいっしょに動く。大きさは枠ごと拡大)")]
+        public TextPlace resultSummaryPanel = new TextPlace();
+        [Tooltip("「いまの気持ち」の見出し")]
+        public TextPlace resultSummaryTitle = new TextPlace();
+        [Tooltip("「快さ」「高ぶり」「強さ」の文字(3つまとめて)")]
+        public TextPlace resultSummaryAxisNames = new TextPlace();
+        [Tooltip("バーの両端の言葉(沈んだ/晴れやか など、6つまとめて)")]
+        public TextPlace resultSummaryEndLabels = new TextPlace();
+        [Tooltip("星の評価のまとまりごと(質問・星・お礼がいっしょに動く。大きさはまとめて拡大)")]
+        public TextPlace resultRatingArea = new TextPlace();
+        [Tooltip("右のQRコードのまとまりごと(カード・説明・ヒントがいっしょに動く。大きさはまとめて拡大)")]
+        public TextPlace resultQrArea = new TextPlace();
 
         [Header("文字の色(場面ごと)。「変える」を ON にした場面だけ変わる。透明度は元のまま")]
         public ScreenTextColors titleTextColors = new ScreenTextColors();
@@ -215,6 +324,31 @@ namespace EmotionComposer.Data
         [Header("進捗の音符バー(画面上部)")]
         [Tooltip("バーの先端を進む音符の絵(推奨 160x160 の透明PNG)。空なら下の文字(♪)で表示")]
         public Sprite noteSprite;
+        [Tooltip("質問の種類ごとの、バーの音符の絵(今の質問に合わせて変わる。上の絵より優先)。Art/UI に bar_note_valence.png などを置くと自動で入る")]
+        public Sprite noteSpriteValence;
+        public Sprite noteSpriteArousal;
+        public Sprite noteSpriteDominance;
+        [Tooltip("何問目かごとの、バーの音符の絵(種類ごとの絵より優先)。Art/UI に bar_note_1.png 〜 bar_note_9.png を置くと自動で入る")]
+        public Sprite[] noteSpriteByQuestion = new Sprite[0];
+
+        /// <summary>今の質問のときの、バーの音符の絵(なければ共通の絵。それもなければ null = 文字の♪)</summary>
+        public Sprite GetNoteSprite(int questionIndex, EmotionComposer.Emotion.SamAxis axis, bool hasQuestion)
+        {
+            if (hasQuestion)
+            {
+                if (noteSpriteByQuestion != null && questionIndex >= 0 && questionIndex < noteSpriteByQuestion.Length && noteSpriteByQuestion[questionIndex] != null)
+                    return noteSpriteByQuestion[questionIndex];
+                Sprite s = null;
+                switch (axis)
+                {
+                    case EmotionComposer.Emotion.SamAxis.Valence: s = noteSpriteValence; break;
+                    case EmotionComposer.Emotion.SamAxis.Arousal: s = noteSpriteArousal; break;
+                    case EmotionComposer.Emotion.SamAxis.Dominance: s = noteSpriteDominance; break;
+                }
+                if (s != null) return s;
+            }
+            return noteSprite;
+        }
         [Tooltip("絵がないときに使う文字。♪ ♫ ♬ ♩ など")]
         public string noteGlyph = "♪";
         [Tooltip("音符の表示サイズ(px、1920x1080 基準)")]

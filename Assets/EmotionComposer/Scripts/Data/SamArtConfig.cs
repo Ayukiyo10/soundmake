@@ -25,6 +25,10 @@ namespace EmotionComposer.Data
             public Sprite[] dots = new Sprite[DotCount];
             [Tooltip("この質問だけ使う、選んだ人形の後ろに出る絵(空なら共通の絵)")]
             public Sprite selectBackground;
+            [Tooltip("この質問の後ろの絵の大きさの倍率(共通の Select Background Scale にさらに掛ける)")]
+            [Range(0.3f, 2f)] public float selectBackgroundScale = 1f;
+            [Tooltip("この質問の後ろの絵の位置のずれ(px。共通の Select Background Offset にさらに足す)。+X で右、+Y で上")]
+            public Vector2 selectBackgroundOffset = Vector2.zero;
         }
 
         [Header("快さ(Valence)")]
@@ -65,8 +69,8 @@ namespace EmotionComposer.Data
         public bool tintPictures;
         [Tooltip("点の絵に軸の色を掛ける(白一色で描いた絵のときに ON)")]
         public bool tintDots;
-        [Tooltip("点の絵の表示サイズ(px、1920x1080 基準)。点の枠の幅は 60")]
-        [Range(16f, 60f)] public float dotSize = 48f;
+        [Tooltip("点の絵の大きさ(px)。点の枠の幅は 60 なので、それより大きくすると隣のイラストに重なることがある")]
+        [Range(16f, 200f)] public float dotSize = 48f;
 
         [Header("点の高さ(質問の種類ごと)")]
         [Tooltip("快さの質問で、点をどれだけ上に動かすか(px、1920x1080 基準。マイナスで下)")]
@@ -114,6 +118,18 @@ namespace EmotionComposer.Data
             int i = value / 2 - 1;
             Sprite s = a != null && a.dots != null && i < a.dots.Length ? a.dots[i] : null;
             return s != null ? s : sharedDot;
+        }
+
+        /// <summary>その質問の後ろの絵の、大きさの倍率と位置のずれ(共通の設定と合わせた値)。点は共通の設定だけ</summary>
+        public void GetSelectBackgroundPlace(SamAxis axis, bool isDot, out float scale, out Vector2 offset)
+        {
+            scale = selectBackgroundScale;
+            offset = selectBackgroundOffset;
+            if (isDot) return;
+            var a = Get(axis);
+            if (a == null) return;
+            scale *= a.selectBackgroundScale;
+            offset += a.selectBackgroundOffset;
         }
 
         /// <summary>選んだときに後ろに出る絵。人形なら軸ごとの絵→共通の絵、点なら点用の絵。なければ null。</summary>

@@ -73,6 +73,20 @@ namespace EmotionComposer.UI
             P(GameScreen.Result, "Thanks", a => a.resultThanks),
             P(GameScreen.Result, "Caption", a => a.resultQrCaption),
             P(GameScreen.Result, "Hint", a => a.resultQrHint),
+            P(GameScreen.Result, "QrTopNote", a => a.resultQrTopNote),
+            P(GameScreen.Result, "EmotionSummary", a => a.resultSummaryPanel),
+            P(GameScreen.Result, "Title", a => a.resultSummaryTitle),
+            P(GameScreen.Result, "快さ", a => a.resultSummaryAxisNames),
+            P(GameScreen.Result, "高ぶり", a => a.resultSummaryAxisNames),
+            P(GameScreen.Result, "強さ", a => a.resultSummaryAxisNames),
+            P(GameScreen.Result, "快さLow", a => a.resultSummaryEndLabels),
+            P(GameScreen.Result, "快さHigh", a => a.resultSummaryEndLabels),
+            P(GameScreen.Result, "高ぶりLow", a => a.resultSummaryEndLabels),
+            P(GameScreen.Result, "高ぶりHigh", a => a.resultSummaryEndLabels),
+            P(GameScreen.Result, "強さLow", a => a.resultSummaryEndLabels),
+            P(GameScreen.Result, "強さHigh", a => a.resultSummaryEndLabels),
+            P(GameScreen.Result, "FitRating", a => a.resultRatingArea),
+            P(GameScreen.Result, "ShareQr", a => a.resultQrArea),
         };
 
         private readonly Dictionary<TMP_Text, Place> _placeByText = new Dictionary<TMP_Text, Place>();
@@ -88,9 +102,27 @@ namespace EmotionComposer.UI
                 flow.gameObject.AddComponent<TextStyleApplier>();
         }
 
+        private static TextStyleApplier _instance;
+
         private void Awake()
         {
             _flow = GetComponent<GameFlowController>();
+            _instance = this;
+        }
+
+        /// <summary>
+        /// あとから作った文字にも、すぐにフォント・大きさ・位置・色を反映する
+        /// (次の見回り(1秒ごと)を待つと、一瞬だけ元の大きさで見えてしまうため)
+        /// </summary>
+        public static void RefreshNow()
+        {
+            var self = _instance;
+            if (self == null || self.Art == null) return;
+            self.Scan();
+            self.ApplyFonts(self.Art);
+            self.ApplyPlaces(self.Art);
+            self.ApplySizes(self.Art);
+            self.ApplyColors(self.Art);
         }
 
         private UiArtConfig Art => _flow != null && _flow.Config != null ? _flow.Config.uiArt : null;

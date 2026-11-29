@@ -40,8 +40,21 @@ namespace EmotionComposer.Effects
         private float _shakeTime, _shakeDuration, _shakeAmp;
         private Vector2 _shakeSeed;
 
+        private GameConfig _gameConfig;
+
+        private static Color Pick(EffectColorMode mode, Color mood, Color answer, Color fixedColor)
+        {
+            switch (mode)
+            {
+                case EffectColorMode.AnswerColor: return answer;
+                case EffectColorMode.Fixed: return fixedColor;
+                default: return mood;
+            }
+        }
+
         public void Bind(GameEvents events, GameConfig config)
         {
+            _gameConfig = config;
             events.SelectionEffect += OnSelectionEffect;
             events.EmotionUpdated += OnEmotionUpdated;
             _sfx = sfxPlayer as ISfxPlayer;
@@ -103,11 +116,14 @@ namespace EmotionComposer.Effects
             float a = fx.Axis == SamAxis.Arousal ? answer : _state.Arousal;
             float d = fx.Axis == SamAxis.Dominance ? answer : _state.Dominance;
             float a01 = (a + 1f) * 0.5f, d01 = (d + 1f) * 0.5f;
-            Color color = c.MoodColor(v, a);
+            Color mood = c.MoodColor(v, a);
+            Color answerColor = _gameConfig != null ? _gameConfig.GetAnswerColor(fx.Axis, fx.Value) : mood;
+            Color rippleColor = Pick(c.rippleColorMode, mood, answerColor, c.rippleColor);
+            Color color = Pick(c.particleColorMode, mood, answerColor, c.particleColor);
 
             // 波紋
             float rippleScale = fx.Confirmed ? c.confirmRippleScale : 1f;
-            SpawnRipple(fx.WorldPosition, color,
+            SpawnRipple(fx.WorldPosition, rippleColor,
                 EffectConfig.Lerp(c.rippleRadius, d01) * rippleScale,
                 EffectConfig.Lerp(c.rippleThickness, d01) * rippleScale,
                 fx.Confirmed ? c.confirmRippleDuration : c.selectRippleDuration,
@@ -205,7 +221,7 @@ namespace EmotionComposer.Effects
                 p.startSize = size * Random.Range(0.6f, 1.3f);
                 p.startLifetime = lifetime * Random.Range(0.75f, 1.25f);
                 // 色は少しだけばらつかせる
-                p.startColor = Color.Lerp(color, Color.white, Random.Range(0f, 0.35f));
+                p.startColor = Color.Lerp(color, Color.white, Random.Range(0f, effectConfig != null ? effectConfig.particleWhiteMix : 0.35f));
                 particles.Emit(p, 1);
             }
         }

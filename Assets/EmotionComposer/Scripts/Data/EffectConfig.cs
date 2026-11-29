@@ -2,6 +2,14 @@ using UnityEngine;
 
 namespace EmotionComposer.Data
 {
+    /// <summary>輪と粒の色の決め方</summary>
+    public enum EffectColorMode
+    {
+        [InspectorName("気持ちの色(快さ→色合い、高ぶり→鮮やかさ)")] Mood,
+        [InspectorName("答えの色(進捗バーと同じ)")] AnswerColor,
+        [InspectorName("固定の色")] Fixed,
+    }
+
     /// <summary>
     /// 選択・決定時の演出と背景の調整値。
     /// Vector2 は (最小, 最大) で、回答値(または推定値)に応じてその間を補間する。
@@ -17,6 +25,18 @@ namespace EmotionComposer.Data
         [Range(0f, 1f)] public float warmHue = 0.07f;
         public Vector2 saturation = new Vector2(0.35f, 0.85f);
         [Range(0f, 1f)] public float brightness = 1f;
+
+        [Header("選んだとき・決定したときの、輪と粒の色")]
+        [Tooltip("輪(波紋)の色の決め方")]
+        public EffectColorMode rippleColorMode = EffectColorMode.Mood;
+        [Tooltip("輪の色(「固定の色」のとき)")]
+        public Color rippleColor = new Color(1f, 0.75f, 0.4f, 1f);
+        [Tooltip("粒の色の決め方")]
+        public EffectColorMode particleColorMode = EffectColorMode.Mood;
+        [Tooltip("粒の色(「固定の色」のとき)")]
+        public Color particleColor = new Color(1f, 0.85f, 0.6f, 1f);
+        [Tooltip("粒の色を白に寄せてばらつかせる量(0 でばらつかない)")]
+        [Range(0f, 1f)] public float particleWhiteMix = 0.35f;
 
         [Header("粒(Arousal → 数・速さ、Dominance → 大きさ・重さ)")]
         public Vector2 selectParticleCount = new Vector2(4, 14);

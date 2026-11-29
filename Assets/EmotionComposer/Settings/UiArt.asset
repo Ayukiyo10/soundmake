@@ -13,21 +13,21 @@ MonoBehaviour:
   m_Name: UiArt
   m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.UiArtConfig
   backgroundCommon: {fileID: 0}
-  backgroundTitle: {fileID: 21300000, guid: 92cda7fba6edc3342933c445246c0348, type: 3}
+  backgroundTitle: {fileID: 21300000, guid: 167258dea54ebeb4ab0b3f2bd78363e7, type: 3}
   backgroundIntro: {fileID: 21300000, guid: da82d16c3c74b394d873588627d93ff8, type: 3}
   backgroundQuestion: {fileID: 21300000, guid: ecd7f817e4846da4ea5d61873461c868, type: 3}
   backgroundComposing: {fileID: 21300000, guid: d0971154db7443547824cbff02cf5929, type: 3}
   backgroundResult: {fileID: 21300000, guid: 3f0e1e036ba6236439cff0a418987733, type: 3}
   backgroundFade: 0.5
   startButton:
-    normal: {fileID: 21300000, guid: b7e08e8340dff554ca66937d0f372ef7, type: 3}
+    normal: {fileID: 21300000, guid: 089361b8533e0fa41acc2046c48716a2, type: 3}
     hover: {fileID: 21300000, guid: cc611987cf2d37c4ab846fb0360a9775, type: 3}
     pressed: {fileID: 0}
     hideLabel: 0
-    size: 1
-    labelOffset: {x: 0, y: 0}
-    labelSize: 1
-    changeLabelColor: 0
+    size: 2
+    labelOffset: {x: -5, y: -5}
+    labelSize: 0.92
+    changeLabelColor: 1
     labelColor: {r: 1, g: 1, b: 1, a: 1}
   confirmButton:
     normal: {fileID: 21300000, guid: 678142ece01e12d43a3864fa50585f78, type: 3}
@@ -88,6 +88,36 @@ MonoBehaviour:
   starOff: {fileID: 21300000, guid: 5040d283a70a8004d8acee482d0306f9, type: 3}
   starSize: 110
   tintStars: 0
+  titleImage: {fileID: 21300000, guid: 4522a9e95aff08e4a9f6679ad5601aff, type: 3}
+  titleImageScale: 2.304
+  titleImageOffset: {x: 650, y: -160}
+  titleImageBob: 0
+  hideTitleSubtitle: 1
+  flyNoteOnAnswer: 1
+  flyHopHeight: 60
+  flyHopTime: 0.303
+  flyTime: 0.6
+  flyArcHeight: 205
+  flyNoteScale: 1.2
+  flyNoteAnswerColor: 0
+  flyTarget: 0
+  flyIntoBar: 1
+  flyHopCount: 2
+  flySquash: 0.3
+  flyArrivePunch: 0.6
+  flyAbsorbTime: 0.25
+  flyValence: {fileID: 21300000, guid: 41842dd68f516244c98736b26be899c4, type: 3}
+  flyArousal: {fileID: 21300000, guid: 86af8c27ec40e3043a57dd0c3e9a5df9, type: 3}
+  flyDominance: {fileID: 21300000, guid: 8718a93c024070d408211090789d3237, type: 3}
+  flyByQuestion: []
+  tintFlySprite: 0
+  summaryMarker: {fileID: 0}
+  summaryMarkerValence: {fileID: 21300000, guid: 13d7215e1447012449987b084416b063, type: 3}
+  summaryMarkerArousal: {fileID: 21300000, guid: a544daf7c16920d418061f7ea0c52929, type: 3}
+  summaryMarkerDominance: {fileID: 21300000, guid: 4556f0c2794f1864397cc5856e9c4af0, type: 3}
+  summaryMarkerSize: {x: 60, y: 55}
+  summaryMarkerOffset: {x: 7, y: 15}
+  tintSummaryMarker: 0
   composingFrames:
   - {fileID: 21300000, guid: 20779dc9aa48e6d469984a15840a254d, type: 3}
   - {fileID: 21300000, guid: e3d3b89d7b9b3f54cb62619177e11a9d, type: 3}
@@ -170,11 +200,39 @@ MonoBehaviour:
     offset: {x: 0, y: 0}
     size: 1
     lineSpacing: 0
+  resultQrTopNote:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  resultSummaryPanel:
+    offset: {x: 0, y: -20}
+    size: 1.2
+    lineSpacing: 0
+  resultSummaryTitle:
+    offset: {x: 0, y: 10}
+    size: 1
+    lineSpacing: 0
+  resultSummaryAxisNames:
+    offset: {x: 0, y: 25}
+    size: 1.01
+    lineSpacing: 0
+  resultSummaryEndLabels:
+    offset: {x: 0, y: 3}
+    size: 0.9
+    lineSpacing: 0
+  resultRatingArea:
+    offset: {x: 0, y: 0}
+    size: 1
+    lineSpacing: 0
+  resultQrArea:
+    offset: {x: 0, y: -20}
+    size: 1.2
+    lineSpacing: 0
   titleTextColors:
-    change: 0
-    main: {r: 0.95, g: 0.96, b: 1, a: 1}
-    sub: {r: 0.7, g: 0.74, b: 0.85, a: 1}
-    accent: {r: 1, g: 0.78, b: 0.35, a: 1}
+    change: 1
+    main: {r: 1, g: 1, b: 1, a: 1}
+    sub: {r: 1, g: 1, b: 1, a: 1}
+    accent: {r: 1, g: 1, b: 1, a: 1}
   introTextColors:
     change: 1
     main: {r: 0.098039225, g: 0.29803923, b: 0.49411768, a: 1}
@@ -196,6 +254,10 @@ MonoBehaviour:
     sub: {r: 1, g: 1, b: 1, a: 1}
     accent: {r: 1, g: 1, b: 1, a: 1}
   noteSprite: {fileID: 21300000, guid: b1128e144d887a24fafebe005c1044a9, type: 3}
+  noteSpriteValence: {fileID: 21300000, guid: b1128e144d887a24fafebe005c1044a9, type: 3}
+  noteSpriteArousal: {fileID: 21300000, guid: b1128e144d887a24fafebe005c1044a9, type: 3}
+  noteSpriteDominance: {fileID: 21300000, guid: b1128e144d887a24fafebe005c1044a9, type: 3}
+  noteSpriteByQuestion: []
   noteGlyph: "\u266A"
   noteSize: 75
   noteOffset: {x: 0, y: -15}

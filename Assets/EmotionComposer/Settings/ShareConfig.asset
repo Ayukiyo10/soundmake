@@ -13,15 +13,60 @@ MonoBehaviour:
   m_Name: ShareConfig
   m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.ShareConfig
   enabled: 1
+  mode: 1
   port: 8765
   portTries: 10
   hostOverride: 
   maxSongs: 50
+  cloudflaredPath: 
+  tunnelProtocol: auto
+  tunnelWaitSeconds: 60
+  tunnelConnectingText: "\u30A4\u30F3\u30BF\u30FC\u30CD\u30C3\u30C8\n\u63A5\u7D9A\u4E2D\u2026"
+  tunnelHint: "\u30E2\u30D0\u30A4\u30EB\u901A\u4FE1\u306E\u307E\u307E\u3067\u53D7\u3051\u53D6\u308C\u308B\u3088\n(\u6570MB\u306E\u30C7\u30FC\u30BF\u901A\u4FE1\u3092\u3057\u307E\u3059)"
+  tunnelFailedMessage: "\u30A4\u30F3\u30BF\u30FC\u30CD\u30C3\u30C8\u306B\u3064\u306A\u304C\u3089\u306A\u3044\u305F\u3081\u3001\u30B9\u30DE\u30DB\u306B\u6E21\u305B\u307E\u305B\u3093"
   errorCorrection: 1
   quietZone: 4
-  qrCaption: "\u30B9\u30DE\u30DB\u306E\u30AB\u30E1\u30E9\u3067\u8AAD\u307F\u53D6\u308B\u3068\n\u66F2\u3092\u4FDD\u5B58\u3067\u304D\u307E\u3059"
+  qrTopNote: "QR\u30B3\u30FC\u30C9\u306F\u5C55\u793A\u4E2D\u3057\u304B\u4F7F\u3048\u306A\u3044\u3088\n\u305D\u306E\u5834\u3067\u66F2\u3092\u4FDD\u5B58\u3057\u3066\u306D\uFF5E"
+  qrCaption: "\u30B9\u30DE\u30DB\u306E\u30AB\u30E1\u30E9\u3067\u8AAD\u307F\u53D6\u308B\u3068\n\u66F2\u3092\u4FDD\u5B58\u3067\u304D\u308B\u3088\u266A"
+  preparingText: "QR\u30B3\u30FC\u30C9\u6E96\u5099\u4E2D\u2026\n{0}%"
   networkHint: "\u3053\u306EPC\u3068\u540C\u3058Wi-Fi\u306B\u3064\u306A\u3044\u3067\u8AAD\u307F\u53D6\u3063\u3066\u304F\u3060\u3055\u3044"
   unavailableMessage: "\u30B9\u30DE\u30DB\u3078\u306E\u53D7\u3051\u6E21\u3057\u304C\u4F7F\u3048\u307E\u305B\u3093(\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044)"
-  pageTitle: "\u3042\u306A\u305F\u3060\u3051\u306E\u66F2"
-  pageSubtitle: "\u30B2\u30FC\u30E0\u3067\u4F5C\u3063\u305F\u66F2\u3067\u3059"
+  pageTitle: "\u541B\u3060\u3051\u306E\u66F2\u3060\u3088\uFF5E"
+  pageSubtitle: 
+  fullLabel: "\u66F2\u3092\u4FDD\u5B58\u3059\u308B"
+  loopLabel: "\u30EB\u30FC\u30D7\u7248\u3092\u4FDD\u5B58\u3059\u308B\n(BGM\u5411\u3051)"
+  pageNote: "\u30EB\u30FC\u30D7\u7248\u306F\u3001\u304F\u308A\u8FD4\u3057\u518D\u751F\u3059\u308B\u3068\u3064\u306A\u304E\u76EE\u306A\u304F\u7D9A\u304D\u307E\u3059\u3002\niPhone:\u4FDD\u5B58\u3057\u305F\u66F2\u306F\u30D5\u30A1\u30A4\u30EB\u30A2\u30D7\u30EA\u306E\u300C\u30C0\u30A6\u30F3\u30ED\u30FC\u30C9\u300D\u306B\u5165\u308A\u307E\u3059\u3002\nAndroid:\u300C\u30C0\u30A6\u30F3\u30ED\u30FC\u30C9\u300D\u30D5\u30A9\u30EB\u30C0\u306B\u5165\u308A\u307E\u3059\u3002\n\u5546\u58F2\u76EE\u7684\u3067\u306E\u66F2\u306E\u4F7F\u7528\u306F\u3054\u9060\u616E\u304F\u3060\u3055\u3044\u3002"
   notFoundMessage: "\u66F2\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6QR\u30B3\u30FC\u30C9\u3092\u8AAD\u307F\u53D6\u3063\u3066\u304F\u3060\u3055\u3044\u3002"
+  showPlayer: 1
+  pageHeaderImage: {fileID: 21300000, guid: 4522a9e95aff08e4a9f6679ad5601aff, type: 3}
+  pageHeaderWidth: 70
+  pageBackgroundImage: {fileID: 21300000, guid: f53e70d18225de74c87c2d7b24f032ca, type: 3}
+  pageBackgroundTop: {r: 0.105882354, g: 0.11764706, b: 0.22745098, a: 1}
+  pageBackgroundBottom: {r: 0.22745098, g: 0.16470589, b: 0.33333334, a: 1}
+  pageTextColor: {r: 0.95686275, g: 0.9490196, b: 1, a: 1}
+  pageTitleSize: 25
+  pageSubtitleSize: 20
+  pageButtonFontSize: 20
+  pageSubButtonFontSize: 15
+  pageNoteSize: 13
+  pageFont: {fileID: 12800000, guid: 6f7287f043f15af499645247e668338e, type: 3}
+  pageFontScope: 0
+  pageFontFile: SharePage/page_font.ttf
+  pageHeaderOffset: {x: 0, y: 30}
+  pageHeaderSpacing: 16
+  pageTitleOffset: {x: 0, y: 5}
+  pageSubtitleOffset: {x: 0, y: 0}
+  pageButtonLabelOffset: {x: 1, y: -4}
+  pageSubButtonLabelOffset: {x: 1, y: -6}
+  pageNoteOffset: {x: 0, y: -15}
+  pageButtonColor: {r: 1, g: 1, b: 1, a: 1}
+  pageButtonTextColor: {r: 1, g: 1, b: 1, a: 1}
+  pageButtonImage: {fileID: 21300000, guid: 089361b8533e0fa41acc2046c48716a2, type: 3}
+  pageSubButtonImage: {fileID: 21300000, guid: 089361b8533e0fa41acc2046c48716a2, type: 3}
+  pageButtonWidth: 80
+  pageSubButtonWidth: 80
+  pageButtonPadding: 18
+  pageSubButtonPadding: 18
+  pageButtonShowLabel: 1
+  pageSubButtonColor: {r: 1, g: 1, b: 1, a: 1}
+  pageSubButtonTextColor: {r: 0.95686275, g: 0.9490196, b: 1, a: 1}

@@ -175,6 +175,20 @@ namespace EmotionComposer.Core
             }
             else
             {
+                // 最後の回答の演出(音符が飛んでバーが伸びる)を見届けてから作曲の画面へ
+                float waited = 0f;
+                if (_events.BusyEffects > 0)
+                {
+                    _waitingNext = true;
+                    while (_events.BusyEffects > 0 && waited < 4f && _screen == GameScreen.Question)
+                    {
+                        waited += Time.unscaledDeltaTime;
+                        yield return null;
+                    }
+                    yield return new WaitForSecondsRealtime(0.4f); // バーが伸びきるまで少し待つ
+                    _waitingNext = false;
+                    if (_screen != GameScreen.Question) yield break;
+                }
                 if (_composeRoutine != null) StopCoroutine(_composeRoutine);
                 _composeRoutine = StartCoroutine(ComposeRoutine());
             }

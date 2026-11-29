@@ -41,6 +41,7 @@ namespace EmotionComposer.UI
         private Image _selectImage;      // 選んだときの後ろの絵(SamArt に絵があるときだけ)
         private RectTransform _selectRt;
         private bool _useSelectImage;
+        private SamAxis _selectAxis;
 
         public int Value => value;
         public RectTransform Visual => visual;
@@ -106,6 +107,7 @@ namespace EmotionComposer.UI
             }
 
             // 選んだときの後ろの絵
+            _selectAxis = axis;
             Sprite sel = art != null ? art.GetSelectBackground(axis, dot != null) : null;
             _useSelectImage = sel != null && highlight != null;
             if (_useSelectImage)
@@ -147,9 +149,17 @@ namespace EmotionComposer.UI
         /// <summary>演出を出す位置(ワールド座標)</summary>
         public Vector3 WorldPosition => visual.position;
 
-        private void HandleClick() => _onClick?.Invoke(value);
+        private void HandleClick() { if (!_locked) _onClick?.Invoke(value); }
 
-        public void OnPointerEnter(PointerEventData eventData) => _hover = true;
+        private bool _locked;
+        /// <summary>押せない・マウスを乗せても反応しない状態にする(決定してから次の質問が出るまで)</summary>
+        public void SetLocked(bool locked)
+        {
+            _locked = locked;
+            if (locked) _hover = false;
+        }
+
+        public void OnPointerEnter(PointerEventData eventData) => _hover = !_locked;
         public void OnPointerExit(PointerEventData eventData) => _hover = false;
 
         private void OnDisable() => _hover = false;
@@ -213,14 +223,17 @@ namespace EmotionComposer.UI
             {
                 var art = _config.samArt;
                 var hlRt = highlight.rectTransform;
-                Vector2 size = hlRt.rect.size * art.selectBackgroundScale;
+                // 絵の大きさは画像のピクセル数の半分(推奨サイズ 576x636 → 枠 288x318 ぴったり)。縦長・横長の絵もそのままの形で出す
+                var sp = _selectImage.sprite;
+                art.GetSelectBackgroundPlace(_selectAxis, dot != null, out float bgScale, out Vector2 bgOffset);
+                Vector2 size = (sp != null ? sp.rect.size * 0.5f : hlRt.rect.size) * bgScale;
                 _selectRt.sizeDelta = size;
                 // 下地(Highlight)の中心に合わせる
                 Vector3 centerWorld = hlRt.TransformPoint(hlRt.rect.center);
                 var parentRt = (RectTransform)_selectRt.parent;
                 Vector2 local = parentRt.InverseTransformPoint(centerWorld);
                 local -= parentRt.rect.center; // anchor(0.5,0.5) 基準へ
-                _selectRt.anchoredPosition = local + art.selectBackgroundOffset;
+                _selectRt.anchoredPosition = local + bgOffset;
 
                 float targetA = _selected ? art.selectBackgroundAlpha : (_hover ? art.hoverBackgroundAlpha : 0f);
                 var sc = _selectImage.color;

@@ -198,6 +198,7 @@ namespace EmotionComposer.DevTools
                     Write($"sam_assign: {EmotionComposer.EditorTools.SamArtAssigner.Assign(true)} 枚を割り当て");
                     break;
                 case "stop":
+                    PlayTest.Cancel();
                     EditorApplication.isPlaying = false;
                     Write("stopped");
                     break;
