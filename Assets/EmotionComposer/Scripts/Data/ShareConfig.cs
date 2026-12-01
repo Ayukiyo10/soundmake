@@ -44,6 +44,8 @@ namespace EmotionComposer.Data
         public string cloudflaredPath = "";
         [Tooltip("つなぎ方。auto(おすすめ)/ http2 / quic。学校などでつながらないときは http2 を試す")]
         public string tunnelProtocol = "auto";
+        [Tooltip("つながらないとき、トンネルを作り直す間隔の最大(秒)。短すぎると Cloudflare に一時的に断られる(429)")]
+        public float tunnelRetryMaxSeconds = 300f;
         [Tooltip("曲ができてから、インターネットにつながるのを待つ最長の秒数")]
         [Range(10f, 180f)] public float tunnelWaitSeconds = 60f;
         [TextArea] public string tunnelConnectingText = "インターネットに接続中…";

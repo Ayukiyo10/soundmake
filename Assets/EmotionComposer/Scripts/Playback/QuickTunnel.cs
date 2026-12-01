@@ -73,7 +73,7 @@ namespace EmotionComposer.Music.Playback
             string line = e.Data;
             if (line == null) return;
             if (TunnelUrl.TryFind(line, out string url)) _url = url;
-            else if (line.Contains(" ERR ")) _lastError = line;
+            else if (line.Contains(" ERR ") || line.Contains("failed")) _lastError = line;
         }
 
         public void Dispose()

@@ -36,6 +36,7 @@ namespace EmotionComposer.Music.Playback
         private string _publicBase;     // 外からつながることを確認したURL
         private float _restartAt = -1f;
         private float _restartDelay = 5f;
+        private string _lastTunnelError;
         private Coroutine _verify;
 
         // ---- 表示中・待ち中の曲 ----
@@ -126,7 +127,10 @@ namespace EmotionComposer.Music.Playback
             _candidateUrl = null;
             _publicBase = null;
             _restartAt = Time.unscaledTime + _restartDelay;
-            _restartDelay = Mathf.Min(_restartDelay * 2f, 60f);
+            // つながらないときに何度もトンネルを作ると Cloudflare に一時的に断られる(429)ので、間隔を広げていく
+            float max = Mathf.Max(30f, config.tunnelRetryMaxSeconds);
+            bool limited = _lastTunnelError != null && _lastTunnelError.Contains("429");
+            _restartDelay = limited ? Mathf.Max(_restartDelay, max) : Mathf.Min(_restartDelay * 2f, max);
         }
 
         private void UpdateTunnel()
@@ -145,6 +149,7 @@ namespace EmotionComposer.Music.Playback
 
             if (_tunnel.Exited)
             {
+                _lastTunnelError = _tunnel.LastError;
                 Debug.LogWarning("[Share] トンネルが止まりました。つなぎ直します" +
                                  (string.IsNullOrEmpty(_tunnel.LastError) ? "" : "\n" + _tunnel.LastError));
                 ScheduleRestart();

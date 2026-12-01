@@ -197,6 +197,51 @@ namespace EmotionComposer.DevTools
                 case "sam_assign":
                     Write($"sam_assign: {EmotionComposer.EditorTools.SamArtAssigner.Assign(true)} 枚を割り当て");
                     break;
+                case "fit_slots":
+                    FitSlots();
+                    break;
+                case "uiart_check":
+                case "uiart_fix":
+                    foreach (var guid in AssetDatabase.FindAssets("t:UiArtConfig"))
+                    {
+                        var a = AssetDatabase.LoadAssetAtPath<ScriptableObject>(AssetDatabase.GUIDToAssetPath(guid));
+                        var so = new SerializedObject(a);
+                        if (cmd == "uiart_fix")
+                        {
+                            // 1920 の枠からはみ出していた物を内側へ(タイトルのロゴ・結果画面の左右のパネル)
+                            so.FindProperty("titleImageOffset").vector2Value = new Vector2(470f, -160f);
+                            // ロゴを 459px → 1910px の画像に差し替えたので、表示の大きさ(約1057px)が変わらないよう倍率を合わせる
+                            so.FindProperty("titleImageScale").floatValue = 0.5537f;
+                            so.FindProperty("resultSummaryPanel.offset").vector2Value = new Vector2(170f, -20f);
+                            so.FindProperty("resultQrArea.offset").vector2Value = new Vector2(-170f, -20f);
+                            so.ApplyModifiedPropertiesWithoutUndo();
+                            EditorUtility.SetDirty(a);
+                            AssetDatabase.SaveAssets();
+                            so = new SerializedObject(a);
+                        }
+                        Write($"{cmd}: titleImageOffset={so.FindProperty("titleImageOffset").vector2Value} scale={so.FindProperty("titleImageScale").floatValue} " +
+                              $"summary={so.FindProperty("resultSummaryPanel.offset").vector2Value} qr={so.FindProperty("resultQrArea.offset").vector2Value}");
+                    }
+                    break;
+                case "share_fix":
+                    foreach (var guid in AssetDatabase.FindAssets("t:ShareConfig"))
+                    {
+                        var a = AssetDatabase.LoadAssetAtPath<ScriptableObject>(AssetDatabase.GUIDToAssetPath(guid));
+                        var so = new SerializedObject(a);
+                        string before = so.FindProperty("tunnelProtocol").stringValue;
+                        float beforeRetry = so.FindProperty("tunnelRetryMaxSeconds").floatValue;
+                        // 学校のネットワークは UDP(QUIC) が通らないので TCP(http2) に固定する
+                        so.FindProperty("tunnelProtocol").stringValue = "http2";
+                        so.FindProperty("tunnelRetryMaxSeconds").floatValue = 300f;
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(a);
+                        AssetDatabase.SaveAssets();
+                        Write($"share_fix: tunnelProtocol {before}→http2, retryMax {beforeRetry}→300");
+                    }
+                    break;
+                case "fit_title":
+                    MoveX("Title", "StartButton", 380f);
+                    break;
                 case "stop":
                     PlayTest.Cancel();
                     EditorApplication.isPlaying = false;
@@ -263,14 +308,86 @@ namespace EmotionComposer.DevTools
             ScriptableObject.DestroyImmediate(temp);
         }
 
-        /// <summary>Windows 用にビルドして、エラー・警告・大きさ・時間を記録する(出力先:プロジェクト直下の Builds/Windows)</summary>
+        /// <summary>
+        /// 質問画面の Slot1〜9 を、イラスト5枚が 1920 の幅に収まる位置に並べ直し、イラストの大きさも合わせる。
+        /// 変えるのは X 位置と SamArt の Picture Scale だけ(Y・大きさ・ほかの物は触らない)。
+        /// </summary>
+        private static void FitSlots()
+        {
+            if (EditorApplication.isPlaying) { Write("stop play mode first"); return; }
+            float[] xs = { 230f, 412f, 595f, 777f, 960f, 1143f, 1325f, 1508f, 1690f };
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            Transform slots = null;
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                    if (t.name == "Slots" && t.parent != null && t.parent.name == "Question") { slots = t; break; }
+                if (slots != null) break;
+            }
+            if (slots == null) { Write("fit_slots: Slots が見つかりません"); return; }
+            var sb = new StringBuilder("fit_slots:");
+            for (int i = 0; i < xs.Length; i++)
+            {
+                var slot = slots.Find("Slot" + (i + 1)) as RectTransform;
+                if (slot == null) { sb.Append($" Slot{i + 1}=なし"); continue; }
+                Undo.RecordObject(slot, "Fit slots");
+                var p = slot.anchoredPosition;
+                sb.Append($" Slot{i + 1} {p.x:0}→{xs[i]:0}");
+                slot.anchoredPosition = new Vector2(xs[i], p.y);
+                EditorUtility.SetDirty(slot);
+            }
+            foreach (var guid in AssetDatabase.FindAssets("t:SamArtConfig"))
+            {
+                var art = AssetDatabase.LoadAssetAtPath<EmotionComposer.Data.SamArtConfig>(AssetDatabase.GUIDToAssetPath(guid));
+                if (art == null) continue;
+                sb.Append($" / pictureScale {art.pictureScale:0.##}→1.1");
+                art.pictureScale = 1.1f;
+                EditorUtility.SetDirty(art);
+            }
+            AssetDatabase.SaveAssets();
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+            Write(sb.ToString());
+        }
+
+        /// <summary>画面 screen の子 child の X 位置だけを変えてシーンを保存する</summary>
+        private static void MoveX(string screen, string child, float x)
+        {
+            if (EditorApplication.isPlaying) { Write("stop play mode first"); return; }
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            foreach (var root in scene.GetRootGameObjects())
+            foreach (var t in root.GetComponentsInChildren<RectTransform>(true))
+            {
+                if (t.name != child || t.parent == null || t.parent.name != screen) continue;
+                Undo.RecordObject(t, "Move X");
+                var p = t.anchoredPosition;
+                t.anchoredPosition = new Vector2(x, p.y);
+                EditorUtility.SetDirty(t);
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+                UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+                Write($"move: {screen}/{child} X {p.x:0}→{x:0}");
+                return;
+            }
+            Write($"move: {screen}/{child} が見つかりません");
+        }
+
+        /// <summary>Windows 用にビルドして、エラー・警告・大きさ・時間を記録する(出力先:プロジェクト直下の Builds/Tonic)</summary>
         private static void Build()
         {
             if (EditorApplication.isPlaying) { Write("stop play mode first"); return; }
+            // Hierarchy や Inspector で変えたまま保存していない物も、ビルドに入るよう先に保存する
+            UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+            AssetDatabase.SaveAssets();
+            // 作品名(ウィンドウの名前・exe の名前・保存先フォルダ名になる)
+            if (PlayerSettings.productName != "Tonic")
+            {
+                PlayerSettings.productName = "Tonic";
+                AssetDatabase.SaveAssets();
+            }
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { "Assets/EmotionComposer/Scenes/Main.unity" },
-                locationPathName = "Builds/Windows/soundmake.exe",
+                locationPathName = "Builds/Tonic/Tonic.exe",
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None,
             };
