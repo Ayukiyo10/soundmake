@@ -70,6 +70,31 @@ namespace EmotionComposer.Data
     [CreateAssetMenu(fileName = "UiArt", menuName = "EmotionComposer/UI Art")]
     public sealed class UiArtConfig : ScriptableObject
     {
+        [Header("マウスのキラキラ")]
+        [Tooltip("マウスを動かすと、カーソルの後ろにキラキラが出る")]
+        public bool cursorSparkle = true;
+        [Tooltip("キラキラの絵(白っぽい絵がおすすめ。色は下の色で付く)。空なら4つの角の星をプログラムで描く")]
+        public Sprite cursorSparkleSprite;
+        [Tooltip("キラキラの色(この中からランダム)")]
+        public Color[] cursorSparkleColors =
+        {
+            new Color(1f, 1f, 1f, 1f),
+            new Color(1f, 0.93f, 0.6f, 1f),
+            new Color(0.7f, 0.88f, 1f, 1f),
+        };
+        [Tooltip("キラキラの大きさ(最小〜最大。1920×1080 の画面でのピクセル)")]
+        public Vector2 cursorSparkleSize = new Vector2(14f, 34f);
+        [Tooltip("マウスがこの距離(ピクセル)動くごとに1つ出す。小さいほどたくさん出る")]
+        [Min(2f)] public float cursorSparkleSpacing = 16f;
+        [Tooltip("1つのキラキラが消えるまでの秒数")]
+        [Min(0.1f)] public float cursorSparkleLifetime = 0.7f;
+        [Tooltip("カーソルからのばらつき(ピクセル)")]
+        [Min(0f)] public float cursorSparkleSpread = 10f;
+        [Tooltip("キラキラが流れる速さ(ピクセル/秒)")]
+        [Min(0f)] public float cursorSparkleDrift = 40f;
+        [Tooltip("同時に出せる数の上限")]
+        [Range(5, 200)] public int cursorSparkleMax = 60;
+
         [Serializable]
         public sealed class ButtonArt
         {

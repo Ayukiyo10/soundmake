@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1523cc687cd3f646bacd46135d7f354, type: 3}
   m_Name: UiArt
   m_EditorClassIdentifier: EmotionComposer.Runtime::EmotionComposer.Data.UiArtConfig
+  cursorSparkle: 1
+  cursorSparkleSprite: {fileID: 21300000, guid: 50dba263d05fcc54eaadbbb600839918, type: 3}
+  cursorSparkleColors: []
+  cursorSparkleSize: {x: 20, y: 40}
+  cursorSparkleSpacing: 85
+  cursorSparkleLifetime: 0.7
+  cursorSparkleSpread: 20
+  cursorSparkleDrift: 40
+  cursorSparkleMax: 60
   backgroundCommon: {fileID: 0}
   backgroundTitle: {fileID: 21300000, guid: 167258dea54ebeb4ab0b3f2bd78363e7, type: 3}
   backgroundIntro: {fileID: 21300000, guid: da82d16c3c74b394d873588627d93ff8, type: 3}

@@ -31,6 +31,8 @@ namespace EmotionComposer.Core
         private Coroutine _composeRoutine;
         private Coroutine _nextRoutine;
         private bool _waitingNext;
+        private float _lastInputTime;
+        private IdleInput _idleInput;
 
         /// <summary>他のシステムが購読するためのイベントハブ</summary>
         public GameEvents Events => _events;
@@ -84,6 +86,43 @@ namespace EmotionComposer.Core
 
         private void Start()
         {
+            SetScreen(GameScreen.Title);
+        }
+
+        private void Update()
+        {
+            if (_idleInput == null) _idleInput = new IdleInput();
+            float now = Time.unscaledTime;
+            // 対象外の画面や、何か操作があったときは時計を戻す
+            if (config == null || config.idleReturnSeconds <= 0f || (config.idleReturnScreens & _screen) == 0 || _idleInput.AnyActivity())
+            {
+                _lastInputTime = now;
+                return;
+            }
+            if (now - _lastInputTime < config.idleReturnSeconds) return;
+
+            // 途中でやめた人がいたら、次の人のためにスタート画面へ戻す
+            Debug.Log($"[GameFlow] {config.idleReturnSeconds:0}秒操作がなかったので、{_screen} からスタート画面に戻します");
+            _lastInputTime = now;
+            ReturnToTitle();
+        }
+
+        /// <summary>
+        /// 会話・質問の途中からスタート画面へ戻る(「はじめにもどる」ボタンと放置のとき)。
+        /// それまでの回答・推定した気持ち・音楽の重なりはすべて消して、次の人が最初から始められる状態にする。
+        /// 作曲中と結果画面からは戻さない(結果画面は「もう一度遊ぶ」で戻る)。
+        /// </summary>
+        public void ReturnToTitle()
+        {
+            if (_screen != GameScreen.Intro && _screen != GameScreen.Question) return;
+            if (_nextRoutine != null) { StopCoroutine(_nextRoutine); _nextRoutine = null; }
+            if (_composeRoutine != null) { StopCoroutine(_composeRoutine); _composeRoutine = null; }
+            _waitingNext = false;
+            _index = 0;
+            _estimator.Reset();
+            _events.RaiseSeedsUpdated(0, 0);
+            _events.RaiseEmotionUpdated(_estimator.Current);
+            _events.RaiseLayerCountChanged(0);
             SetScreen(GameScreen.Title);
         }
 

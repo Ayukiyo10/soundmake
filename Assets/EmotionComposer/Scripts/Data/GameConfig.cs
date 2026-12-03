@@ -43,6 +43,26 @@ namespace EmotionComposer.Data
         [Tooltip("作曲演出の長さ(秒)")]
         [Range(5f, 10f)] public float composeDuration = 7f;
 
+        [Header("放置されたらタイトルへ戻る")]
+        [Tooltip("マウスやキーに触れられないまま、この秒数がたったらスタート画面に戻る。0 で戻らない(180 = 3分)")]
+        [Min(0f)] public float idleReturnSeconds = 180f;
+        [Tooltip("放置で戻す画面(作曲中の画面は対象にしない)")]
+        public EmotionComposer.Core.GameScreen idleReturnScreens = EmotionComposer.Core.GameScreen.Intro | EmotionComposer.Core.GameScreen.Question;
+
+        [Header("質問画面の「はじめにもどる」ボタン")]
+        [Tooltip("質問の途中でスタート画面に戻れるボタンを出す")]
+        public bool showQuitButton = true;
+        [Tooltip("ボタンの文字")]
+        public string quitButtonLabel = "はじめにもどる";
+        [Tooltip("1回目に押したときの文字(もう一度押すと戻る)。空なら1回押しただけで戻る")]
+        public string quitConfirmLabel = "もう一度押すと\nもどるよ";
+        [Tooltip("確認の文字を出しておく秒数")]
+        [Min(0.5f)] public float quitConfirmSeconds = 3f;
+        [Tooltip("ボタンの位置(画面の左上を 0,0 とした位置。右へ +、下へ -)")]
+        public Vector2 quitButtonPosition = new Vector2(1760f, -72f);
+        [Tooltip("ボタンの大きさ(「もう一度遊ぶ」ボタンに対する倍率)")]
+        [Min(0.1f)] public float quitButtonScale = 0.8f;
+
         [Header("SAM入力")]
         [Tooltip("質問画面の人形と点の絵(Settings/SamArt.asset)。空欄ならプログラムで描いた人形を使う")]
         public SamArtConfig samArt;

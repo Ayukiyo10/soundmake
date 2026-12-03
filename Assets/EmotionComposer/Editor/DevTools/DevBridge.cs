@@ -239,6 +239,21 @@ namespace EmotionComposer.DevTools
                         Write($"share_fix: tunnelProtocol {before}→http2, retryMax {beforeRetry}→300");
                     }
                     break;
+                case "quit_one_click":
+                    foreach (var guid in AssetDatabase.FindAssets("t:GameConfig"))
+                    {
+                        var a = AssetDatabase.LoadAssetAtPath<ScriptableObject>(AssetDatabase.GUIDToAssetPath(guid));
+                        var so = new SerializedObject(a);
+                        var p = so.FindProperty("quitConfirmLabel");
+                        if (p == null) continue;
+                        // 確認の文字を空にする = 「はじめにもどる」を1回押すだけで戻る
+                        p.stringValue = "";
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(a);
+                        AssetDatabase.SaveAssets();
+                        Write("quit_one_click: " + AssetDatabase.GUIDToAssetPath(guid) + " の確認の文字を空にしました");
+                    }
+                    break;
                 case "fit_title":
                     MoveX("Title", "StartButton", 380f);
                     break;
